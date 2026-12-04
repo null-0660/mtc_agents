@@ -1,4 +1,4 @@
-import { ChangeDetectionStrategy, Component, computed, inject } from '@angular/core';
+import { ChangeDetectionStrategy, Component, computed, inject, output } from '@angular/core';
 import { toSignal } from '@angular/core/rxjs-interop';
 import { AgentApi } from '../core/api/agent.api';
 
@@ -11,7 +11,7 @@ interface Stat {
 /** Цели проекта — показываем, пока задач в сессии нет. */
 const GOALS: Stat[] = [
   { label: 'Цель успешности', value: '≥ 80%', note: 'задач принято' },
-  { label: 'Задач на защите', value: '15', note: 'по 5 на агента' },
+  { label: 'Контрольных задач', value: '15', note: 'по 5 на агента' },
   { label: 'Тестов на задачу', value: '6', note: 'агент гоняет сам' },
   { label: 'Агентов', value: '3', note: '+ Orchestrator' },
 ];
@@ -21,8 +21,7 @@ const CYCLE = ['Задача', 'База знаний', 'План', 'Код', '�
 
 /**
  * Инфо внутри тетраэдра: что такое «единый интеллект» и ключевые цифры.
- * Показывается поверх сцены, пока камера внутри; не ловит указатель —
- * любой клик/скролл/клавиша выводит обратно.
+ * Карточки не ловят указатель — атом за ними можно вращать; ловит только кнопка «×».
  */
 @Component({
   selector: 'app-tetra-inside-info',
@@ -51,7 +50,12 @@ const CYCLE = ['Задача', 'База знаний', 'План', 'Код', '�
       }
     </dl>
 
-    <p class="hint">Прокрутите, кликните или нажмите любую клавишу — выйти</p>
+    <button type="button" class="close" aria-label="Выйти из тетраэдра" (click)="closed.emit()">×</button>
+
+    <p class="hint">
+      Перетащите — вращать · клик — импульс и новая форма · колесо — масштаб ·
+      <b>Esc</b>, <b>пробел</b> или двойной клик — выйти
+    </p>
   `,
   styles: `
     :host {
@@ -65,6 +69,40 @@ const CYCLE = ['Задача', 'База знаний', 'План', 'Код', '�
       padding: calc(var(--sp-16) + var(--sp-4)) var(--sp-12) var(--sp-8);
       pointer-events: none;
       color: var(--color-text);
+      opacity: clamp(0, calc((var(--inside, 1) - 0.35) / 0.55), 1);
+    }
+
+    .close {
+      position: absolute;
+      top: calc(var(--sp-16) + var(--sp-2));
+      right: var(--sp-8);
+      display: grid;
+      place-items: center;
+      width: 44px;
+      height: 44px;
+      border: 1px solid var(--color-border);
+      border-radius: var(--r-pill);
+      background: var(--color-bg-glass);
+      color: var(--c-ink-700);
+      font-size: var(--fs-xl);
+      line-height: 1;
+      box-shadow: var(--shadow-md);
+      backdrop-filter: blur(10px);
+      cursor: pointer;
+      pointer-events: auto;
+      transition:
+        transform var(--dur-fast) var(--ease-out),
+        background var(--dur-fast) var(--ease-out);
+      animation: rise 500ms var(--ease-out) 200ms both;
+
+      &:hover {
+        transform: scale(1.06);
+        background: var(--color-surface);
+      }
+      &:focus-visible {
+        outline: 2px solid var(--color-primary);
+        outline-offset: 2px;
+      }
     }
 
     .story,
@@ -167,6 +205,11 @@ const CYCLE = ['Задача', 'База знаний', 'План', 'Код', '�
       grid-column: 1 / -1;
       justify-self: center;
       margin: 0;
+      text-align: center;
+      b {
+        color: var(--c-ink-700);
+        font-weight: 500;
+      }
       color: var(--c-ink-400);
       font-size: var(--fs-sm);
       animation: rise 600ms var(--ease-out) 600ms both;
@@ -199,6 +242,10 @@ const CYCLE = ['Задача', 'База знаний', 'План', 'Код', '�
       .title {
         font-size: var(--fs-xl);
       }
+      .close {
+        top: var(--sp-4);
+        right: var(--sp-4);
+      }
     }
 
     @media (prefers-reduced-motion: reduce) {
@@ -209,6 +256,7 @@ const CYCLE = ['Задача', 'База знаний', 'План', 'Код', '�
   `,
 })
 export class TetraInsideInfoComponent {
+  readonly closed = output<void>();
   protected readonly cycle = CYCLE;
   private readonly metrics = toSignal(inject(AgentApi).metrics());
 

@@ -7,7 +7,7 @@ export function randomId(length = 6): string {
   return Array.from(bytes, (b) => ALPHABET[b % ALPHABET.length]).join('');
 }
 
-/** ID задачи: TRI-7K3F9Q. Демо-задачи имеют фиксированные TRI-001…TRI-015. */
+/** ID задачи: TRI-7K3F9Q. Стартовые задачи имеют фиксированные TRI-001…TRI-015. */
 export function newTaskId(): string {
   return `TRI-${randomId(6)}`;
 }

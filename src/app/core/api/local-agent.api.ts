@@ -4,6 +4,7 @@ import { map, Observable } from 'rxjs';
 import { AGENT_IDS, AGENT_TYPES, AgentStatus, AgentType, DashboardMetrics, DayPoint, Task } from '../models';
 import { SessionService } from '../services/session.service';
 import { AGENT_PROFILES } from '../data/agents.data';
+import { routeAgent } from '../data/playbooks';
 import { AgentApi } from './agent.api';
 
 export const SUCCESS_TARGET = 0.8;
@@ -57,7 +58,8 @@ function computeMetrics(tasks: Task[]): DashboardMetrics {
   const finished = tasks.filter((t) => t.agentDurationMin);
   const perAgent = Object.fromEntries(
     AGENT_TYPES.map((a) => {
-      const own = tasks.filter((t) => t.agent === a || (!t.agent && t.requestedAgent === a));
+      // Ещё не назначенные задачи относим к агенту, которого выберет Orchestrator.
+      const own = tasks.filter((t) => (t.agent ?? t.requestedAgent ?? routeAgent(t.title)) === a);
       return [a, { total: own.length, successRate: rate(decided(own)), load: tasks.length ? own.length / tasks.length : 0 }];
     }),
   ) as Record<AgentType, { total: number; successRate: number; load: number }>;
@@ -68,7 +70,7 @@ function computeMetrics(tasks: Task[]): DashboardMetrics {
   return {
     total: tasks.length,
     accepted: tasks.filter((t) => t.status === 'accepted').length,
-    inProgress: tasks.filter((t) => t.status === 'in_progress' || t.status === 'rework').length,
+    inProgress: tasks.filter((t) => t.status === 'in_progress').length,
     onReview: tasks.filter((t) => t.status === 'review').length,
     successRate: rate(decided(tasks)),
     successTarget: SUCCESS_TARGET,

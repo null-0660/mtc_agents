@@ -70,12 +70,13 @@
   margin-top: var(--sp-4);
 
   app-donut-chart {
-    flex: 0 0 140px;
+    flex: 0 0 128px;
   }
 }
 
 .legend {
   flex: 1;
+  min-width: 0;
   margin: 0;
   padding: 0;
   list-style: none;
@@ -89,6 +90,7 @@
   }
 
   &__dot {
+    flex: none;
     width: 8px;
     height: 8px;
     border-radius: var(--r-pill);
@@ -96,6 +98,10 @@
 
   &__label {
     flex: 1;
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
   }
 
   &__value {

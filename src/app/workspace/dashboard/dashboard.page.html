@@ -5,13 +5,13 @@
       <p class="lead">Команда TRINITY: задачи, прогресс и результаты в одном месте.</p>
     </div>
     <div class="head__actions">
-      <span class="chip">Демо-данные · 7 дней</span>
+      <span class="chip">Последние 7 дней</span>
       <a routerLink="/workspace/chat" class="btn btn--primary btn--sm">+ Новая задача</a>
     </div>
   </header>
 
   <section class="kpis" aria-label="Ключевые показатели">
-    <app-kpi-card label="Всего задач" [value]="m.total" hint="Цель защиты — 15 (по 5 на агента)" />
+    <app-kpi-card label="Всего задач" [value]="m.total" hint="Контрольный набор — 15 (по 5 на агента)" />
     <app-kpi-card label="Успешно" [value]="pct(m.successRate)" [hint]="'Цель ≥ ' + pct(m.successTarget) + ' · принято с первой попытки'" [tone]="successTone()" />
     <app-kpi-card label="В работе" [value]="m.inProgress" hint="Агенты выполняют" />
     <app-kpi-card label="На проверке" [value]="m.onReview" hint="Ожидают Human Review" />

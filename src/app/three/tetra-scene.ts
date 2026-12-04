@@ -190,6 +190,9 @@ export class TetraScene {
   private lastInsideE = -1;
   /** 0..1 — текущая «глубина» внутри (с easing). */
   private insideE = 0;
+  private zoom = 1;
+  private zoomWant = 1;
+  private lastAtomDrag = 0;
   private readonly insideCenter = new Vector3();
   private readonly camWant = new Vector3();
   private readonly lookTarget = new Vector3();
@@ -205,6 +208,9 @@ export class TetraScene {
   private readonly sScale = new Map<AgentId, number>(ORDER.map((id) => [id, 1]));
   private readonly gOpacity = new Map<AgentId, number>(ORDER.map((id) => [id, 0.14]));
   private readonly pulses: Pulse[] = [];
+  private focus: { from: AgentId; to: AgentId } | null = null;
+  private focusE = 0;
+  private nextFocusPulse = 0;
   private readonly ripples: Ripple[] = [];
   private readonly textures: Texture[] = [];
   private readonly glowTex: CanvasTexture;
@@ -398,6 +404,25 @@ export class TetraScene {
     if (active) this.wake();
   }
 
+  /**
+   * Передача текущей задачи: фоновые импульсы гаснут, по ребру from → to
+   * идут крупные заметные импульсы. null — обычный фон.
+   */
+  setFocus(focus: { from: AgentId; to: AgentId } | null): void {
+    const same = focus && this.focus && focus.from === this.focus.from && focus.to === this.focus.to;
+    if (same || (!focus && !this.focus)) return;
+    const was = this.focus;
+    this.focus = focus;
+    if (focus) {
+      this.nextFocusPulse = 0;
+    } else if (was && !this.opts.reducedMotion) {
+      // вернуть фоновые импульсы, погасшие за время фокуса
+      const missing = this.pulses.filter((p) => p.ambient && !p.sprite.visible).length;
+      for (let i = 0; i < missing; i++) this.spawnAmbient(Math.random() * 0.5);
+    }
+    this.wake();
+  }
+
   setHighlight(id: AgentId | null): void {
     if (id && id !== this.highlighted) this.flash.set(id, 1);
     this.highlighted = id;
@@ -487,12 +512,52 @@ export class TetraScene {
   enter(): void {
     if (!this.introDone || this.pose.scale < 0.05) return;
     this.insideWant = true;
+    this.zoom = 1;
+    this.zoomWant = 1;
+    this.core.reset();
     ORDER.forEach((id) => this.flash.set(id, 0.8));
     this.dunes.puff(0.5);
     this.wake();
   }
 
-  /** Вылететь обратно (скролл, клик, клавиша). */
+  /** Внутри: вращение атома указателем. */
+  atomDragStart(): void {
+    this.core.beginDrag();
+    this.wake();
+  }
+
+  atomDragBy(dx: number, dy: number): void {
+    const now = performance.now();
+    const dt = this.lastAtomDrag ? (now - this.lastAtomDrag) / 1000 : 1 / 60;
+    this.lastAtomDrag = now;
+    this.core.dragBy(dx, dy, dt);
+    this.wake();
+  }
+
+  atomDragEnd(): void {
+    this.lastAtomDrag = 0;
+    this.core.endDrag();
+  }
+
+  /** Внутри: клик — импульс и смена формы атома. */
+  atomPulse(): void {
+    this.core.pulse();
+    this.wake();
+  }
+
+  /** Внутри: толчок вращения (стрелки). */
+  atomSpin(x: number, y: number): void {
+    this.core.spin(x, y);
+    this.wake();
+  }
+
+  /** Внутри: колесо приближает / отдаляет атом. */
+  atomZoom(deltaY: number): void {
+    this.zoomWant = clamp(this.zoomWant * Math.exp(deltaY * 0.0008), 0.7, 1.8);
+    this.wake();
+  }
+
+  /** Вылететь обратно (Esc, пробел, двойной клик, кнопка). */
   exit(): void {
     if (!this.insideWant) return;
     this.insideWant = false;
@@ -717,12 +782,23 @@ export class TetraScene {
 
   /** Orchestrator раз в несколько секунд «отдаёт задачу» случайному агенту. */
   private dispatch(now: number): void {
-    if (this.opts.reducedMotion || this.flowState || this.dragging || !this.autoRotate) return;
+    if (this.opts.reducedMotion || this.flowState || this.focus || this.dragging || !this.autoRotate) return;
     if (now < this.nextDispatch) return;
     this.nextDispatch = now + 3200 + Math.random() * 2600;
     const to = EXECUTORS[Math.floor(Math.random() * EXECUTORS.length)];
     this.flash.set('orchestrator', 0.6);
-    this.spawnPulse(this.positions.orchestrator, this.positions[to], 1.1, 0.55, false, to, this.accent.get(to)!);
+    this.spawnPulse(this.positions.orchestrator, this.positions[to], 1.1, 0.7, false, to, this.accent.get(to)!);
+  }
+
+  /** Импульсы текущей задачи по ребру фокуса. */
+  private updateFocus(now: number, dt: number): void {
+    this.focusE = damp(this.focusE, this.focus ? 1 : 0, 3, dt);
+    const f = this.focus;
+    if (!f || this.flowState || now < this.nextFocusPulse) return;
+    this.nextFocusPulse = now + (this.opts.reducedMotion ? 2400 : 1250);
+    this.flash.set(f.from, Math.max(this.flash.get(f.from)!, 0.8));
+    this.spawnRipple(f.from, 0.8);
+    this.spawnPulse(this.positions[f.from], this.positions[f.to], 0.75, 0.95, false, f.to, this.accent.get(f.to)!);
   }
 
   private kick(v: number): void {
@@ -753,6 +829,7 @@ export class TetraScene {
     this.updateInside(dt);
     this.updateHover();
     this.dispatch(now);
+    this.updateFocus(now, dt);
     this.updatePulses(dt);
     this.updateRipples(dt);
     this.updateHighlights(dt);
@@ -865,14 +942,15 @@ export class TetraScene {
     const e = easeInOutCubic(this.insideP);
     this.insideE = e;
     const fl = Math.max(...ORDER.map((id) => this.flash.get(id)!));
-    this.core.update(dt, clamp((e - 0.45) / 0.55, 0, 1), fl, this.opts.reducedMotion);
+    this.core.update(dt, clamp((e - 0.45) / 0.55, 0, 1), fl, this.opts.reducedMotion, this.pointer);
+    this.zoom = damp(this.zoom, this.zoomWant, 5, dt);
     if (e === 0 && this.lastInsideE === 0) return;
 
     // Камера летит в центр тетраэдра сквозь переднюю грань и смотрит на ядро.
     this.poseGroup.getWorldPosition(this.insideCenter);
     const s = this.poseGroup.scale.x;
     this.core.group.getWorldPosition(this.insideCenter);
-    this.camWant.set(this.insideCenter.x, this.insideCenter.y, this.insideCenter.z + 0.42 * s);
+    this.camWant.set(this.insideCenter.x, this.insideCenter.y, this.insideCenter.z + 0.42 * s * this.zoom);
     this.camera.position.set(0, 0, CAMERA_Z).lerp(this.camWant, e);
     this.lookTarget.set(0, 0, 0).lerp(this.insideCenter, e);
     this.camera.lookAt(this.lookTarget);
@@ -909,13 +987,13 @@ export class TetraScene {
           this.flash.set(p.arriveAt, 1);
           this.spawnRipple(p.arriveAt, 1.2);
         }
-        if (p.ambient && !this.opts.reducedMotion) this.spawnAmbient();
+        if (p.ambient && !this.focus && !this.opts.reducedMotion) this.spawnAmbient();
         continue;
       }
       const k = easeInOutCubic(p.t);
       p.sprite.position.lerpVectors(p.from, p.to, k);
       const fade = Math.sin(Math.PI * p.t);
-      p.sprite.material.opacity = (p.ambient ? 0.75 : 1) * fade * (1 - this.insideE);
+      p.sprite.material.opacity = (p.ambient ? 0.75 * (1 - this.focusE) : 1) * fade * (1 - this.insideE);
       p.sprite.scale.setScalar(p.size * (0.6 + 0.4 * fade));
     }
   }

@@ -362,3 +362,11 @@ textarea.input {
 .tetra-pointer body {
   cursor: pointer;
 }
+
+// Внутри тетраэдра страница не прокручивается, жесты — атому.
+.tetra-inside,
+.tetra-inside body {
+  overflow: hidden;
+  overscroll-behavior: none;
+  touch-action: none;
+}

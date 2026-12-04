@@ -12,6 +12,8 @@ import type { TetraPoseName } from './tetra-poses';
 export class TetraController {
   readonly pose = signal<TetraPoseName>('hero');
   readonly highlight = signal<AgentId | null>(null);
+  /** Передача текущей задачи (from → to); null — фоновая анимация. */
+  readonly focus = signal<{ from: AgentId; to: AgentId } | null>(null);
   readonly autoRotate = signal(true);
   /** Камера внутри тетраэдра — страница прячет контент. */
   readonly inside = signal(false);
@@ -49,6 +51,7 @@ export class TetraController {
     this.stopFlow();
     this.exitInside();
     this.highlight.set(null);
+    this.focus.set(null);
     this.autoRotate.set(true);
   }
 }

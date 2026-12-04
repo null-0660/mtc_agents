@@ -74,6 +74,7 @@ export class TetraCanvasComponent {
       this.scene?.setDunes(DUNES[name] ?? 0);
     });
     effect(() => this.scene?.setHighlight(this.ctrl.highlight()));
+    effect(() => this.scene?.setFocus(this.ctrl.focus()));
     effect(() => this.scene?.setAutoRotate(this.ctrl.autoRotate()));
   }
 
@@ -112,8 +113,11 @@ export class TetraCanvasComponent {
     scene.onInside = (e) => {
       el.style.setProperty('--inside', e.toFixed(3));
       const hidden = e > 0.001;
-      if (hidden !== this.ctrl.inside()) this.ctrl.inside.set(hidden);
-      const info = scene.inside && e > 0.6;
+      if (hidden !== this.ctrl.inside()) {
+        this.ctrl.inside.set(hidden);
+        document.documentElement.classList.toggle('tetra-inside', hidden);
+      }
+      const info = e > 0.35;
       if (info !== this.infoShown()) this.infoShown.set(info);
     };
 
@@ -122,6 +126,7 @@ export class TetraCanvasComponent {
     scene.setPose(resolvePose(this.ctrl.pose(), this.mobile), true);
     scene.setDunes(DUNES[this.ctrl.pose()] ?? 0);
     scene.setHighlight(this.ctrl.highlight());
+    scene.setFocus(this.ctrl.focus());
     scene.setAutoRotate(this.ctrl.autoRotate());
 
     const ro = new ResizeObserver(resize);
@@ -143,8 +148,36 @@ export class TetraCanvasComponent {
     const hit = (e: PointerEvent) =>
       isInteractive(e.target) ? null : scene.hitTest(e.clientX, e.clientY, el.getBoundingClientRect());
 
+    // Внутри тетраэдра: тянуть — вращать атом, клик — импульс, колесо — масштаб.
+    // Выход — двойной клик, Esc, пробел, кнопка «×» или «Назад» в браузере.
+    const canEnter = this.labelStyle() === 'pill';
+    let enteredAt = 0;
+    let atomDrag: { x: number; y: number; moved: number } | null = null;
+    let pulseTimer = 0;
+    const HISTORY_KEY = 'tetraInside';
+    const leave = () => {
+      if (!scene.inside || performance.now() - enteredAt < 400) return;
+      clearTimeout(pulseTimer);
+      scene.exit();
+      if ((history.state as Record<string, unknown> | null)?.[HISTORY_KEY]) history.back();
+    };
+    this.leaveInside = leave;
+
     const onMove = (e: PointerEvent) => {
       scene.setPointer(e.clientX, e.clientY, el.getBoundingClientRect());
+      if (atomDrag) {
+        const dx = e.clientX - atomDrag.x;
+        const dy = e.clientY - atomDrag.y;
+        atomDrag.moved += Math.abs(dx) + Math.abs(dy);
+        atomDrag.x = e.clientX;
+        atomDrag.y = e.clientY;
+        scene.atomDragBy(dx, dy);
+        return;
+      }
+      if (scene.inside) {
+        if (e.pointerType === 'mouse') setCursor(isInteractive(e.target) ? '' : 'grab');
+        return;
+      }
       if (drag) {
         const dx = e.clientX - drag.x;
         const dy = e.clientY - drag.y;
@@ -158,34 +191,53 @@ export class TetraCanvasComponent {
       const h = hit(e);
       setCursor(!h ? '' : h.kind === 'vertex' ? 'pointer' : 'grab');
     };
-    // Двойной клик по тетраэдру — влетаем внутрь; любой клик, скролл или клавиша — вылетаем.
-    const canEnter = this.labelStyle() === 'pill';
-    let enteredAt = 0;
-    const leave = () => {
-      if (!scene.inside || performance.now() - enteredAt < 400) return false;
-      scene.exit();
-      return true;
-    };
     const onDbl = (e: MouseEvent) => {
-      if (!canEnter || scene.inside || isInteractive(e.target)) return;
+      if (isInteractive(e.target)) return;
+      if (scene.inside) {
+        clearTimeout(pulseTimer); // второй клик двойного клика — не импульс
+        leave();
+        return;
+      }
+      if (!canEnter) return;
       if (!scene.hitTest(e.clientX, e.clientY, el.getBoundingClientRect(), true)) return;
       window.getSelection()?.removeAllRanges();
       enteredAt = performance.now();
       scene.enter();
+      history.pushState({ ...(history.state ?? {}), [HISTORY_KEY]: true }, '');
+    };
+    const onPop = () => {
+      if (scene.inside) scene.exit();
     };
     const onWheel = (e: WheelEvent) => {
       if (!scene.inside) return;
       e.preventDefault();
-      leave();
+      scene.atomZoom(e.deltaY);
+    };
+    const ARROWS: Record<string, [number, number]> = {
+      ArrowUp: [-1.6, 0],
+      ArrowDown: [1.6, 0],
+      ArrowLeft: [0, -1.6],
+      ArrowRight: [0, 1.6],
     };
     const onKey = (e: KeyboardEvent) => {
-      if (!scene.inside) return;
-      if ([' ', 'PageDown', 'PageUp', 'ArrowDown', 'ArrowUp', 'Home', 'End'].includes(e.key)) e.preventDefault();
-      leave();
+      if (!scene.inside || isInteractive(e.target)) return;
+      if (e.key === 'Escape' || e.key === ' ' || e.key === 'Backspace') {
+        e.preventDefault();
+        leave();
+      } else if (ARROWS[e.key]) {
+        e.preventDefault();
+        scene.atomSpin(...ARROWS[e.key]);
+      } else if (['PageDown', 'PageUp', 'Home', 'End'].includes(e.key)) {
+        e.preventDefault();
+      }
     };
     const onDown = (e: PointerEvent) => {
       if (scene.inside) {
-        leave();
+        if (e.button !== 0 || isInteractive(e.target)) return;
+        e.preventDefault();
+        atomDrag = { x: e.clientX, y: e.clientY, moved: 0 };
+        scene.atomDragStart();
+        setCursor('grabbing');
         return;
       }
       if (e.button !== 0 || e.pointerType !== 'mouse') return;
@@ -196,7 +248,19 @@ export class TetraCanvasComponent {
       scene.beginDrag();
       setCursor('grabbing');
     };
-    const onUp = () => {
+    const onUp = (e: PointerEvent) => {
+      if (atomDrag) {
+        const click = atomDrag.moved < 5;
+        atomDrag = null;
+        scene.atomDragEnd();
+        setCursor(e.pointerType === 'mouse' ? 'grab' : '');
+        // Импульс чуть позже — чтобы двойной клик (выход) его не запускал.
+        if (click) {
+          clearTimeout(pulseTimer);
+          pulseTimer = window.setTimeout(() => scene.atomPulse(), 260);
+        }
+        return;
+      }
       if (!drag) return;
       const click = drag.moved < 5;
       scene.endDrag();
@@ -206,11 +270,10 @@ export class TetraCanvasComponent {
     };
     const onLeave = () => {
       scene.clearPointer();
-      if (!drag) setCursor('');
+      if (!drag && !atomDrag) setCursor('');
     };
     let lastY = window.scrollY;
     const onScroll = () => {
-      if (scene.inside) leave();
       scene.nudge(window.scrollY - lastY);
       lastY = window.scrollY;
     };
@@ -223,6 +286,7 @@ export class TetraCanvasComponent {
     window.addEventListener('dblclick', onDbl);
     window.addEventListener('wheel', onWheel, { passive: false });
     window.addEventListener('keydown', onKey);
+    window.addEventListener('popstate', onPop);
 
     const onMq = () => this.mobileNow.set(mq.matches);
     mq.addEventListener('change', onMq);
@@ -239,6 +303,9 @@ export class TetraCanvasComponent {
       window.removeEventListener('dblclick', onDbl);
       window.removeEventListener('wheel', onWheel);
       window.removeEventListener('keydown', onKey);
+      window.removeEventListener('popstate', onPop);
+      clearTimeout(pulseTimer);
+      document.documentElement.classList.remove('tetra-inside');
       setCursor('');
       mq.removeEventListener('change', onMq);
     };
@@ -247,6 +314,8 @@ export class TetraCanvasComponent {
   }
 
   private cleanup: () => void = () => {};
+  /** Выйти из тетраэдра (кнопка «×» в инфо). */
+  protected leaveInside: () => void = () => {};
 
   private placeLabels(v: Record<AgentId, ProjectedVertex>, visible: boolean): void {
     if (visible !== this.visible()) this.visible.set(visible);

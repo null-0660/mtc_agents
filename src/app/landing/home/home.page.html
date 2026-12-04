@@ -11,7 +11,9 @@
       <a routerLink="/about" class="btn btn--secondary btn--lg">Что такое TRINITY?</a>
     </div>
   </div>
-  <a routerLink="/how-it-works" class="hero__scroll">Как это работает ↓</a>
+  <a href="#how" class="hero__scroll" (click)="scrollTo($event, 'how')">Как это работает ↓</a>
 </section>
+
+<app-how-preview id="how" />
 
 <app-cta-section />

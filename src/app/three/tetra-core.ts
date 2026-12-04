@@ -9,6 +9,8 @@ import {
   Points,
   ShaderMaterial,
   SphereGeometry,
+  Vector2,
+  Vector3,
 } from 'three';
 
 export interface TetraCoreColors {
@@ -23,10 +25,26 @@ export interface TetraCoreColors {
  *  — три классические орбиты (под 60°), по ним бегут электроны-агенты
  *    со светящимся хвостом;
  *  — мягкое электронное облако вокруг.
+ * Интерактив: перетаскивание вращает атом с инерцией, клик — импульс и смена формы,
+ * курсор слегка поворачивает атом к себе и «разогревает» ядро.
  * Размеры — в координатах тетраэдра (радиус описанной сферы ≈ 1.45).
  */
 const ORBIT_A = 0.21;
-const ORBIT_B = 0.075;
+
+/** Формы атома: повороты трёх орбит (x, y, z) и сплюснутость эллипса (b / a). */
+interface AtomForm {
+  rot: [number, number, number][];
+  flat: number;
+}
+const T = Math.PI / 3;
+const FORMS: AtomForm[] = [
+  // классический атом — три эллипса под 60°
+  { rot: [[0, 0, 0], [0, 0, T], [0, 0, 2 * T]], flat: 0.36 },
+  // гироскоп — три почти круглые взаимно перпендикулярные орбиты
+  { rot: [[0, 0, 0], [Math.PI / 2, 0, 0], [0, Math.PI / 2, 0]], flat: 0.92 },
+  // веер — орбиты расходятся вокруг общей оси
+  { rot: [[Math.PI / 2, 0, 0], [Math.PI / 2, T, 0], [Math.PI / 2, 2 * T, 0]], flat: 0.22 },
+];
 
 const TRAIL_VERTEX = /* glsl */ `
   uniform float uHead;
@@ -92,11 +110,17 @@ const CLOUD_FRAGMENT = /* glsl */ `
 
 interface Orbit {
   pivot: Group;
+  /** Эллипс: окружность, сплющенная по y. */
+  ring: Group;
   electron: Mesh<SphereGeometry, MeshPhysicalMaterial>;
   mats: ShaderMaterial[];
   speed: number;
-  phase: number;
+  /** Положение электрона на орбите, 0..1. */
+  head: number;
+  rot: Vector3;
 }
+
+const damp = (a: number, b: number, k: number, dt: number) => a + (b - a) * (1 - Math.exp(-k * dt));
 
 export class TetraCore {
   readonly group = new Group();
@@ -107,6 +131,16 @@ export class TetraCore {
   private readonly cloud: Points<BufferGeometry, ShaderMaterial>;
   private readonly mats: ShaderMaterial[] = [];
   private time = 0;
+
+  // Интерактив
+  private readonly userRot = new Vector2();
+  private readonly rotVel = new Vector2();
+  private dragging = false;
+  private readonly lookCur = new Vector2();
+  private excite = 0;
+  private heat = 0;
+  private form = 0;
+  private flat = FORMS[0].flat;
 
   constructor(colors: TetraCoreColors, pixelRatio: number, mobile: boolean) {
     const seg = mobile ? 16 : 28;
@@ -142,14 +176,16 @@ export class TetraCore {
     const electrons = [colors.agents[1], colors.agents[2], colors.agents[3].clone().lerp(colors.agents[0], 0.6)];
     electrons.forEach((c, i) => {
       const pivot = new Group();
-      pivot.rotation.z = (i * Math.PI) / 3;
+      const ring = new Group();
+      const r0 = FORMS[0].rot[i];
+      pivot.rotation.set(...r0);
 
       const pts = mobile ? 160 : 320;
       const pos: number[] = [];
       const ang: number[] = [];
       for (let k = 0; k < pts; k++) {
         const t = k / pts;
-        pos.push(Math.cos(t * Math.PI * 2) * ORBIT_A, Math.sin(t * Math.PI * 2) * ORBIT_B, 0);
+        pos.push(Math.cos(t * Math.PI * 2) * ORBIT_A, Math.sin(t * Math.PI * 2) * ORBIT_A, 0);
         ang.push(t);
       }
       const g = new BufferGeometry();
@@ -192,10 +228,19 @@ export class TetraCore {
           emissiveIntensity: 0.5,
         }),
       );
-      pivot.add(line, glow, electron);
+      ring.add(line, glow);
+      pivot.add(ring, electron);
       this.atom.add(pivot);
       this.mats.push(lineMat, glowMat);
-      this.orbits.push({ pivot, electron, mats: [lineMat, glowMat], speed: 0.32 + i * 0.07, phase: i / 3 });
+      this.orbits.push({
+        pivot,
+        ring,
+        electron,
+        mats: [lineMat, glowMat],
+        speed: 0.32 + i * 0.07,
+        head: i / 3,
+        rot: new Vector3(...r0),
+      });
     });
 
     // Электронное облако — мягкая дымка вокруг.
@@ -231,37 +276,114 @@ export class TetraCore {
     this.group.visible = false;
   }
 
-  /** show 0..1 — насколько мы внутри; flash — вспышка от импульсов агентов. */
-  update(dt: number, show: number, flash: number, still: boolean): void {
+  /** Начать вращение атома указателем. */
+  beginDrag(): void {
+    this.dragging = true;
+    this.rotVel.set(0, 0);
+  }
+
+  /** Сдвиг указателя в пикселях → поворот; скорость копится для инерции. */
+  dragBy(dx: number, dy: number, dt: number): void {
+    const k = 0.0075;
+    this.userRot.x += dy * k;
+    this.userRot.y += dx * k;
+    const step = Math.max(dt, 1 / 120);
+    this.rotVel.set(damp(this.rotVel.x, (dy * k) / step, 14, step), damp(this.rotVel.y, (dx * k) / step, 14, step));
+  }
+
+  endDrag(): void {
+    this.dragging = false;
+  }
+
+  /** Толчок вращения (стрелки на клавиатуре). */
+  spin(x: number, y: number): void {
+    this.rotVel.x += x;
+    this.rotVel.y += y;
+  }
+
+  /** Клик: импульс по атому и плавный переход к следующей форме. */
+  pulse(): void {
+    this.excite = 1;
+    this.form = (this.form + 1) % FORMS.length;
+  }
+
+  /** Сброс при входе: классическая форма, без накопленного вращения. */
+  reset(): void {
+    this.userRot.set(0, 0);
+    this.rotVel.set(0, 0);
+    this.excite = 0;
+    this.form = 0;
+  }
+
+  /**
+   * show 0..1 — насколько мы внутри; flash — вспышка от импульсов агентов;
+   * pointer — курсор в NDC (атом в центре экрана).
+   */
+  update(dt: number, show: number, flash: number, still: boolean, pointer: Vector2): void {
     this.group.visible = show > 0.01;
     if (!this.group.visible) return;
-    if (!still) this.time += dt;
+    const live = still ? 0 : dt;
+    this.time += live;
     const t = this.time;
 
-    this.group.scale.setScalar(0.6 + 0.6 * show);
-    // Атом чуть покачивается — видно, что он объёмный.
-    this.atom.rotation.set(0.35 + Math.sin(t * 0.3) * 0.12, Math.sin(t * 0.21) * 0.35, 0);
-    this.cloud.rotation.y = t * 0.05;
+    // Инерция вращения пользователя.
+    if (!this.dragging) {
+      this.userRot.x += this.rotVel.x * live;
+      this.userRot.y += this.rotVel.y * live;
+      this.rotVel.multiplyScalar(Math.exp(-2.2 * dt));
+    }
+    this.userRot.x = Math.max(-1.4, Math.min(1.4, this.userRot.x));
+
+    // Курсор: атом чуть поворачивается к нему, близко к центру — ядро «греется».
+    const onScreen = Math.abs(pointer.x) <= 1 && Math.abs(pointer.y) <= 1;
+    this.lookCur.set(
+      damp(this.lookCur.x, onScreen ? pointer.x : 0, 3, dt),
+      damp(this.lookCur.y, onScreen ? pointer.y : 0, 3, dt),
+    );
+    const near = onScreen ? Math.max(0, 1 - Math.hypot(pointer.x, pointer.y) / 0.35) : 0;
+    this.heat = damp(this.heat, near, 4, dt);
+    this.excite *= Math.exp(-2.4 * dt);
+    const ex = this.excite;
+
+    this.group.scale.setScalar((0.6 + 0.6 * show) * (1 + 0.06 * ex));
+    this.atom.rotation.set(
+      0.35 + Math.sin(t * 0.3) * 0.12 + this.userRot.x - this.lookCur.y * 0.25,
+      Math.sin(t * 0.21) * 0.35 + this.userRot.y + this.lookCur.x * 0.35,
+      0,
+    );
+    this.cloud.rotation.y = t * 0.05 + this.userRot.y * 0.5;
+    this.cloud.scale.setScalar(1 + 0.45 * ex + 0.08 * this.heat);
 
     this.nucleus.rotation.set(t * 0.4, t * 0.55, 0);
-    const beat = 1 + 0.05 * Math.sin(t * 2.4) + flash * 0.2;
+    const beat = 1 + 0.05 * Math.sin(t * 2.4) + flash * 0.2 + 0.12 * this.heat;
     this.nucleus.scale.setScalar(beat);
     this.nucleons.forEach((p) => {
-      const j = 1 + 0.12 * Math.sin(t * 1.7 + p.phase);
+      const j = (1 + 0.12 * Math.sin(t * 1.7 + p.phase)) * (1 + 2.2 * ex);
       p.mesh.position.set(p.home[0] * j, p.home[1] * j, p.home[2] * j);
+      (p.mesh.material as MeshPhysicalMaterial).emissiveIntensity = 0.2 + 0.5 * this.heat + 0.8 * ex;
     });
 
-    for (const o of this.orbits) {
-      const head = (o.phase + t * o.speed) % 1;
-      const a = head * Math.PI * 2;
-      o.electron.position.set(Math.cos(a) * ORBIT_A, Math.sin(a) * ORBIT_B, 0);
-      o.electron.scale.setScalar(show);
+    // Плавный переход между формами.
+    const form = FORMS[this.form];
+    this.flat = damp(this.flat, form.flat, 3, dt);
+    const boost = 1 + 2.5 * ex + 0.6 * this.heat;
+    this.orbits.forEach((o, i) => {
+      const target = form.rot[i];
+      o.rot.set(damp(o.rot.x, target[0], 3, dt), damp(o.rot.y, target[1], 3, dt), damp(o.rot.z, target[2], 3, dt));
+      o.pivot.rotation.set(o.rot.x, o.rot.y, o.rot.z);
+      o.pivot.scale.setScalar(1 + 0.25 * ex);
+      o.ring.scale.set(1, this.flat, 1);
+
+      o.head = (o.head + live * o.speed * boost) % 1;
+      const a = o.head * Math.PI * 2;
+      o.electron.position.set(Math.cos(a) * ORBIT_A, Math.sin(a) * ORBIT_A * this.flat, 0);
+      o.electron.scale.setScalar(show * (1 + 0.5 * ex));
       for (const m of o.mats) {
-        m.uniforms['uHead'].value = head;
-        m.uniforms['uShow'].value = show;
+        m.uniforms['uHead'].value = o.head;
+        m.uniforms['uShow'].value = show * (1 + 0.4 * ex);
       }
-    }
+    });
     this.cloud.material.uniforms['uTime'].value = t;
-    this.cloud.material.uniforms['uShow'].value = show * 0.8;
+    this.cloud.material.uniforms['uShow'].value = show * (0.8 + 0.4 * ex);
   }
 }

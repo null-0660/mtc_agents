@@ -65,13 +65,31 @@ export class ChatThreadComponent {
   });
 
   constructor() {
-    // Подсвечиваем в тетраэдре того, кто сейчас работает.
+    // Пока задача в работе: подсвечиваем исполнителя и показываем только её передачу.
+    // Задача завершена — подсветка и фокус снимаются.
     effect(() => {
       const t = this.task();
-      const running = t?.status === 'in_progress' ? t.steps.find((s) => s.state === 'running') : undefined;
-      this.tetra.highlight.set(running?.agent ?? t?.agent ?? null);
+      if (t?.status !== 'in_progress') {
+        this.tetra.highlight.set(null);
+        this.tetra.focus.set(null);
+        return;
+      }
+      const active = t.steps.find((s) => s.state !== 'done');
+      const agent = t.agent ?? t.requestedAgent;
+      this.tetra.highlight.set(active?.agent ?? agent ?? 'orchestrator');
+      if (!agent) {
+        this.tetra.focus.set(null);
+      } else if (active?.kind === 'ready') {
+        // агент сдаёт результат — импульсы обратно к Orchestrator
+        this.tetra.focus.set({ from: agent, to: 'orchestrator' });
+      } else {
+        this.tetra.focus.set({ from: 'orchestrator', to: agent });
+      }
     });
-    inject(DestroyRef).onDestroy(() => this.tetra.highlight.set(null));
+    inject(DestroyRef).onDestroy(() => {
+      this.tetra.highlight.set(null);
+      this.tetra.focus.set(null);
+    });
 
     // Автопрокрутка вниз при новых сообщениях.
     // При открытии чата — сразу вниз (и ещё раз после анимаций появления), дальше — плавно.
