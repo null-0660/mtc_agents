@@ -1,3 +1,4 @@
+import { ViewportScroller } from '@angular/common';
 import { ChangeDetectionStrategy, Component, inject } from '@angular/core';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { NavigationEnd, Router, RouterOutlet } from '@angular/router';
@@ -67,6 +68,13 @@ export class LandingShellComponent {
     const router = inject(Router);
     const tetra = this.tetra;
 
+    // Переход по #секции не прячет заголовок под липкой шапкой.
+    inject(ViewportScroller).setOffset(() => [
+      0,
+      document.querySelector('app-landing-header .header')?.getBoundingClientRect().height ?? 0,
+    ]);
+
+    let lastPath: string | null = null;
     router.events
       .pipe(
         filter((e) => e instanceof NavigationEnd),
@@ -74,6 +82,10 @@ export class LandingShellComponent {
         takeUntilDestroyed(),
       )
       .subscribe(() => {
+        // Переход к секции той же страницы (#about) — сцену не сбрасываем.
+        const path = router.url.split(/[?#]/)[0];
+        if (path === lastPath) return;
+        lastPath = path;
         let r = router.routerState.snapshot.root;
         while (r.firstChild) r = r.firstChild;
         tetra.reset();

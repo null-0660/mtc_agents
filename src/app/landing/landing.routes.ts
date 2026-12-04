@@ -1,5 +1,10 @@
-import { Routes } from '@angular/router';
+import { inject } from '@angular/core';
+import { Router, Routes } from '@angular/router';
 import { LandingShellComponent } from './shell/landing-shell.component';
+import { LandingSection } from './shared/landing-nav';
+
+/** Старые адреса разделов ведут на секции длинной главной. */
+const toSection = (id: LandingSection) => () => inject(Router).createUrlTree(['/'], { fragment: id });
 
 /** data.pose — поза тетраэдра для страницы (см. three/tetra-poses.ts). */
 export const LANDING_ROUTES: Routes = [
@@ -13,24 +18,9 @@ export const LANDING_ROUTES: Routes = [
         data: { pose: 'hero' },
         loadComponent: () => import('./home/home.page').then((m) => m.HomePage),
       },
-      {
-        path: 'about',
-        title: 'О TRINITY',
-        data: { pose: 'about' },
-        loadComponent: () => import('./about/about.page').then((m) => m.AboutPage),
-      },
-      {
-        path: 'how-it-works',
-        title: 'Как это работает · TRINITY',
-        data: { pose: 'how' },
-        loadComponent: () => import('./how-it-works/how-it-works.page').then((m) => m.HowItWorksPage),
-      },
-      {
-        path: 'architecture',
-        title: 'Архитектура · TRINITY',
-        data: { pose: 'hidden' },
-        loadComponent: () => import('./architecture/landing-architecture.page').then((m) => m.LandingArchitecturePage),
-      },
+      { path: 'about', redirectTo: toSection('about') },
+      { path: 'how-it-works', redirectTo: toSection('how') },
+      { path: 'architecture', redirectTo: toSection('architecture') },
     ],
   },
 ];

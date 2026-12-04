@@ -705,7 +705,8 @@ export class TetraScene {
 
   private flowPoint(p: FlowPoint): Vector3 {
     if (p === 'in') return this.positions.orchestrator.clone().add(new Vector3(-1.6, 1.3, 0.4));
-    if (p === 'out') return new Vector3(3.2, -0.2, 0.6);
+    // Результат поднимается над Orchestrator — «отдаётся» человеку.
+    if (p === 'out') return this.positions.orchestrator.clone().add(new Vector3(0, 0.85, 0));
     return this.positions[p].clone();
   }
 
@@ -1027,6 +1028,9 @@ export class TetraScene {
     }
     const local = easeInOutCubic(pos - i);
     this.particle.position.lerpVectors(f.points[i], f.points[i + 1], local);
+    // Подъём результата: частица плавно растёт и светится сильнее.
+    const rising = i === segs - 1 && f.ids[i + 1] === null && f.ids[i] !== null;
+    this.particle.scale.setScalar(rising ? 1 + 0.7 * local : 1);
     const op = Math.min(1, k * 8, (1 - k) * 8 + 0.15);
     this.particle.material.opacity = op;
     this.particleGlow.material.opacity = op * 0.8;
@@ -1038,6 +1042,7 @@ export class TetraScene {
       }
       this.flowState = null;
       this.particle.visible = false;
+      this.particle.scale.setScalar(1);
       f.resolve(true);
     }
   }

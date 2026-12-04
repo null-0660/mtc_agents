@@ -70,12 +70,23 @@ export class TetraCanvasComponent {
 
     effect(() => {
       const name = this.ctrl.pose();
-      this.scene?.setPose(resolvePose(name, this.mobileNow()));
+      const mobile = this.mobileNow();
+      this.scene?.setPose(resolvePose(name, mobile));
       this.scene?.setDunes(DUNES[name] ?? 0);
     });
-    effect(() => this.scene?.setHighlight(this.ctrl.highlight()));
-    effect(() => this.scene?.setFocus(this.ctrl.focus()));
-    effect(() => this.scene?.setAutoRotate(this.ctrl.autoRotate()));
+    // Сигналы читаем до проверки сцены — иначе, пока сцены нет, эффект ни на что не подпишется.
+    effect(() => {
+      const id = this.ctrl.highlight();
+      this.scene?.setHighlight(id);
+    });
+    effect(() => {
+      const focus = this.ctrl.focus();
+      this.scene?.setFocus(focus);
+    });
+    effect(() => {
+      const on = this.ctrl.autoRotate();
+      this.scene?.setAutoRotate(on);
+    });
   }
 
   private createScene(): TetraScene {

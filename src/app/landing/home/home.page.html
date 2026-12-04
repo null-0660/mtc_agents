@@ -8,12 +8,13 @@
     <p class="hero__lead">От данных к решениям — сила совместного интеллекта</p>
     <div class="hero__actions">
       <app-try-button size="lg" label="Попробовать →" />
-      <a routerLink="/about" class="btn btn--secondary btn--lg">Что такое TRINITY?</a>
+      <a href="#about" class="btn btn--secondary btn--lg" (click)="go($event, 'about')">Что такое TRINITY?</a>
     </div>
   </div>
-  <a href="#how" class="hero__scroll" (click)="scrollTo($event, 'how')">Как это работает ↓</a>
+  <a href="#how" class="hero__scroll" (click)="go($event, 'how')">Как это работает ↓</a>
 </section>
 
-<app-how-preview id="how" />
-
+<app-about-page id="about" class="section" />
+<app-how-it-works-page id="how" class="section" />
+<app-landing-architecture-page id="architecture" class="section" />
 <app-cta-section />

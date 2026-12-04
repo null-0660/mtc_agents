@@ -1,14 +1,15 @@
-import { ChangeDetectionStrategy, Component } from '@angular/core';
-import { RouterLink } from '@angular/router';
+import { ChangeDetectionStrategy, Component, inject } from '@angular/core';
+import { Router } from '@angular/router';
+import { goToSection } from '../shared/landing-nav';
 
 @Component({
   selector: 'app-landing-footer',
-  imports: [RouterLink],
+  imports: [],
   template: `
     <footer class="footer">
       <span>TRINITY — три специализации, единый интеллект.</span>
       <nav class="links" aria-label="Нижнее меню">
-        <a routerLink="/architecture">Архитектура</a>
+        <a href="#architecture" (click)="toArchitecture($event)">Архитектура</a>
         <span class="muted-inv">AI-агенты ML-команды</span>
       </nav>
     </footer>
@@ -41,4 +42,11 @@ import { RouterLink } from '@angular/router';
   `,
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
-export class LandingFooterComponent {}
+export class LandingFooterComponent {
+  private readonly router = inject(Router);
+
+  protected toArchitecture(e: Event): void {
+    e.preventDefault();
+    void goToSection(this.router, 'architecture');
+  }
+}

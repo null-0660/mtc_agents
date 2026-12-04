@@ -1,22 +1,36 @@
-import { ChangeDetectionStrategy, Component } from '@angular/core';
-import { RouterLink } from '@angular/router';
-import { HowPreviewComponent } from './how-preview.component';
+import { ChangeDetectionStrategy, Component, inject } from '@angular/core';
+import { Router } from '@angular/router';
+import { AboutPage } from '../about/about.page';
+import { LandingArchitecturePage } from '../architecture/landing-architecture.page';
+import { HowItWorksPage } from '../how-it-works/how-it-works.page';
 import { CtaSectionComponent } from '../shared/cta-section.component';
+import { goToSection, LandingSection } from '../shared/landing-nav';
 import { TetraSectionDirective } from '../shared/tetra-section.directive';
 import { TryButtonComponent } from '../shared/try-button.component';
 
-/** Главная: hero → «Как это работает» → финальный блок. Тетраэдр следует за секциями. */
+/**
+ * Длинная главная: hero → О TRINITY → Как это работает → Архитектура → финальный блок.
+ * Тетраэдр следует за секциями (appTetraSection), шапка прокручивает к нужной.
+ */
 @Component({
   selector: 'app-home-page',
-  imports: [RouterLink, TryButtonComponent, HowPreviewComponent, CtaSectionComponent, TetraSectionDirective],
+  imports: [
+    TryButtonComponent,
+    AboutPage,
+    HowItWorksPage,
+    LandingArchitecturePage,
+    CtaSectionComponent,
+    TetraSectionDirective,
+  ],
   templateUrl: './home.page.html',
   styleUrl: './home.page.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class HomePage {
-  protected scrollTo(e: Event, id: string): void {
+  private readonly router = inject(Router);
+
+  protected go(e: Event, id: LandingSection): void {
     e.preventDefault();
-    const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
-    document.getElementById(id)?.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'start' });
+    void goToSection(this.router, id);
   }
 }
