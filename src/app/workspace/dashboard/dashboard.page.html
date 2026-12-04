@@ -1,0 +1,94 @@
+@if (m(); as m) {
+  <header class="head">
+    <div>
+      <h2 class="title">Dashboard</h2>
+      <p class="lead">Команда TRINITY: задачи, прогресс и результаты в одном месте.</p>
+    </div>
+    <div class="head__actions">
+      <span class="chip">Демо-данные · 7 дней</span>
+      <a routerLink="/workspace/chat" class="btn btn--primary btn--sm">+ Новая задача</a>
+    </div>
+  </header>
+
+  <section class="kpis" aria-label="Ключевые показатели">
+    <app-kpi-card label="Всего задач" [value]="m.total" hint="Цель защиты — 15 (по 5 на агента)" />
+    <app-kpi-card label="Успешно" [value]="pct(m.successRate)" [hint]="'Цель ≥ ' + pct(m.successTarget) + ' · принято с первой попытки'" [tone]="successTone()" />
+    <app-kpi-card label="В работе" [value]="m.inProgress" hint="Агенты выполняют" />
+    <app-kpi-card label="На проверке" [value]="m.onReview" hint="Ожидают Human Review" />
+    <app-kpi-card label="Принято" [value]="m.accepted" hint="Результат принят человеком" />
+    <app-kpi-card label="Тесты" [value]="m.testsPassed + '/' + m.testsTotal" hint="Пройдено во всех задачах" />
+  </section>
+
+  <app-current-task [task]="current()" />
+
+  <section class="agents" aria-label="Агенты">
+    @for (a of agents; track a.id) {
+      <div class="card agent">
+        <app-meter
+          [label]="a.name"
+          [valueText]="pct(m.perAgent[a.id].successRate)"
+          [pct]="m.perAgent[a.id].successRate * 100"
+          [colorVar]="a.colorVar"
+          [target]="m.successTarget * 100"
+          [hint]="m.perAgent[a.id].total + ' задач · успешность, отметка — цель'"
+        />
+      </div>
+    }
+  </section>
+
+  <section class="row row--charts">
+    <div class="card">
+      <h3 class="card__title">Динамика задач</h3>
+      <p class="card__subtitle">Новые задачи команды за последние 7 дней</p>
+      <app-line-chart [data]="m.daily" label="Новые задачи по дням" />
+    </div>
+    <div class="card donut">
+      <h3 class="card__title">Задачи по специализациям</h3>
+      <div class="donut__body">
+        <app-donut-chart [slices]="slices()" caption="задач" />
+        <ul class="legend">
+          @for (s of slices(); track s.label) {
+            <li>
+              <span class="legend__dot" [style.background]="'var(' + s.colorVar + ')'"></span>
+              <span class="legend__label">{{ s.label }}</span>
+              <span class="legend__value">{{ s.value }}</span>
+            </li>
+          }
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="row row--three">
+    <app-human-vs-agent class="card" [agentMin]="m.avgAgentMin" [humanMin]="m.avgHumanMin" />
+
+    <div class="card">
+      <h3 class="card__title">Последние задачи</h3>
+      <ul class="recent">
+        @for (t of recent(); track t.id) {
+          <li>
+            <a [routerLink]="['/workspace/task', t.id]" class="recent__link">{{ t.title }}</a>
+            <app-status-badge [status]="t.status" />
+          </li>
+        }
+      </ul>
+    </div>
+
+    <div class="card">
+      <h3 class="card__title">Нагрузка команды</h3>
+      <div class="stack" role="img" aria-label="Доля задач по агентам">
+        @for (a of agents; track a.id) {
+          <span [style.flex]="m.perAgent[a.id].load" [style.background]="'var(' + a.colorVar + ')'"></span>
+        }
+      </div>
+      <ul class="load">
+        @for (a of agents; track a.id) {
+          <li>
+            <span>{{ a.name }}</span>
+            <span>{{ pct(m.perAgent[a.id].load) }}</span>
+          </li>
+        }
+      </ul>
+    </div>
+  </section>
+}

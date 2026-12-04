@@ -1,0 +1,65 @@
+<header class="head">
+  <h1 class="title">Architecture — устройство системы TRINITY</h1>
+  <p class="lead">4 компонента в центре. Общая инфраструктура вокруг. Human Review — перед финальным решением.</p>
+  <div class="routes" role="tablist" aria-label="Маршрут">
+    @for (r of routes; track r.id) {
+      <button
+        type="button"
+        role="tab"
+        class="chip chip--button"
+        [class.chip--dark]="routeId() === r.id"
+        [attr.aria-selected]="routeId() === r.id"
+        (click)="pickRoute(r.id)"
+      >
+        {{ r.label }}
+      </button>
+    }
+    <span class="routes__hint">Нажмите на компонент схемы</span>
+  </div>
+</header>
+
+<div class="grid">
+  <section class="card scheme">
+    <app-architecture-diagram
+      [hops]="route().hops"
+      [current]="step()"
+      [selected]="selectedId()"
+      (select)="select($event)"
+    />
+
+    <div class="route card card--soft">
+      <h2 class="route__title">Маршрут: {{ route().label }}</h2>
+      <p class="route__text">{{ route().description }}</p>
+      <ol class="route__steps">
+        @for (h of route().hops; track $index; let i = $index) {
+          <li class="route__step" [class.is-current]="i === step()" (click)="step.set(i)">
+            {{ i + 1 }} · {{ titles[h[0]] }} → {{ titles[h[1]] }}
+          </li>
+        }
+      </ol>
+      <p class="route__now">
+        Текущий шаг: {{ titles[route().hops[step()][0]] }} → {{ titles[route().hops[step()][1]] }}
+      </p>
+    </div>
+  </section>
+
+  <aside class="card info" aria-live="polite">
+    <p class="eyebrow">{{ node().kind === 'agent' ? 'Компонент TRINITY' : 'Инфраструктура' }} · {{ node().subtitle }}</p>
+    <h2 class="info__title">{{ node().title }}</h2>
+    <p class="info__text">{{ node().description }}</p>
+
+    <p class="eyebrow info__label">Функции в системе</p>
+    <ul class="info__list">
+      @for (f of node().functions; track f) {
+        <li>{{ f }}</li>
+      }
+    </ul>
+
+    <p class="eyebrow info__label">Связи и взаимодействие</p>
+    <div class="info__links">
+      @for (l of node().links; track l) {
+        <button type="button" class="chip chip--button" (click)="select(l)">{{ titles[l] }}</button>
+      }
+    </div>
+  </aside>
+</div>

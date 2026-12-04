@@ -1,0 +1,43 @@
+<header class="head">
+  <div class="filters" role="group" aria-label="Фильтр по агенту">
+    <button type="button" class="chip chip--button" [class.chip--dark]="filter() === null" (click)="filter.set(null)">
+      Все агенты
+    </button>
+    @for (a of agents; track a.id) {
+      <button
+        type="button"
+        class="chip chip--button"
+        [class.chip--dark]="filter() === a.id"
+        (click)="filter.set(filter() === a.id ? null : a.id)"
+      >
+        <span class="dot" [style.background]="'var(' + a.colorVar + ')'"></span>{{ a.name }}
+      </button>
+    }
+  </div>
+  <input
+    class="input search"
+    type="search"
+    placeholder="Поиск по названию или ID"
+    aria-label="Поиск задач"
+    [value]="query()"
+    (input)="query.set($any($event.target).value)"
+  />
+  <a routerLink="/workspace/chat" class="btn btn--primary btn--sm">+ Новая задача</a>
+</header>
+
+<div class="board">
+  @for (col of columns(); track col.id) {
+    <section class="column" [attr.aria-label]="col.title">
+      <h2 class="column__title">
+        {{ col.title }} <span class="column__count">{{ col.tasks.length }}</span>
+      </h2>
+      <div class="column__list">
+        @for (t of col.tasks; track t.id) {
+          <app-task-card [task]="t" (run)="run(t.id)" />
+        } @empty {
+          <p class="column__empty">Пусто</p>
+        }
+      </div>
+    </section>
+  }
+</div>

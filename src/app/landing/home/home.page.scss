@@ -1,0 +1,133 @@
+.hero {
+  position: relative;
+  display: flex;
+  align-items: center;
+  min-height: calc(100dvh - var(--landing-header-h));
+  padding: var(--sp-10) var(--landing-gutter);
+
+  &__text {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    max-width: 600px;
+    padding-left: var(--sp-16);
+    animation: rise var(--dur-slow) var(--ease-out) both;
+  }
+
+  &__eyebrow {
+    margin-left: var(--sp-16);
+    font-size: var(--fs-sm);
+  }
+
+  &__title {
+    margin: var(--sp-8) 0 var(--sp-6) var(--sp-16);
+
+    img {
+      width: 312px;
+      height: auto;
+    }
+  }
+
+  &__slogan {
+    color: var(--color-text-strong);
+    font-size: var(--fs-xl);
+    font-weight: var(--fw-semibold);
+    line-height: var(--lh-tight);
+  }
+
+  &__lead {
+    margin-top: var(--sp-2);
+    font-size: var(--fs-lg);
+    color: var(--color-text);
+  }
+
+  &__actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--sp-10);
+    margin-top: var(--sp-12);
+
+    .btn {
+      min-width: 234px;
+    }
+  }
+
+  &__scroll {
+    position: absolute;
+    left: 50%;
+    bottom: var(--sp-6);
+    color: var(--color-text-faint);
+    font-size: var(--fs-sm);
+    transform: translateX(-50%);
+    animation: bob 2.4s ease-in-out infinite;
+
+    &:hover {
+      color: var(--color-text);
+    }
+  }
+}
+
+@keyframes bob {
+  50% {
+    transform: translate(-50%, 4px);
+  }
+}
+
+@media (max-width: 1180px) {
+  .hero__text {
+    padding-left: 0;
+  }
+}
+
+@media (max-width: 768px) {
+  .hero {
+    align-items: flex-end;
+    padding-bottom: var(--sp-16);
+
+    &__text {
+      align-items: center;
+      max-width: none;
+      width: 100%;
+      text-align: center;
+    }
+
+    &__eyebrow,
+    &__title {
+      margin-left: 0;
+    }
+
+    &__title {
+      margin: var(--sp-4) 0;
+
+      img {
+        width: 220px;
+      }
+    }
+
+    &__slogan {
+      font-size: var(--fs-lg);
+    }
+
+    &__lead {
+      font-size: var(--fs-md);
+    }
+
+    &__actions {
+      flex-direction: column;
+      gap: var(--sp-3);
+      width: 100%;
+      margin-top: var(--sp-6);
+
+      .btn,
+      app-try-button,
+      ::ng-deep app-try-button .btn {
+        width: 100%;
+        min-width: 0;
+      }
+    }
+
+    &__scroll {
+      display: none;
+    }
+  }
+}

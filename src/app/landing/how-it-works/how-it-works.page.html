@@ -1,0 +1,43 @@
+<section class="how" appTetraSection="how">
+  <div class="panel">
+    <h1 class="title">Проследите, как задача проходит через команду</h1>
+
+    <div class="examples" role="radiogroup" aria-label="Пример задачи">
+      @for (ex of examples; track ex.title; let i = $index) {
+        <button
+          type="button"
+          class="chip chip--button"
+          role="radio"
+          [class.chip--dark]="selected() === i"
+          [attr.aria-checked]="selected() === i"
+          [disabled]="state() === 'running'"
+          (click)="pick(i)"
+        >
+          {{ ex.label }}
+        </button>
+      }
+    </div>
+    <p class="task">«{{ examples[selected()].title }}»</p>
+
+    <div class="controls">
+      <button type="button" class="btn btn--primary btn--lg" [disabled]="state() === 'running'" (click)="run()">
+        ▶&nbsp; {{ state() === 'done' ? 'Ещё раз' : 'Запуск анимации' }}
+      </button>
+      <button type="button" class="btn btn--secondary btn--lg" (click)="reset()">Сброс</button>
+    </div>
+
+    <ol class="steps" aria-live="polite">
+      @for (s of steps(); track $index; let i = $index) {
+        <li>
+          <app-flow-step
+            [step]="s"
+            [index]="i"
+            [state]="active() === i ? 'active' : active() > i ? 'done' : 'idle'"
+          />
+        </li>
+      }
+    </ol>
+  </div>
+</section>
+
+<app-cta-section />

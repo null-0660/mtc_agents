@@ -1,0 +1,47 @@
+<app-modal [open]="start.isOpen()" (closed)="start.close()" labelledBy="name-modal-title">
+  <img class="wordmark" src="brand/wordmark.svg" alt="TRINITY" width="160" height="40" />
+
+  @if (existing(); as user) {
+    <h2 id="name-modal-title" class="title">С возвращением, {{ user.name }}</h2>
+    <p class="lead">Ваша сессия сохранена в этом браузере: {{ session.tasks().length }} задач.</p>
+    <div class="actions">
+      <button type="button" class="btn btn--primary btn--block btn--tall" (click)="continueSession()">
+        Продолжить сессию →
+      </button>
+      <button type="button" class="btn btn--outline btn--block btn--tall" (click)="startOver()">
+        Начать новую под другим именем
+      </button>
+    </div>
+  } @else {
+    <h2 id="name-modal-title" class="title">Как вас зовут?</h2>
+    <p class="lead">
+      Регистрация не нужна. Имя подпишет ваши задачи, комментарии и решения «Принять» — так команда видит, кто что сделал.
+    </p>
+    <form class="form" (submit)="submit($event)" novalidate>
+      <label class="field">
+        <span class="field__label">Ваше имя</span>
+        <input
+          #nameInput
+          class="input input--tall"
+          type="text"
+          name="name"
+          autocomplete="given-name"
+          maxlength="40"
+          placeholder="Например, Алексей"
+          [value]="name()"
+          (input)="name.set($any($event.target).value)"
+          [attr.aria-invalid]="touched() && !valid()"
+          aria-describedby="name-hint"
+        />
+        <span id="name-hint" class="hint" [class.hint--error]="touched() && !valid()">
+          @if (touched() && !valid()) {
+            Минимум 2 символа
+          } @else {
+            Сессия хранится только в вашем браузере
+          }
+        </span>
+      </label>
+      <button type="submit" class="btn btn--primary btn--block btn--tall">Войти в рабочее пространство →</button>
+    </form>
+  }
+</app-modal>

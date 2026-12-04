@@ -1,0 +1,131 @@
+import { effect, inject, Injectable, untracked } from '@angular/core';
+import { toObservable } from '@angular/core/rxjs-interop';
+import { distinctUntilChanged, map, Observable, of, throwError } from 'rxjs';
+import { CommentKind, NewTaskInput, Task, TaskEvent } from '../models';
+import { SessionService } from '../services/session.service';
+import { guessDataset, routeAgent } from '../data/playbooks';
+import { newTaskId, uid } from '../utils/id';
+import { TaskApi } from './task.api';
+import { LocalAgentRunner } from './local-agent-runner';
+
+const HUMAN_ESTIMATE_MIN = { analyst: 140, data_engineer: 300, ml_engineer: 360 } as const;
+
+@Injectable()
+export class LocalTaskApi extends TaskApi {
+  private readonly session = inject(SessionService);
+  private readonly runner = inject(LocalAgentRunner);
+  private readonly tasks$ = toObservable(this.session.tasks);
+
+  constructor() {
+    super();
+    // Новая/загруженная сессия → продолжаем задачи, которые были «в работе».
+    let lastSessionId: string | null = null;
+    effect(() => {
+      const s = this.session.session();
+      untracked(() => {
+        if (!s) {
+          this.runner.stopAll();
+          lastSessionId = null;
+          return;
+        }
+        if (s.id === lastSessionId) return;
+        lastSessionId = s.id;
+        this.runner.stopAll();
+        s.tasks.filter((t) => t.status === 'in_progress').forEach((t) => this.runner.resume(t.id));
+      });
+    });
+  }
+
+  list(): Observable<Task[]> {
+    return this.tasks$;
+  }
+
+  get(id: string): Observable<Task | undefined> {
+    return this.tasks$.pipe(
+      map((tasks) => tasks.find((t) => t.id === id)),
+      distinctUntilChanged(),
+    );
+  }
+
+  create(input: NewTaskInput): Observable<Task> {
+    const user = this.session.user();
+    if (!user) return throwError(() => new Error('Нет сессии'));
+    const now = new Date().toISOString();
+    const agentGuess = input.requestedAgent ?? routeAgent(input.title);
+    const task: Task = {
+      id: newTaskId(),
+      title: input.title.trim(),
+      description: [input.description?.trim(), input.attachment ? `Вложение: ${input.attachment}` : '']
+        .filter(Boolean)
+        .join('\n'),
+      agent: null,
+      requestedAgent: input.requestedAgent,
+      status: 'new',
+      dataset: guessDataset(input.title, agentGuess),
+      created: { by: user, at: now },
+      updatedAt: now,
+      attempt: 1,
+      plan: [],
+      steps: [],
+      tests: [],
+      commit: null,
+      report: null,
+      comments: [],
+      events: [{ id: uid('e_'), type: 'created', text: 'Создал задачу', actor: user.name, actorKind: 'human', at: now }],
+      agentDurationMin: null,
+      humanEstimateMin: HUMAN_ESTIMATE_MIN[agentGuess],
+    };
+    this.session.updateTasks((tasks) => [task, ...tasks]);
+    this.runner.start(task.id);
+    return of(this.find(task.id) ?? task);
+  }
+
+  run(id: string): Observable<Task> {
+    this.runner.start(id);
+    return this.result(id);
+  }
+
+  accept(id: string, comment?: string): Observable<Task> {
+    this.decide(id, 'accept', comment?.trim() || 'Принято.');
+    return this.result(id);
+  }
+
+  requestRework(id: string, comment: string): Observable<Task> {
+    this.decide(id, 'rework', comment.trim());
+    // Агент сам перезапускается с учётом комментария.
+    setTimeout(() => this.runner.start(id), 1500);
+    return this.result(id);
+  }
+
+  addComment(id: string, text: string): Observable<Task> {
+    this.decide(id, 'comment', text.trim());
+    return this.result(id);
+  }
+
+  private decide(id: string, kind: CommentKind, text: string): void {
+    const user = this.session.user();
+    if (!user) return;
+    const at = new Date().toISOString();
+    const typeText: Record<CommentKind, [TaskEvent['type'], string]> = {
+      accept: ['accepted', 'Принял результат'],
+      rework: ['rework', 'Вернул на доработку'],
+      comment: ['comment', 'Оставил комментарий'],
+    };
+    const [type, eventText] = typeText[kind];
+    this.session.updateTask(id, (t) => ({
+      ...t,
+      status: kind === 'accept' ? 'accepted' : kind === 'rework' ? 'rework' : t.status,
+      comments: [...t.comments, { id: uid('c_'), kind, text, created: { by: user, at } }],
+      events: [...t.events, { id: uid('e_'), type, text: eventText, actor: user.name, actorKind: 'human', at }],
+    }));
+  }
+
+  private find(id: string): Task | undefined {
+    return this.session.tasks().find((t) => t.id === id);
+  }
+
+  private result(id: string): Observable<Task> {
+    const t = this.find(id);
+    return t ? of(t) : throwError(() => new Error(`Задача ${id} не найдена`));
+  }
+}

@@ -1,0 +1,48 @@
+<label class="visually-hidden" for="composer-input">Сообщение</label>
+<textarea
+  #ta
+  id="composer-input"
+  class="input-area"
+  rows="2"
+  [placeholder]="placeholder()"
+  [value]="text()"
+  [disabled]="disabled()"
+  (input)="text.set($any($event.target).value)"
+  (keydown)="onKey($event)"
+></textarea>
+
+<div class="bar">
+  <label class="chip chip--button file">
+    <input type="file" hidden (change)="onFile($event)" />
+    @if (attachment(); as a) {
+      📎 {{ a }}
+    } @else {
+      +&nbsp; Файл
+    }
+  </label>
+
+  @if (pickAgent()) {
+    <label class="chip select-wrap">
+      <span class="visually-hidden">Агент</span>
+      <select class="select" [value]="agent() ?? ''" (change)="agent.set($any($event.target).value || null)">
+        <option value="">Все агенты</option>
+        @for (a of agents; track a.id) {
+          <option [value]="a.id">{{ a.name }}</option>
+        }
+      </select>
+      <span aria-hidden="true">▾</span>
+    </label>
+    <span class="auto" [title]="'Orchestrator сам выберет агента'">{{ agent() ? 'Вручную' : 'Авто' }}</span>
+  }
+
+  <span class="hint">Enter — отправить</span>
+  <button
+    type="button"
+    class="btn btn--primary btn--icon send"
+    aria-label="Отправить"
+    [disabled]="text().trim().length < 3 || disabled()"
+    (click)="send()"
+  >
+    ↑
+  </button>
+</div>

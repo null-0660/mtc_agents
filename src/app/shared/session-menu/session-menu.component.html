@@ -1,0 +1,37 @@
+<input #file type="file" accept="application/json,.json" hidden (change)="onFile($event)" />
+
+<ng-template #items>
+  <button type="button" class="item" role="menuitem" (click)="save()">
+    <span class="item__icon" aria-hidden="true">↓</span>
+    <span><b>Сохранить сессию</b><small>Скачать JSON со всеми задачами</small></span>
+  </button>
+  <button type="button" class="item" role="menuitem" (click)="pick('load')">
+    <span class="item__icon" aria-hidden="true">↑</span>
+    <span><b>Загрузить сессию</b><small>Заменить задачи задачами из файла</small></span>
+  </button>
+  <button type="button" class="item" role="menuitem" (click)="pick('merge')">
+    <span class="item__icon" aria-hidden="true">⇄</span>
+    <span><b>Объединить с файлом</b><small>Слить по ID, остаётся более свежая версия</small></span>
+  </button>
+  <button type="button" class="item" role="menuitem" (click)="invite()">
+    <span class="item__icon" aria-hidden="true">🔗</span>
+    <span><b>Пригласить по ссылке</b><small>Скоро</small></span>
+  </button>
+</ng-template>
+
+@if (inline()) {
+  <div class="list"><ng-container [ngTemplateOutlet]="items" /></div>
+} @else {
+  <button
+    type="button"
+    class="btn btn--ghost trigger"
+    aria-haspopup="menu"
+    [attr.aria-expanded]="open()"
+    (click)="open.set(!open())"
+  >
+    {{ label() }}
+  </button>
+  @if (open()) {
+    <div class="menu" role="menu"><ng-container [ngTemplateOutlet]="items" /></div>
+  }
+}

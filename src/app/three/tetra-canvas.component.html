@@ -1,0 +1,21 @@
+<div class="veil" aria-hidden="true"></div>
+<canvas #canvas class="canvas" aria-hidden="true"></canvas>
+
+<div class="labels" role="list" aria-label="Агенты TRINITY">
+  @for (a of agents; track a.id) {
+    <div
+      #label
+      class="label"
+      role="listitem"
+      [class.is-active]="hovered() === a.id || highlight() === a.id"
+      [style.--dot]="'var(' + a.colorVar + ')'"
+    >
+      <span class="label__name">{{ a.name }}</span>
+      <span class="label__role">{{ a.role }}</span>
+    </div>
+  }
+</div>
+
+@if (infoShown()) {
+  <app-tetra-inside-info />
+}

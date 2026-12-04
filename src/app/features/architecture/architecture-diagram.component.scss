@@ -1,0 +1,126 @@
+:host {
+  display: block;
+}
+
+.diagram {
+  width: 100%;
+  height: auto;
+  overflow: visible;
+  font-family: var(--font-sans);
+}
+
+.link {
+  stroke: var(--color-border);
+  stroke-width: 1.2;
+  stroke-dasharray: 3 4;
+}
+
+.edge {
+  stroke: var(--tetra-edge);
+  stroke-width: 2;
+}
+
+.route {
+  stroke: var(--color-accent);
+  stroke-width: 2.4;
+  stroke-dasharray: 6 6;
+  opacity: 0.55;
+  animation: dash 1.2s linear infinite;
+
+  &--passed {
+    opacity: 0.9;
+  }
+
+  &--current {
+    stroke: var(--color-primary);
+    stroke-width: 3;
+    opacity: 1;
+  }
+}
+
+.box {
+  cursor: pointer;
+  outline: none;
+
+  rect {
+    fill: var(--color-surface);
+    stroke: var(--color-border);
+    transition:
+      stroke var(--dur-base) ease,
+      fill var(--dur-base) ease;
+  }
+
+  &__title {
+    fill: var(--color-text-strong);
+    font-size: var(--fs-md);
+    font-weight: var(--fw-medium);
+  }
+
+  &__sub {
+    fill: var(--color-text-muted);
+    font-size: var(--fs-2xs);
+  }
+
+  &.is-active rect {
+    stroke: var(--color-accent);
+  }
+
+  &.is-selected rect,
+  &:hover rect,
+  &:focus-visible rect {
+    fill: var(--color-surface-soft);
+    stroke: var(--color-primary);
+  }
+}
+
+.agent {
+  cursor: pointer;
+  outline: none;
+
+  &__dot {
+    stroke: var(--color-border);
+    stroke-width: 1;
+    transition: transform var(--dur-base) var(--ease-out);
+  }
+
+  &__halo {
+    fill: var(--tetra-glow);
+    opacity: 0;
+    transition: opacity var(--dur-base) ease;
+  }
+
+  &__label {
+    fill: var(--color-text);
+    font-size: var(--fs-xs);
+    text-anchor: middle;
+  }
+
+  &--orchestrator .agent__dot {
+    fill: var(--agent-orchestrator);
+  }
+  &--analyst .agent__dot {
+    fill: var(--agent-analyst);
+  }
+  &--data-engineer .agent__dot {
+    fill: var(--agent-data-engineer);
+  }
+  &--ml-engineer .agent__dot {
+    fill: var(--agent-ml-engineer);
+  }
+
+  &.is-active .agent__halo {
+    opacity: 0.25;
+  }
+
+  &.is-selected .agent__halo,
+  &:hover .agent__halo,
+  &:focus-visible .agent__halo {
+    opacity: 0.5;
+  }
+}
+
+@keyframes dash {
+  to {
+    stroke-dashoffset: -24;
+  }
+}

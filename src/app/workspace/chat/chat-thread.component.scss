@@ -1,0 +1,118 @@
+:host {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+}
+
+.scroller {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  scrollbar-width: thin;
+}
+
+.thread {
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-2);
+  max-width: 640px;
+  margin: 0 auto;
+  padding: var(--sp-6) var(--sp-8) var(--sp-4);
+}
+
+.meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: var(--sp-2);
+}
+
+/* Сообщение человека — тёмный пузырь справа */
+.bubble {
+  align-self: flex-end;
+  max-width: 80%;
+  margin: var(--sp-1) 0 var(--sp-2);
+  padding: var(--sp-3) var(--sp-4);
+  border-radius: var(--r-md);
+  background: var(--color-primary);
+  color: var(--color-text-inverse);
+  animation: rise var(--dur-base) var(--ease-out);
+
+  &__text {
+    font-size: var(--fs-md);
+    white-space: pre-line;
+  }
+
+  &__desc {
+    margin-top: var(--sp-1);
+    font-size: var(--fs-sm);
+    opacity: 0.8;
+    white-space: pre-line;
+  }
+
+  &__sign {
+    display: block;
+    margin-top: var(--sp-2);
+    font-size: var(--fs-2xs);
+    text-align: right;
+    opacity: 0.6;
+  }
+
+  &__kind {
+    display: block;
+    margin-bottom: var(--sp-1);
+    font-size: var(--fs-xs);
+    font-weight: var(--fw-semibold);
+  }
+
+  &--accept {
+    background: var(--c-success-soft);
+    color: var(--c-success);
+  }
+
+  &--rework {
+    background: var(--c-danger-soft);
+    color: var(--c-danger);
+  }
+}
+
+.queued {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--sp-4);
+  padding: var(--sp-4);
+  border: 1px dashed var(--color-border);
+  border-radius: var(--r-md);
+}
+
+.note {
+  color: var(--color-text-muted);
+  font-size: var(--fs-sm);
+}
+
+.composer-wrap {
+  padding: var(--sp-3) var(--sp-8) var(--sp-6);
+}
+
+.missing {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--sp-3);
+  padding: var(--sp-10) var(--sp-8);
+}
+
+@media (max-width: 560px) {
+  .thread {
+    padding: var(--sp-4);
+  }
+
+  .composer-wrap {
+    padding: var(--sp-2) var(--sp-3) var(--sp-3);
+  }
+
+  .bubble {
+    max-width: 92%;
+  }
+}

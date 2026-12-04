@@ -1,0 +1,25 @@
+<button type="button" class="burger btn btn--ghost btn--icon" aria-label="Открыть меню" (click)="toggleMenu.emit()">☰</button>
+
+<div class="heading">
+  <p class="eyebrow">{{ section() }}</p>
+  <h1 class="title" [title]="title()">{{ title() }}</h1>
+</div>
+
+<nav class="tabs" aria-label="Разделы">
+  @for (t of tabs; track t.path) {
+    <a [routerLink]="t.path" routerLinkActive="is-active" class="tab">{{ t.label }}</a>
+  }
+</nav>
+
+<div class="actions">
+  <span class="status" [class.status--busy]="working() > 0" role="status">
+    <span class="status__dot" aria-hidden="true"></span>
+    @if (working() > 0) {
+      Агенты работают: {{ working() }}
+    } @else {
+      Команда готова
+    }
+  </span>
+  <app-session-menu />
+  <a routerLink="/workspace/chat" class="btn btn--primary btn--sm new">+ Новый чат</a>
+</div>

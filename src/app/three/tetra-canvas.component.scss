@@ -1,0 +1,114 @@
+:host {
+  position: absolute;
+  inset: 0;
+  display: block;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+// Фон внутри тетраэдра — мягкий песочный свет; проявляется по мере влёта.
+.veil {
+  position: absolute;
+  inset: 0;
+  opacity: var(--inside, 0);
+  background: radial-gradient(
+    ellipse at 50% 45%,
+    var(--c-sand-50) 0%,
+    var(--c-sand) 55%,
+    var(--c-rose) 130%
+  );
+}
+
+.canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+.labels {
+  position: absolute;
+  inset: 0;
+  opacity: calc(1 - var(--inside, 0) * 4);
+  transition: opacity var(--dur-slow) var(--ease-out);
+
+  :host(.is-hidden) & {
+    opacity: 0;
+  }
+}
+
+.label {
+  position: absolute;
+  top: 0;
+  left: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  will-change: transform;
+}
+
+.label__name {
+  padding: var(--sp-1) var(--sp-3);
+  border: 1px solid var(--color-border);
+  border-radius: var(--r-sm);
+  background: var(--color-surface);
+  color: var(--color-text);
+  font-size: var(--fs-base);
+  line-height: 1.3;
+  white-space: nowrap;
+  box-shadow: var(--shadow-xs);
+  transition:
+    border-color var(--dur-base) ease,
+    box-shadow var(--dur-base) ease;
+
+  :host(.labels-box) & {
+    min-width: 150px;
+    text-align: center;
+    background: var(--color-surface-accent);
+    border-color: var(--c-ink-400);
+    font-size: var(--fs-lg);
+  }
+}
+
+.label__role {
+  order: -1;
+  margin-bottom: var(--sp-1);
+  padding: var(--sp-1) var(--sp-2);
+  border-radius: var(--r-xs);
+  background: var(--color-primary);
+  color: var(--color-text-inverse);
+  font-size: var(--fs-xs);
+  white-space: nowrap;
+  opacity: 0;
+  transform: translateY(4px);
+  transition:
+    opacity var(--dur-base) ease,
+    transform var(--dur-base) var(--ease-out);
+}
+
+.label.is-below .label__role {
+  order: 1;
+  margin: var(--sp-1) 0 0;
+  transform: translateY(-4px);
+}
+
+.label.is-active {
+  z-index: 200 !important; // активная подпись с ролью — поверх соседних
+  .label__name {
+    border-color: var(--color-accent);
+    box-shadow: var(--shadow-sm);
+  }
+
+  .label__role {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@media (max-width: 768px) {
+  .label__name {
+    font-size: var(--fs-sm);
+    padding: var(--sp-1) var(--sp-2);
+  }
+}

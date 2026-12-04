@@ -1,0 +1,51 @@
+.overlay {
+  position: fixed;
+  inset: 0;
+  z-index: var(--z-modal);
+  background: var(--color-overlay);
+  backdrop-filter: blur(3px);
+  animation: fade var(--dur-base) ease;
+}
+
+.dialog {
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  z-index: var(--z-modal);
+  width: calc(100% - var(--sp-8));
+  max-height: calc(100dvh - var(--sp-8));
+  overflow: auto;
+  padding: var(--sp-10) var(--sp-8) var(--sp-8);
+  border: 1px solid var(--color-border);
+  border-radius: var(--r-xl);
+  background: var(--color-surface);
+  box-shadow: var(--shadow-lg);
+  transform: translate(-50%, -50%);
+  animation: pop var(--dur-slow) var(--ease-out);
+}
+
+.close {
+  position: absolute;
+  top: var(--sp-3);
+  right: var(--sp-3);
+  color: var(--color-text-muted);
+}
+
+@keyframes fade {
+  from {
+    opacity: 0;
+  }
+}
+
+@keyframes pop {
+  from {
+    opacity: 0;
+    transform: translate(-50%, calc(-50% + 12px)) scale(0.98);
+  }
+}
+
+@media (max-width: 480px) {
+  .dialog {
+    padding: var(--sp-8) var(--sp-5) var(--sp-5);
+  }
+}

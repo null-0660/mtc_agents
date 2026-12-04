@@ -1,0 +1,31 @@
+<header class="header">
+  <a routerLink="/" class="logo" aria-label="TRINITY — на главную">
+    <img src="brand/logo-header.png" alt="TRINITY" width="190" height="57" />
+  </a>
+
+  <nav class="nav" [class.is-open]="menuOpen()" aria-label="Основное меню">
+    @for (l of links; track l.path) {
+      <a [routerLink]="l.path" routerLinkActive="is-active" class="nav__link" (click)="menuOpen.set(false)">{{ l.label }}</a>
+    }
+    <div class="nav__mobile-cta">
+      <app-try-button size="md" (click)="menuOpen.set(false)" />
+    </div>
+  </nav>
+
+  <div class="actions">
+    @if (session.user(); as user) {
+      <a routerLink="/workspace/chat" class="btn btn--secondary actions__continue">Продолжить как {{ user.name }}</a>
+    }
+    <app-try-button size="md" />
+  </div>
+
+  <button
+    type="button"
+    class="burger btn btn--ghost btn--icon"
+    [attr.aria-expanded]="menuOpen()"
+    aria-label="Меню"
+    (click)="menuOpen.set(!menuOpen())"
+  >
+    {{ menuOpen() ? '✕' : '☰' }}
+  </button>
+</header>

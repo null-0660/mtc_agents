@@ -1,0 +1,364 @@
+// Глобальная база: reset, типографика, общие утилитарные классы (.btn, .chip, .card …).
+// Только токены из _tokens.scss.
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: var(--font-sans);
+  font-size: var(--fs-md);
+  line-height: var(--lh-normal);
+  color: var(--color-text);
+  background: var(--color-bg);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+h1,
+h2,
+h3,
+h4,
+p {
+  margin: 0;
+}
+
+h1,
+h2,
+h3,
+h4 {
+  color: var(--color-text-strong);
+  font-weight: var(--fw-semibold);
+  line-height: var(--lh-tight);
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button {
+  font: inherit;
+  color: inherit;
+  cursor: pointer;
+}
+
+input,
+textarea,
+select {
+  font: inherit;
+  color: inherit;
+}
+
+img,
+svg {
+  display: block;
+  max-width: 100%;
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 2px;
+}
+
+::selection {
+  background: var(--c-sand);
+  color: var(--color-text-strong);
+}
+
+.visually-hidden {
+  position: absolute !important;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+/* ---------- Текстовые стили ---------- */
+.eyebrow {
+  font-size: var(--fs-2xs);
+  font-weight: var(--fw-medium);
+  letter-spacing: var(--ls-caps);
+  text-transform: uppercase;
+  color: var(--color-text-faint);
+}
+
+.muted {
+  color: var(--color-text-muted);
+}
+
+/* ---------- Кнопки ---------- */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--sp-2);
+  height: 36px;
+  padding: 0 var(--sp-4);
+  border: 1px solid transparent;
+  border-radius: var(--r-sm);
+  font-size: var(--fs-md);
+  font-weight: var(--fw-medium);
+  line-height: 1;
+  white-space: nowrap;
+  transition:
+    background var(--dur-fast) ease,
+    border-color var(--dur-fast) ease,
+    transform var(--dur-fast) ease;
+
+  &:active {
+    transform: translateY(1px);
+  }
+
+  &:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+  }
+
+  &--primary {
+    background: var(--color-primary);
+    color: var(--color-text-inverse);
+
+    &:hover:not(:disabled) {
+      background: var(--color-primary-hover);
+    }
+  }
+
+  &--secondary {
+    background: var(--color-secondary);
+    color: var(--color-text-strong);
+
+    &:hover:not(:disabled) {
+      background: var(--color-secondary-hover);
+    }
+  }
+
+  &--ghost {
+    background: transparent;
+    color: var(--color-text);
+
+    &:hover:not(:disabled) {
+      background: var(--color-surface-soft);
+    }
+  }
+
+  &--outline {
+    background: var(--color-surface);
+    border-color: var(--color-border);
+    color: var(--color-text-strong);
+
+    &:hover:not(:disabled) {
+      background: var(--color-surface-soft);
+    }
+  }
+
+  &--danger {
+    background: var(--c-danger-soft);
+    color: var(--c-danger);
+
+    &:hover:not(:disabled) {
+      border-color: var(--c-danger);
+    }
+  }
+
+  &--sm {
+    height: 28px;
+    padding: 0 var(--sp-3);
+    font-size: var(--fs-sm);
+    border-radius: var(--r-xs);
+  }
+
+  &--lg {
+    height: 56px;
+    padding: 0 var(--sp-8);
+    font-size: var(--fs-base);
+    border-radius: var(--r-lg);
+  }
+
+  &--block {
+    width: 100%;
+  }
+
+  &--icon {
+    width: 32px;
+    height: 32px;
+    padding: 0;
+  }
+}
+
+/* ---------- Чипы / бейджи ---------- */
+.chip {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--sp-1);
+  height: 26px;
+  padding: 0 var(--sp-3);
+  border: 0;
+  border-radius: var(--r-xs);
+  background: var(--color-secondary);
+  color: var(--color-text-strong);
+  font-size: var(--fs-sm);
+  white-space: nowrap;
+
+  &--button:hover {
+    background: var(--color-secondary-hover);
+  }
+
+  &--outline {
+    background: var(--color-surface);
+    border: 1px solid var(--color-border);
+  }
+
+  &--dark {
+    background: var(--color-primary);
+    color: var(--color-text-inverse);
+  }
+}
+
+.pill-label {
+  display: inline-flex;
+  align-items: center;
+  padding: var(--sp-1) var(--sp-3);
+  border: 1px solid var(--color-border);
+  border-radius: var(--r-sm);
+  background: var(--color-surface);
+  color: var(--color-text);
+  font-size: var(--fs-base);
+  white-space: nowrap;
+  box-shadow: var(--shadow-xs);
+}
+
+/* ---------- Карточки ---------- */
+.card {
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--r-md);
+  padding: var(--sp-4);
+
+  &--soft {
+    background: var(--color-surface-soft);
+  }
+
+  &__title {
+    font-size: var(--fs-base);
+    font-weight: var(--fw-semibold);
+    color: var(--color-text-strong);
+  }
+
+  &__subtitle {
+    margin-top: var(--sp-1);
+    font-size: var(--fs-xs);
+    color: var(--color-text-muted);
+  }
+}
+
+/* ---------- Поля ввода ---------- */
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-2);
+
+  &__label {
+    font-size: var(--fs-sm);
+    font-weight: var(--fw-medium);
+    color: var(--color-text-strong);
+  }
+}
+
+.input {
+  width: 100%;
+  height: 40px;
+  padding: 0 var(--sp-3);
+  border: 1px solid var(--color-border);
+  border-radius: var(--r-sm);
+  background: var(--color-surface);
+  color: var(--color-text-strong);
+  transition: border-color var(--dur-fast) ease;
+
+  &::placeholder {
+    color: var(--color-text-faint);
+  }
+
+  &:focus {
+    outline: none;
+    border-color: var(--color-accent);
+  }
+}
+
+textarea.input {
+  height: auto;
+  min-height: 80px;
+  padding: var(--sp-3);
+  resize: vertical;
+  line-height: var(--lh-normal);
+}
+
+/* ---------- Прогресс ---------- */
+.progress {
+  height: 4px;
+  border-radius: var(--r-pill);
+  background: var(--color-border);
+  overflow: hidden;
+
+  &__bar {
+    height: 100%;
+    border-radius: inherit;
+    background: var(--color-primary);
+    transition: width var(--dur-slow) var(--ease-out);
+  }
+}
+
+/* ---------- Общие анимации ---------- */
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+}
+
+@keyframes fade-in {
+  from {
+    opacity: 0;
+  }
+}
+
+@keyframes pulse {
+  50% {
+    opacity: 0.35;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* ---------- Курсор над 3D-тетраэдром (ставит TetraCanvasComponent) ---------- */
+.tetra-grab,
+.tetra-grab body {
+  cursor: grab;
+}
+
+.tetra-grabbing,
+.tetra-grabbing * {
+  cursor: grabbing !important;
+  user-select: none;
+}
+
+.tetra-pointer,
+.tetra-pointer body {
+  cursor: pointer;
+}

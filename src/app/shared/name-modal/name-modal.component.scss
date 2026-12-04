@@ -1,0 +1,46 @@
+.wordmark {
+  width: 132px;
+  height: auto;
+  margin-bottom: var(--sp-6);
+}
+
+.title {
+  font-size: var(--fs-2xl);
+}
+
+.lead {
+  margin-top: var(--sp-2);
+  color: var(--color-text-muted);
+  line-height: var(--lh-relaxed);
+}
+
+.form,
+.actions {
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-4);
+  margin-top: var(--sp-6);
+}
+
+.actions {
+  gap: var(--sp-3);
+}
+
+.input--tall {
+  height: 48px;
+  font-size: var(--fs-base);
+}
+
+.btn--tall {
+  height: 48px;
+  font-size: var(--fs-base);
+}
+
+.hint {
+  font-size: var(--fs-xs);
+  color: var(--color-text-faint);
+
+  &--error {
+    color: var(--c-danger);
+  }
+}

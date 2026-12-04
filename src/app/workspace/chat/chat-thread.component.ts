@@ -1,0 +1,102 @@
+import {
+  afterRenderEffect,
+  ChangeDetectionStrategy,
+  Component,
+  computed,
+  DestroyRef,
+  effect,
+  ElementRef,
+  inject,
+  input,
+  viewChild,
+} from '@angular/core';
+import { toObservable, toSignal } from '@angular/core/rxjs-interop';
+import { RouterLink } from '@angular/router';
+import { switchMap } from 'rxjs';
+import { TaskApi } from '../../core/api';
+import { AgentStep, TaskComment } from '../../core/models';
+import { ToastService } from '../../core/services/toast.service';
+import { StampPipe } from '../../shared/pipes';
+import { StatusBadgeComponent } from '../../shared/status-badge.component';
+import { TetraController } from '../../three/tetra-controller.service';
+import { ComposerComponent, ComposerSubmit } from './composer.component';
+import { ResultCardComponent } from './result-card.component';
+import { StepMessageComponent } from './step-message.component';
+
+type Item =
+  | { kind: 'step'; at: string; step: AgentStep }
+  | { kind: 'comment'; at: string; comment: TaskComment }
+  | { kind: 'result'; at: string };
+
+/** Разговор по задаче: запрос, шаги агентов в реальном времени, результат, решения человека. */
+@Component({
+  selector: 'app-chat-thread',
+  imports: [RouterLink, StampPipe, StatusBadgeComponent, ComposerComponent, ResultCardComponent, StepMessageComponent],
+  templateUrl: './chat-thread.component.html',
+  styleUrl: './chat-thread.component.scss',
+  changeDetection: ChangeDetectionStrategy.OnPush,
+})
+export class ChatThreadComponent {
+  /** :id из маршрута (withComponentInputBinding). */
+  readonly id = input.required<string>();
+
+  private readonly api = inject(TaskApi);
+  private readonly toast = inject(ToastService);
+  private readonly tetra = inject(TetraController);
+  private readonly scroller = viewChild<ElementRef<HTMLElement>>('scroller');
+
+  protected readonly task = toSignal(toObservable(this.id).pipe(switchMap((id) => this.api.get(id))));
+
+  protected readonly items = computed<Item[]>(() => {
+    const t = this.task();
+    if (!t) return [];
+    const items: Item[] = [];
+    for (const s of t.steps) if (s.state !== 'pending' && s.startedAt) items.push({ kind: 'step', at: s.startedAt, step: s });
+    for (const c of t.comments) items.push({ kind: 'comment', at: c.created.at, comment: c });
+    if (t.report && t.status !== 'in_progress') {
+      items.push({ kind: 'result', at: t.steps.at(-1)?.finishedAt ?? t.updatedAt });
+    }
+    return items.sort((a, b) => a.at.localeCompare(b.at));
+  });
+
+  protected readonly testsProgress = computed(() => {
+    const t = this.task();
+    return t ? `тесты ${t.tests.length}/6` : '';
+  });
+
+  constructor() {
+    // Подсвечиваем в тетраэдре того, кто сейчас работает.
+    effect(() => {
+      const t = this.task();
+      const running = t?.status === 'in_progress' ? t.steps.find((s) => s.state === 'running') : undefined;
+      this.tetra.highlight.set(running?.agent ?? t?.agent ?? null);
+    });
+    inject(DestroyRef).onDestroy(() => this.tetra.highlight.set(null));
+
+    // Автопрокрутка вниз при новых сообщениях.
+    // При открытии чата — сразу вниз (и ещё раз после анимаций появления), дальше — плавно.
+    let shownId: string | null = null;
+    afterRenderEffect(() => {
+      this.items();
+      const el = this.scroller()?.nativeElement;
+      if (!el) return;
+      const first = shownId !== this.id();
+      shownId = this.id();
+      el.scrollTo({ top: el.scrollHeight, behavior: first ? 'instant' : 'smooth' });
+      if (first) setTimeout(() => el.scrollTo({ top: el.scrollHeight, behavior: 'instant' }), 450);
+    });
+  }
+
+  protected send(e: ComposerSubmit): void {
+    const text = e.attachment ? `${e.text}\n📎 ${e.attachment}` : e.text;
+    this.api.addComment(this.id(), text).subscribe();
+  }
+
+  protected accept(): void {
+    this.api.accept(this.id()).subscribe(() => this.toast.show('Задача принята', 'success'));
+  }
+
+  protected run(): void {
+    this.api.run(this.id()).subscribe();
+  }
+}

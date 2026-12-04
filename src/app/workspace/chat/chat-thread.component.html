@@ -1,0 +1,68 @@
+@if (task(); as t) {
+  <div class="scroller" #scroller>
+    <div class="thread">
+      <div class="meta">
+        <span class="eyebrow">{{ t.created.at | stamp }} · {{ t.id }}</span>
+        <app-status-badge [status]="t.status" />
+      </div>
+
+      <div class="bubble">
+        <p class="bubble__text">{{ t.title }}</p>
+        @if (t.description) {
+          <p class="bubble__desc">{{ t.description }}</p>
+        }
+        <span class="bubble__sign">{{ t.created.by.name }} · {{ t.created.at | stamp }}</span>
+      </div>
+
+      @for (it of items(); track $index) {
+        @switch (it.kind) {
+          @case ('step') {
+            <app-step-message
+              [step]="it.step"
+              [extra]="it.step.kind === 'test' && it.step.state === 'running' ? testsProgress() : ''"
+            />
+          }
+          @case ('comment') {
+            <div class="bubble" [class.bubble--accept]="it.comment.kind === 'accept'" [class.bubble--rework]="it.comment.kind === 'rework'">
+              @if (it.comment.kind !== 'comment') {
+                <span class="bubble__kind">{{ it.comment.kind === 'accept' ? '✓ Принято' : '↺ Вернул на доработку' }}</span>
+              }
+              <p class="bubble__text">{{ it.comment.text }}</p>
+              <span class="bubble__sign">{{ it.comment.created.by.name }} · {{ it.comment.created.at | stamp }}</span>
+            </div>
+          }
+          @case ('result') {
+            <app-result-card [task]="t" (accept)="accept()" />
+          }
+        }
+      }
+
+      @if (t.status === 'new') {
+        <div class="queued">
+          <p>Задача ждёт в очереди. Orchestrator выберет агента после запуска.</p>
+          <button type="button" class="btn btn--primary btn--sm" (click)="run()">Запустить агента</button>
+        </div>
+      }
+      @if (t.status === 'rework') {
+        <div class="queued">
+          <p>Задача на доработке: агент перезапустится с учётом комментария.</p>
+          <button type="button" class="btn btn--secondary btn--sm" (click)="run()">Перезапустить сейчас</button>
+        </div>
+      }
+    </div>
+  </div>
+
+  <div class="composer-wrap">
+    <app-composer
+      [pickAgent]="false"
+      placeholder="Уточните задачу или отправьте сообщение команде…"
+      (submitted)="send($event)"
+    />
+  </div>
+} @else {
+  <div class="missing">
+    <h2>Задача {{ id() }} не найдена</h2>
+    <p class="muted">Возможно, она из другой сессии. Загрузите или объедините сессию из файла («Поделиться»).</p>
+    <a routerLink="/workspace/chat" class="btn btn--primary">Новый чат</a>
+  </div>
+}

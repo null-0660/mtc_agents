@@ -1,0 +1,32 @@
+@let t = task();
+<div class="head">
+  <span class="eyebrow ok">✓ Результат выполнения · {{ t.agent | agentName }}</span>
+  <time class="time">{{ finishedAt() | stamp }}</time>
+</div>
+
+<h3 class="title">{{ t.title }} — готово к проверке</h3>
+@if (t.report; as r) {
+  <p class="summary">{{ r.summary }}</p>
+  <div class="artifacts">
+    @for (a of r.artifacts; track a.name) {
+      <span class="chip">{{ a.name }}</span>
+    }
+  </div>
+}
+
+<p class="meta">
+  Тесты ✓ {{ passed() }}/{{ t.tests.length }}
+  @if (t.commit; as c) {
+    · коммит <a [href]="c.url" target="_blank" rel="noopener">{{ c.sha }}</a>
+  }
+</p>
+
+<div class="actions">
+  <a [routerLink]="['/workspace/task', t.id]" class="btn btn--primary btn--sm">Открыть отчёт</a>
+  @if (t.status === 'review') {
+    <button type="button" class="btn btn--secondary btn--sm" (click)="accept.emit()">Принять</button>
+    <a [routerLink]="['/workspace/task', t.id]" fragment="review" class="btn btn--outline btn--sm">Вернуть на доработку</a>
+  } @else if (t.status === 'accepted') {
+    <span class="chip accepted">✓ Принято</span>
+  }
+</div>

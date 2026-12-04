@@ -1,0 +1,63 @@
+<svg class="diagram" viewBox="0 0 720 420" role="img" aria-label="Схема системы TRINITY">
+  <!-- приглушённые связи инфраструктуры -->
+  @for (l of baseLinks; track l.key) {
+    <line class="link" [attr.x1]="l.x1" [attr.y1]="l.y1" [attr.x2]="l.x2" [attr.y2]="l.y2" />
+  }
+
+  <!-- рёбра тетраэдра -->
+  @for (e of edges; track e.key) {
+    <line class="edge" [attr.x1]="e.x1" [attr.y1]="e.y1" [attr.x2]="e.x2" [attr.y2]="e.y2" />
+  }
+
+  <!-- активный маршрут -->
+  @for (l of routeLines(); track l.key; let i = $index) {
+    <line
+      class="route"
+      [class.route--current]="i === current()"
+      [class.route--passed]="current() >= 0 && i < current()"
+      [attr.x1]="l.x1"
+      [attr.y1]="l.y1"
+      [attr.x2]="l.x2"
+      [attr.y2]="l.y2"
+    />
+  }
+
+  <!-- блоки инфраструктуры -->
+  @for (n of infra; track n.id) {
+    <g
+      class="box"
+      [class.is-active]="active().has(n.id)"
+      [class.is-selected]="selected() === n.id"
+      [attr.transform]="'translate(' + n.x + ' ' + n.y + ')'"
+      tabindex="0"
+      role="button"
+      [attr.aria-label]="n.title"
+      (click)="select.emit(n.id)"
+      (keydown.enter)="select.emit(n.id)"
+    >
+      <rect [attr.width]="W" [attr.height]="H" rx="8" />
+      <text class="box__title" x="12" y="21">{{ n.title }}</text>
+      <text class="box__sub" x="12" y="37">{{ n.subtitle }}</text>
+    </g>
+  }
+
+  <!-- вершины-агенты -->
+  @for (n of agents; track n.id) {
+    <g
+      class="agent"
+      [class]="agentClass(n.id)"
+      [class.is-active]="active().has(n.id)"
+      [class.is-selected]="selected() === n.id"
+      [attr.transform]="'translate(' + n.x + ' ' + n.y + ')'"
+      tabindex="0"
+      role="button"
+      [attr.aria-label]="n.title"
+      (click)="select.emit(n.id)"
+      (keydown.enter)="select.emit(n.id)"
+    >
+      <circle class="agent__halo" r="27" />
+      <circle class="agent__dot" r="19" />
+      <text class="agent__label" [attr.y]="n.id === 'orchestrator' ? -30 : 36">{{ n.title }}</text>
+    </g>
+  }
+</svg>

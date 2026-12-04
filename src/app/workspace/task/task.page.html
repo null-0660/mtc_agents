@@ -1,0 +1,111 @@
+@if (task(); as t) {
+  <header class="head card">
+    <div class="head__top">
+      <span class="eyebrow">{{ t.id }} · {{ t.dataset }}</span>
+      <app-status-badge [status]="t.status" />
+    </div>
+    <h2 class="head__title">{{ t.title }}</h2>
+    @if (t.description) {
+      <p class="head__desc">{{ t.description }}</p>
+    }
+    <dl class="facts">
+      <div>
+        <dt>Агент</dt>
+        <dd><app-agent-badge [agent]="t.agent ?? t.requestedAgent" /></dd>
+      </div>
+      <div>
+        <dt>Автор</dt>
+        <dd>{{ t.created.by.name }} · {{ t.created.at | stamp }}</dd>
+      </div>
+      <div>
+        <dt>Тесты</dt>
+        <dd>
+          @if (t.tests.length) {
+            <span class="ok">✓ {{ passed() }}/{{ t.tests.length }}</span>
+          } @else {
+            —
+          }
+        </dd>
+      </div>
+      <div>
+        <dt>Коммит</dt>
+        <dd>
+          @if (t.commit; as c) {
+            <a class="link" [href]="c.url" target="_blank" rel="noopener">{{ c.sha }}</a>
+            <span class="muted"> · {{ c.branch }}</span>
+          } @else {
+            —
+          }
+        </dd>
+      </div>
+      <div>
+        <dt>Время: агент / человек</dt>
+        <dd>{{ t.agentDurationMin | minutes }} / {{ t.humanEstimateMin | minutes }}</dd>
+      </div>
+      <div>
+        <dt>Попытка</dt>
+        <dd>{{ t.attempt }}</dd>
+      </div>
+    </dl>
+    <div class="head__actions">
+      <a [routerLink]="['/workspace/chat', t.id]" class="btn btn--outline btn--sm">Открыть в чате</a>
+      @if (t.status === 'new' || t.status === 'rework') {
+        <button type="button" class="btn btn--primary btn--sm" (click)="run()">▶ Запустить агента</button>
+      }
+    </div>
+  </header>
+
+  <div class="grid">
+    <div class="col">
+      @if (t.plan.length) {
+        <section class="card">
+          <h3 class="card__title">План</h3>
+          <ol class="plan">
+            @for (p of t.plan; track $index) {
+              <li>{{ p }}</li>
+            }
+          </ol>
+        </section>
+      }
+
+      <section class="card">
+        <h3 class="card__title">Шаги агента</h3>
+        <app-steps-timeline [steps]="t.steps" />
+      </section>
+
+      @if (t.tests.length) {
+        <section class="card">
+          <h3 class="card__title">Тесты <span class="ok">✓ {{ passed() }}/{{ t.tests.length }}</span></h3>
+          <app-tests-list [tests]="t.tests" />
+        </section>
+      }
+
+      @if (t.report; as r) {
+        <section class="card">
+          <h3 class="card__title">Отчёт</h3>
+          <app-report-view [report]="r" />
+        </section>
+      }
+    </div>
+
+    <aside class="col">
+      <app-review-box
+        id="review"
+        [status]="t.status"
+        (accept)="accept($event)"
+        (rework)="rework($event)"
+        (comment)="comment($event)"
+      />
+      <section class="card">
+        <h3 class="card__title">Комментарии и история</h3>
+        <app-activity [task]="t" />
+      </section>
+    </aside>
+  </div>
+} @else {
+  <div class="missing">
+    <h2>Задача {{ id() }} не найдена</h2>
+    <p class="muted">Возможно, она из другой сессии — загрузите или объедините файл сессии.</p>
+    <a routerLink="/workspace/board" class="btn btn--primary">К доске задач</a>
+  </div>
+}

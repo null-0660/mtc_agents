@@ -1,0 +1,152 @@
+:host {
+  display: block;
+}
+
+.head {
+  margin-bottom: var(--sp-5);
+}
+
+.title {
+  font-size: var(--fs-2xl);
+}
+
+.lead {
+  margin-top: var(--sp-1);
+  color: var(--color-text);
+}
+
+.routes {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--sp-2);
+  margin-top: var(--sp-4);
+
+  .chip {
+    height: 32px;
+    padding: 0 var(--sp-6);
+  }
+
+  &__hint {
+    margin-left: auto;
+    color: var(--color-text-faint);
+    font-size: var(--fs-xs);
+  }
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 340px;
+  gap: var(--sp-4);
+  align-items: start;
+}
+
+.scheme {
+  padding: var(--sp-5);
+}
+
+.route {
+  margin-top: var(--sp-4);
+  padding: var(--sp-4) var(--sp-5);
+
+  &__title {
+    font-size: var(--fs-base);
+  }
+
+  &__text {
+    margin-top: var(--sp-1);
+    font-size: var(--fs-sm);
+  }
+
+  &__steps {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--sp-2);
+    margin: var(--sp-3) 0 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  &__step {
+    padding: var(--sp-1) var(--sp-3);
+    border: 1px solid transparent;
+    border-radius: var(--r-xs);
+    background: var(--color-surface);
+    font-size: var(--fs-xs);
+    cursor: pointer;
+    transition:
+      border-color var(--dur-base) ease,
+      background var(--dur-base) ease;
+
+    &.is-current {
+      border-color: var(--color-accent);
+      background: var(--color-surface-accent);
+      color: var(--color-text-strong);
+    }
+  }
+
+  &__now {
+    margin-top: var(--sp-3);
+    color: var(--color-text-muted);
+    font-size: var(--fs-xs);
+  }
+}
+
+.info {
+  position: sticky;
+  top: var(--sp-4);
+  padding: var(--sp-5);
+
+  &__title {
+    margin-top: var(--sp-3);
+    font-size: var(--fs-2xl);
+  }
+
+  &__text {
+    margin-top: var(--sp-3);
+    font-size: var(--fs-base);
+    line-height: var(--lh-relaxed);
+  }
+
+  &__label {
+    margin-top: var(--sp-5);
+  }
+
+  &__list {
+    margin: var(--sp-2) 0 0;
+    padding-left: var(--sp-4);
+    line-height: var(--lh-relaxed);
+  }
+
+  &__links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--sp-2);
+    margin-top: var(--sp-2);
+  }
+}
+
+@media (max-width: 1100px) {
+  .grid {
+    grid-template-columns: 1fr;
+  }
+
+  .info {
+    position: static;
+  }
+}
+
+@media (max-width: 600px) {
+  .scheme {
+    padding: var(--sp-2);
+    overflow-x: auto;
+  }
+
+  app-architecture-diagram {
+    min-width: 560px;
+  }
+
+  .routes__hint {
+    display: none;
+  }
+}

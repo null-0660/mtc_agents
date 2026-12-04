@@ -1,0 +1,47 @@
+<aside class="list" [class.list--hidden-mobile]="slug()">
+  <label class="visually-hidden" for="kb-search">Поиск по базе знаний</label>
+  <input
+    id="kb-search"
+    class="input"
+    type="search"
+    placeholder="Поиск статей…"
+    [value]="query()"
+    (input)="query.set($any($event.target).value)"
+  />
+  <div class="filters" role="group" aria-label="Категория">
+    <button type="button" class="chip" [class.chip--dark]="filter() === 'all'" (click)="filter.set('all')">Все</button>
+    @for (c of categories; track c) {
+      <button type="button" class="chip" [class.chip--dark]="filter() === c" (click)="filter.set(c)">{{ labels[c] }}</button>
+    }
+  </div>
+  <ul class="items">
+    @for (a of articles(); track a.slug) {
+      <li>
+        <a class="item" [routerLink]="['/workspace/knowledge', a.slug]" [class.item--active]="a.slug === slug()">
+          <span class="item__cat">{{ labels[a.category] }}</span>
+          <span class="item__title">{{ a.title }}</span>
+          <span class="item__sum">{{ a.summary }}</span>
+        </a>
+      </li>
+    } @empty {
+      <li class="muted">Ничего не нашлось.</li>
+    }
+  </ul>
+</aside>
+
+<section class="view">
+  @if (article(); as a) {
+    <a routerLink="/workspace/knowledge" class="back">← Все статьи</a>
+    <app-article-view [article]="a" />
+  } @else if (slug()) {
+    <p class="muted">Статья «{{ slug() }}» не найдена.</p>
+  } @else {
+    <div class="intro card card--soft">
+      <h2>База знаний</h2>
+      <p>
+        Агенты читают эти статьи перед каждой задачей: описание таблиц, правила качества данных,
+        соглашения репозитория и порядок Human Review. Выберите статью слева.
+      </p>
+    </div>
+  }
+</section>

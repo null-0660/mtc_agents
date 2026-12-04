@@ -1,0 +1,124 @@
+:host {
+  position: sticky;
+  top: 0;
+  z-index: var(--z-header);
+  display: flex;
+  align-items: center;
+  gap: var(--sp-6);
+  min-height: var(--topbar-h);
+  padding: var(--sp-2) var(--sp-8);
+  border-bottom: 1px solid var(--color-border);
+  background: var(--color-bg-glass);
+  backdrop-filter: blur(8px);
+}
+
+.burger {
+  display: none;
+}
+
+.heading {
+  min-width: 0;
+  flex: 0 1 300px;
+
+  .eyebrow {
+    font-size: var(--fs-2xs);
+  }
+}
+
+.title {
+  overflow: hidden;
+  font-size: var(--fs-lg);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.tabs {
+  display: flex;
+  flex: 1;
+  justify-content: center;
+  gap: var(--sp-2);
+}
+
+.tab {
+  padding: var(--sp-2) var(--sp-4);
+  border-radius: var(--r-sm);
+  color: var(--color-text);
+  font-size: var(--fs-md);
+  white-space: nowrap;
+  transition: background var(--dur-fast) ease;
+
+  &:hover {
+    background: var(--color-surface-soft);
+  }
+
+  &.is-active {
+    background: var(--c-ink-900);
+    color: var(--color-text-inverse);
+  }
+}
+
+.actions {
+  display: flex;
+  align-items: center;
+  gap: var(--sp-3);
+}
+
+.status {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--sp-2);
+  height: 30px;
+  padding: 0 var(--sp-3);
+  border-radius: var(--r-sm);
+  background: var(--color-surface-accent);
+  color: var(--color-text-strong);
+  font-size: var(--fs-sm);
+  white-space: nowrap;
+
+  &__dot {
+    width: 8px;
+    height: 8px;
+    border-radius: var(--r-pill);
+    background: var(--color-text);
+  }
+
+  &--busy &__dot {
+    background: var(--agent-data-engineer);
+    animation: pulse 1.2s ease-in-out infinite;
+  }
+}
+
+.new {
+  height: 32px;
+}
+
+@media (max-width: 1280px) {
+  .tabs {
+    display: none;
+  }
+
+  .heading {
+    flex: 1;
+  }
+}
+
+@media (max-width: 960px) {
+  :host {
+    gap: var(--sp-3);
+    padding: var(--sp-2) var(--sp-4);
+  }
+
+  .burger {
+    display: inline-flex;
+  }
+
+  .status {
+    display: none;
+  }
+}
+
+@media (max-width: 560px) {
+  .new {
+    display: none;
+  }
+}

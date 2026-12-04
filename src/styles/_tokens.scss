@@ -1,0 +1,161 @@
+// =====================================================================
+// TRINITY — дизайн-токены. Единственное место, где живут сырые значения.
+// Дизайн-токены TRINITY: палитра, типографика, отступы, радиусы, тени.
+// В компонентах — только var(--…). Никаких #hex / rgb() вне этого файла.
+// =====================================================================
+
+:root {
+  /* ---------- Палитра (raw) ---------- */
+  --c-ink-900: #22223b;      // заголовки, футер
+  --c-ink-850: #21213b;      // фон сайдбара
+  --c-ink-700: #3b3354;      // основные кнопки, рёбра тетраэдра, ML Engineer
+  --c-ink-600: #4a4e69;      // основной текст
+  --c-ink-400: #77758a;      // второстепенный текст
+  --c-ink-300: #7e7b93;      // подписи
+  --c-mauve: #9a8c98;        // eyebrow, плейсхолдеры
+  --c-rose: #c9ada7;         // Orchestrator, акцент
+  --c-sand: #f2e9e4;         // вторичные кнопки/чипы, Analyst
+  --c-sand-50: #f8f4f2;      // мягкие карточки
+  --c-periwinkle: #7171a9;   // Data Engineer
+  --c-sky: #bfcddf;          // серия на графиках
+  --c-bg: #fdfbfd;           // фон страниц
+  --c-border: #e6e1e8;       // границы
+  --c-white: #ffffff;
+
+  // Дополнения (статусные цвета подобраны в тон палитры)
+  --c-success: #6b8f7b;
+  --c-success-soft: #e6efe9;
+  --c-danger: #b5656b;
+  --c-danger-soft: #f6e6e7;
+  --c-warning: #b8956a;
+
+  /* ---------- Семантика ---------- */
+  --color-bg: var(--c-bg);
+  --color-surface: var(--c-white);
+  --color-surface-soft: var(--c-sand-50);
+  --color-surface-accent: var(--c-sand);
+  --color-border: var(--c-border);
+  --color-text: var(--c-ink-600);
+  --color-text-strong: var(--c-ink-900);
+  --color-text-muted: var(--c-ink-400);
+  --color-text-faint: var(--c-mauve);
+  --color-text-inverse: var(--c-bg);
+  --color-primary: var(--c-ink-700);
+  --color-primary-hover: var(--c-ink-900);
+  --color-secondary: var(--c-sand);
+  --color-secondary-hover: #ebded7;
+  --color-accent: var(--c-rose);
+  --color-footer: var(--c-ink-900);
+  --color-overlay: rgba(34, 34, 59, 0.45);
+  --color-bg-glass: rgba(253, 251, 253, 0.82);
+
+  --color-sidebar-bg: var(--c-ink-850);
+  --color-sidebar-text: rgba(253, 251, 253, 0.78);
+  --color-sidebar-text-strong: var(--c-bg);
+  --color-sidebar-muted: rgba(253, 251, 253, 0.5);
+  --color-sidebar-section: var(--c-rose);
+  --color-sidebar-active: #4a4e69;
+  --color-sidebar-hover: rgba(253, 251, 253, 0.06);
+  --color-sidebar-divider: rgba(253, 251, 253, 0.12);
+
+  /* ---------- Агенты ---------- */
+  --agent-orchestrator: var(--c-rose);
+  --agent-analyst: var(--c-sand);
+  --agent-data-engineer: var(--c-periwinkle);
+  --agent-ml-engineer: var(--c-ink-700);
+  // «Чернила» для полосок/графиков, где sand не виден на белом
+  --agent-analyst-ink: var(--c-rose);
+  --agent-dot-ring: var(--c-mauve); // обводка точек агентов (Analyst светлый)
+  --tetra-edge: var(--c-ink-700);
+  --tetra-glow: var(--c-rose);
+  --tetra-glass: var(--c-sky);   // оттенок стекла тетраэдра
+
+  /* ---------- Графики ---------- */
+  --chart-1: var(--c-rose);
+  --chart-2: var(--c-sky);
+  --chart-3: var(--c-ink-600);
+  --chart-line: var(--c-ink-600);
+  --chart-fill: var(--c-sand-50);
+  --chart-grid: var(--c-border);
+
+  /* ---------- Типографика ---------- */
+  --font-sans: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+
+  --fs-2xs: 10px;
+  --fs-xs: 11px;
+  --fs-sm: 12px;
+  --fs-md: 13px;
+  --fs-base: 15px;
+  --fs-lg: 18px;
+  --fs-xl: 22px;
+  --fs-2xl: 28px;
+  --fs-3xl: 34px;
+  --fs-4xl: 44px;
+  --fs-hero: 55px;
+
+  --fw-regular: 400;
+  --fw-medium: 500;
+  --fw-semibold: 600;
+  --lh-tight: 1.2;
+  --lh-normal: 1.45;
+  --lh-relaxed: 1.6;
+  --ls-caps: 0.04em;
+
+  /* ---------- Отступы (шаг 4px) ---------- */
+  --sp-1: 4px;
+  --sp-2: 8px;
+  --sp-3: 12px;
+  --sp-4: 16px;
+  --sp-5: 20px;
+  --sp-6: 24px;
+  --sp-8: 32px;
+  --sp-10: 40px;
+  --sp-12: 48px;
+  --sp-16: 64px;
+  --sp-20: 80px;
+
+  /* ---------- Скругления ---------- */
+  --r-xs: 6px;    // чипы
+  --r-sm: 8px;    // кнопки, поля
+  --r-md: 12px;   // карточки
+  --r-lg: 14px;   // крупные кнопки лендинга
+  --r-xl: 20px;   // модалки, большие панели
+  --r-pill: 999px;
+
+  /* ---------- Тени ---------- */
+  --shadow-xs: 0 1px 2px rgba(34, 34, 59, 0.04);
+  --shadow-sm: 0 2px 8px rgba(34, 34, 59, 0.06);
+  --shadow-md: 0 8px 24px rgba(34, 34, 59, 0.08);
+  --shadow-lg: 0 24px 64px rgba(34, 34, 59, 0.18);
+
+  /* ---------- Размеры раскладки ---------- */
+  --landing-gutter: 64px;
+  --landing-header-h: 72px;
+  --sidebar-w: 200px;
+  --topbar-h: 56px;
+  --content-max: 1200px;
+
+  /* ---------- Движение ---------- */
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+  --dur-fast: 150ms;
+  --dur-base: 250ms;
+  --dur-slow: 500ms;
+
+  --z-canvas: 0;
+  --z-content: 1;
+  --z-header: 10;
+  --z-dropdown: 50;
+  --z-modal: 100;
+  --z-toast: 200;
+}
+
+@media (max-width: 768px) {
+  :root {
+    --landing-gutter: 16px;
+    --landing-header-h: 60px;
+    --fs-hero: 40px;
+    --fs-4xl: 32px;
+    --fs-3xl: 26px;
+  }
+}

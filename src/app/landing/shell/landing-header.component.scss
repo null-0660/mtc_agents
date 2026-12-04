@@ -1,0 +1,142 @@
+:host {
+  position: sticky;
+  top: 0;
+  z-index: var(--z-header);
+  display: block;
+  background: var(--color-bg-glass);
+  backdrop-filter: blur(8px);
+}
+
+.header {
+  display: flex;
+  align-items: center;
+  gap: var(--sp-8);
+  height: var(--landing-header-h);
+  margin: 0 var(--landing-gutter);
+  border-bottom: 1px solid var(--color-border);
+}
+
+.logo img {
+  width: 190px;
+  height: auto;
+}
+
+.nav {
+  display: flex;
+  flex: 1;
+  justify-content: center;
+  gap: var(--sp-12);
+
+  &__link {
+    position: relative;
+    padding: var(--sp-2) 0;
+    color: var(--color-text);
+    font-size: var(--fs-md);
+    transition: color var(--dur-fast) ease;
+
+    &::after {
+      content: '';
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      height: 2px;
+      border-radius: var(--r-pill);
+      background: var(--color-accent);
+      transform: scaleX(0);
+      transition: transform var(--dur-base) var(--ease-out);
+    }
+
+    &:hover,
+    &.is-active {
+      color: var(--color-text-strong);
+    }
+
+    &.is-active::after {
+      transform: scaleX(1);
+    }
+  }
+
+  &__mobile-cta {
+    display: none;
+  }
+}
+
+.actions {
+  display: flex;
+  gap: var(--sp-3);
+}
+
+.burger {
+  display: none;
+  font-size: var(--fs-lg);
+}
+
+@media (max-width: 1180px) {
+  .nav {
+    gap: var(--sp-6);
+  }
+
+  .actions__continue {
+    display: none;
+  }
+}
+
+@media (max-width: 860px) {
+  .header {
+    gap: var(--sp-3);
+  }
+
+  .logo img {
+    width: 130px;
+  }
+
+  .actions {
+    display: none;
+  }
+
+  .burger {
+    display: inline-flex;
+    margin-left: auto;
+  }
+
+  .nav {
+    position: absolute;
+    top: var(--landing-header-h);
+    left: 0;
+    right: 0;
+    flex-direction: column;
+    gap: 0;
+    padding: var(--sp-2) var(--landing-gutter) var(--sp-4);
+    background: var(--color-bg);
+    border-bottom: 1px solid var(--color-border);
+    box-shadow: var(--shadow-md);
+    transform: translateY(-8px);
+    opacity: 0;
+    pointer-events: none;
+    transition:
+      opacity var(--dur-base) ease,
+      transform var(--dur-base) var(--ease-out);
+
+    &.is-open {
+      transform: none;
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    &__link {
+      padding: var(--sp-3) 0;
+      font-size: var(--fs-base);
+      border-bottom: 1px solid var(--color-border);
+
+      &::after {
+        display: none;
+      }
+    }
+
+    &__mobile-cta {
+      display: block;
+      padding-top: var(--sp-4);
+    }
+  }
+}

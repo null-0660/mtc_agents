@@ -1,0 +1,50 @@
+<a routerLink="/" class="brand" aria-label="TRINITY — на главную">
+  <img src="brand/wordmark.svg" alt="TRINITY" width="128" height="32" />
+  <span class="brand__sub">AI Workspace</span>
+</a>
+
+<div class="scroll">
+  <a routerLink="/workspace/chat" class="new-chat">+&nbsp; Новый чат</a>
+
+  <p class="section">Рабочее пространство</p>
+  <nav aria-label="Рабочее пространство">
+    @for (item of items; track item.path) {
+      <a [routerLink]="item.path" routerLinkActive="is-active" class="nav-item">
+        <span class="nav-item__icon" aria-hidden="true">{{ item.icon }}</span>
+        <span class="nav-item__label">{{ item.label }}</span>
+        @if (item.badge === 'review' && reviewCount()) {
+          <span class="nav-item__badge" [attr.aria-label]="reviewCount() + ' на проверке'">{{ reviewCount() }}</span>
+        }
+      </a>
+    }
+  </nav>
+
+  <hr class="divider" />
+
+  <p class="section">Недавние чаты</p>
+  <nav class="recent" aria-label="Недавние чаты">
+    @for (t of recent(); track t.id) {
+      <a [routerLink]="['/workspace/chat', t.id]" routerLinkActive="is-active" class="recent__item">
+        <span class="recent__title">{{ t.title }}</span>
+        <span class="recent__meta">{{ t.id }} · {{ statusLabel[t.status] }}</span>
+      </a>
+    } @empty {
+      <p class="recent__empty">Пока пусто</p>
+    }
+  </nav>
+
+  <hr class="divider" />
+
+  <a routerLink="/workspace/knowledge/human-review" class="plain">Помощь и поддержка</a>
+  <button type="button" class="plain" (click)="openSettings.emit()">Настройки сессии</button>
+</div>
+
+@if (user(); as u) {
+  <button type="button" class="user" (click)="openSettings.emit()">
+    <app-avatar [initials]="u.initials" [name]="u.name" [size]="36" />
+    <span class="user__text">
+      <span class="user__name">{{ u.name }}</span>
+      <span class="user__sub">Личный кабинет</span>
+    </span>
+  </button>
+}

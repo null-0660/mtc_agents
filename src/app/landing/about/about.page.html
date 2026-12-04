@@ -1,0 +1,40 @@
+<section class="about" appTetraSection="about">
+  <div class="about__text">
+    <h1 class="about__title">Задание → 3 специалиста.<br />1 оркестратор.</h1>
+
+    <article
+      class="note note--lead"
+      (mouseenter)="focus('orchestrator')"
+      (mouseleave)="focus(null)"
+      (focusin)="focus('orchestrator')"
+      (focusout)="focus(null)"
+      tabindex="0"
+    >
+      <p>{{ orchestrator.name }} превращает запрос в план: выбирает агента, распределяет задачи и контролирует результат.</p>
+      <p>Вся работа команды — в одном пространстве.</p>
+    </article>
+
+    <ul class="note agents" aria-label="Агенты">
+      @for (a of agents; track a.id) {
+        <li
+          class="agent"
+          tabindex="0"
+          [style.--dot]="'var(' + a.colorVar + ')'"
+          (mouseenter)="focus(a.id)"
+          (mouseleave)="focus(null)"
+          (focusin)="focus(a.id)"
+          (focusout)="focus(null)"
+        >
+          <span class="agent__dot" aria-hidden="true"></span>
+          <span><b>{{ a.name }}</b> — {{ a.description }}</span>
+        </li>
+      }
+    </ul>
+
+    <p class="note note--small">Один запрос — согласованный результат. Человек проверяет и принимает.</p>
+
+    <a routerLink="/how-it-works" class="btn btn--primary btn--lg about__next">Как это работает →</a>
+  </div>
+</section>
+
+<app-cta-section />
