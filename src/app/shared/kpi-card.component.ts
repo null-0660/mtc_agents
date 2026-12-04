@@ -1,11 +1,12 @@
-import { ChangeDetectionStrategy, Component, input } from '@angular/core';
+import { ChangeDetectionStrategy, Component, DestroyRef, effect, inject, input, signal, untracked } from '@angular/core';
+import { gsap, reducedMotion } from './motion/motion';
 
 /** KPI-плитка: подпись, крупное число, пояснение. */
 @Component({
   selector: 'app-kpi-card',
   template: `
     <p class="label">{{ label() }}</p>
-    <p class="value" [class.value--good]="tone() === 'good'" [class.value--bad]="tone() === 'bad'">{{ value() }}</p>
+    <p class="value" [class.value--good]="tone() === 'good'" [class.value--bad]="tone() === 'bad'">{{ shown() }}</p>
     <p class="hint">{{ hint() }}</p>
   `,
   styles: `
@@ -45,4 +46,44 @@ export class KpiCardComponent {
   readonly value = input.required<string | number>();
   readonly hint = input('');
   readonly tone = input<'neutral' | 'good' | 'bad'>('neutral');
+
+  /** Отображаемое значение: числа внутри «плавно досчитываются» до нового значения. */
+  protected readonly shown = signal('');
+  private prev: number[] = [];
+
+  constructor() {
+    let tween: gsap.core.Tween | undefined;
+    inject(DestroyRef).onDestroy(() => tween?.kill());
+
+    effect(() => {
+      const text = String(this.value());
+      untracked(() => {
+        tween?.kill();
+        const target = (text.match(/\d+/g) ?? []).map(Number);
+        const from = target.map((_, i) => this.prev[i] ?? 0);
+        this.prev = target;
+        if (reducedMotion() || !target.length || target.every((n, i) => n === from[i])) {
+          this.shown.set(text);
+          return;
+        }
+        const state = { p: 0 };
+        tween = gsap.to(state, {
+          p: 1,
+          duration: 1.1,
+          ease: 'power3.out',
+          onUpdate: () => {
+            let i = 0;
+            this.shown.set(
+              text.replace(/\d+/g, () => {
+                const n = from[i] + (target[i] - from[i]) * state.p;
+                i++;
+                return String(Math.round(n));
+              }),
+            );
+          },
+          onComplete: () => this.shown.set(text),
+        });
+      });
+    });
+  }
 }

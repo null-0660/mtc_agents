@@ -1,7 +1,8 @@
-import { ChangeDetectionStrategy, Component, inject, signal } from '@angular/core';
+import { ChangeDetectionStrategy, Component, ElementRef, inject, signal } from '@angular/core';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { NavigationEnd, Router, RouterOutlet } from '@angular/router';
 import { filter } from 'rxjs';
+import { gsap, MOTION, reducedMotion } from '../../shared/motion/motion';
 import { ToastsComponent } from '../../shared/toasts.component';
 import { SettingsModalComponent } from './settings-modal.component';
 import { SidebarComponent } from './sidebar.component';
@@ -28,6 +29,7 @@ import { TopbarComponent } from './topbar.component';
 export class WorkspaceShellComponent {
   protected readonly menuOpen = signal(false);
   protected readonly settingsOpen = signal(false);
+  private readonly host = inject<ElementRef<HTMLElement>>(ElementRef).nativeElement;
 
   constructor() {
     inject(Router)
@@ -35,6 +37,21 @@ export class WorkspaceShellComponent {
         filter((e) => e instanceof NavigationEnd),
         takeUntilDestroyed(),
       )
-      .subscribe(() => this.menuOpen.set(false));
+      .subscribe(() => {
+        this.menuOpen.set(false);
+        this.enter();
+      });
+  }
+
+  /** Плавный вход нового экрана: страница чуть поднимается и проявляется. */
+  private enter(): void {
+    if (reducedMotion()) return;
+    const page = this.host.querySelector('.content > router-outlet + *');
+    if (!page) return;
+    gsap.fromTo(
+      page,
+      { autoAlpha: 0, y: MOTION.shift / 2 },
+      { autoAlpha: 1, y: 0, duration: 0.6, ease: MOTION.ease, clearProps: 'transform,opacity,visibility', overwrite: true },
+    );
   }
 }

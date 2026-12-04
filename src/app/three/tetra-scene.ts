@@ -816,9 +816,10 @@ export class TetraScene {
     const halfH = Math.tan((FOV * Math.PI) / 360) * CAMERA_Z;
     const halfW = halfH * this.camera.aspect;
     this.poseGroup.position.set(p.x * halfW, p.y * halfH, 0);
-    // На узких экранах уменьшаем, чтобы тетраэдр не обрезался.
+    // На узких экранах уменьшаем, чтобы тетраэдр (вместе с подписями) не обрезался по ширине.
     const fit = Math.min(1, this.camera.aspect / 1.1);
-    this.poseGroup.scale.setScalar(Math.max(0.0001, p.scale * (this.opts.mobile ? 1 : fit)));
+    const maxByWidth = this.camera.aspect * 0.8;
+    this.poseGroup.scale.setScalar(Math.max(0.0001, Math.min(p.scale * (this.opts.mobile ? 1 : fit), maxByWidth)));
   }
 
   private updateIntro(now: number): void {

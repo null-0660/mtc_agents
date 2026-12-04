@@ -4,12 +4,13 @@ import { AGENT_IDS, AgentId } from '../../core/models';
 import { AGENT_PROFILES } from '../../core/data/agents.data';
 import { TetraController } from '../../three/tetra-controller.service';
 import { goToSection } from '../shared/landing-nav';
+import { RevealDirective } from '../../shared/motion/reveal.directive';
 import { TetraSectionDirective } from '../shared/tetra-section.directive';
 
 /** Секция «О TRINITY»: тетраэдр чуть приближается, краткое описание агентов. */
 @Component({
   selector: 'app-about-page',
-  imports: [TetraSectionDirective],
+  imports: [TetraSectionDirective, RevealDirective],
   templateUrl: './about.page.html',
   styleUrl: './about.page.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,

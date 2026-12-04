@@ -5,6 +5,7 @@ import { LandingArchitecturePage } from '../architecture/landing-architecture.pa
 import { HowItWorksPage } from '../how-it-works/how-it-works.page';
 import { CtaSectionComponent } from '../shared/cta-section.component';
 import { goToSection, LandingSection } from '../shared/landing-nav';
+import { RevealDirective } from '../../shared/motion/reveal.directive';
 import { TetraSectionDirective } from '../shared/tetra-section.directive';
 import { TryButtonComponent } from '../shared/try-button.component';
 
@@ -21,6 +22,7 @@ import { TryButtonComponent } from '../shared/try-button.component';
     LandingArchitecturePage,
     CtaSectionComponent,
     TetraSectionDirective,
+    RevealDirective,
   ],
   templateUrl: './home.page.html',
   styleUrl: './home.page.scss',

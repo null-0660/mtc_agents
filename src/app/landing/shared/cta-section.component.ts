@@ -1,13 +1,14 @@
 import { ChangeDetectionStrategy, Component } from '@angular/core';
+import { RevealDirective } from '../../shared/motion/reveal.directive';
 import { TetraSectionDirective } from './tetra-section.directive';
 import { TryButtonComponent } from './try-button.component';
 
 /** Финальный блок: тетраэдр возвращается в центр, «Готовы поработать с TRINITY?». */
 @Component({
   selector: 'app-cta-section',
-  imports: [TryButtonComponent, TetraSectionDirective],
+  imports: [TryButtonComponent, TetraSectionDirective, RevealDirective],
   template: `
-    <div class="box no-tetra" appTetraSection="cta">
+    <div class="box no-tetra" appTetraSection="cta" appReveal>
       <p class="eyebrow">Одна задача. Три эксперта. Один результат.</p>
       <h2 class="title">Готовы поработать с TRINITY?</h2>
       <p class="text">
