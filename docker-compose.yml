@@ -1,0 +1,18 @@
+services:
+  web:
+    build: .
+    image: trinity-web
+    ports:
+      - "${WEB_PORT:-8080}:80"
+    environment:
+      # local — всё в браузере; http — данные с бэкенда
+      TRINITY_API: ${TRINITY_API:-local}
+      TRINITY_API_URL: ${TRINITY_API_URL:-/api/v1}
+      # адрес бэкенда для прокси /api/, например http://backend:8000
+      API_UPSTREAM: ${API_UPSTREAM:-}
+    restart: unless-stopped
+
+  # backend:
+  #   image: trinity-backend
+  #   expose:
+  #     - "8000"

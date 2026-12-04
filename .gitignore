@@ -48,3 +48,6 @@ Thumbs.db
 /CLAUDE.md
 /design/
 /.vscode/mcp.json
+
+# Локальные переменные окружения
+.env
