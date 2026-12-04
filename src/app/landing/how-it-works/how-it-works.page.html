@@ -26,7 +26,7 @@
       <button type="button" class="btn btn--secondary btn--lg" (click)="reset()">Сброс</button>
     </div>
 
-    <ol class="steps" aria-live="polite">
+    <ol class="steps" aria-live="polite" appReveal="li" [revealDelay]="0.4">
       @for (s of steps(); track $index; let i = $index) {
         <li>
           <app-flow-step

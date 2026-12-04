@@ -1,5 +1,5 @@
 import { ChangeDetectionStrategy, Component, DestroyRef, effect, inject, input, signal, untracked } from '@angular/core';
-import { gsap, reducedMotion } from './motion/motion';
+import { countUp, gsap } from './motion/motion';
 
 /** KPI-плитка: подпись, крупное число, пояснение. */
 @Component({
@@ -52,37 +52,15 @@ export class KpiCardComponent {
   private prev: number[] = [];
 
   constructor() {
-    let tween: gsap.core.Tween | undefined;
+    let tween: gsap.core.Tween | null = null;
     inject(DestroyRef).onDestroy(() => tween?.kill());
 
     effect(() => {
       const text = String(this.value());
       untracked(() => {
         tween?.kill();
-        const target = (text.match(/\d+/g) ?? []).map(Number);
-        const from = target.map((_, i) => this.prev[i] ?? 0);
-        this.prev = target;
-        if (reducedMotion() || !target.length || target.every((n, i) => n === from[i])) {
-          this.shown.set(text);
-          return;
-        }
-        const state = { p: 0 };
-        tween = gsap.to(state, {
-          p: 1,
-          duration: 1.1,
-          ease: 'power3.out',
-          onUpdate: () => {
-            let i = 0;
-            this.shown.set(
-              text.replace(/\d+/g, () => {
-                const n = from[i] + (target[i] - from[i]) * state.p;
-                i++;
-                return String(Math.round(n));
-              }),
-            );
-          },
-          onComplete: () => this.shown.set(text),
-        });
+        tween = countUp(text, (v) => this.shown.set(v), this.prev);
+        this.prev = (text.match(/\d+/g) ?? []).map(Number);
       });
     });
   }

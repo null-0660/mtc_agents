@@ -1,17 +1,28 @@
 import { afterNextRender, DestroyRef, Directive, ElementRef, inject, input } from '@angular/core';
-import { gsap, MOTION, reducedMotion } from './motion';
+import { CLEAR, gsap, MOTION, reducedMotion } from './motion';
+
+/** Как элементы появляются. */
+export type RevealFx = 'up' | 'left' | 'right' | 'zoom';
+
+const FROM: Record<RevealFx, gsap.TweenVars> = {
+  up: { y: MOTION.shift, scale: 0.96, filter: 'blur(10px)' },
+  left: { x: -MOTION.shift * 1.5, rotationY: 18, filter: 'blur(10px)' },
+  right: { x: MOTION.shift * 1.5, rotationY: -18, filter: 'blur(10px)' },
+  zoom: { scale: 0.82, y: MOTION.shift / 2, filter: 'blur(14px)' },
+};
 
 /**
- * Появление блока при прокрутке: дети (или элементы по селектору) выезжают снизу по очереди.
- * Срабатывает один раз; при уничтожении всё откатывается.
+ * Появление блока при прокрутке: дети (или элементы по селектору) по очереди выезжают,
+ * проявляются и «фокусируются» из размытия. Срабатывает один раз; при уничтожении всё откатывается.
  *
- *   <div appReveal>…</div>                 — анимируются прямые дети
- *   <div appReveal=".card">…</div>         — анимируются .card внутри
+ *   <div appReveal>…</div>                       — прямые дети, снизу
+ *   <div appReveal=".card" revealFx="zoom">…</div> — .card внутри, с приближением
  */
 @Directive({ selector: '[appReveal]' })
 export class RevealDirective {
   /** CSS-селектор целей внутри хоста; пусто — прямые дети. */
   readonly appReveal = input('');
+  readonly revealFx = input<RevealFx>('up');
   /** Задержка, сек. */
   readonly revealDelay = input(0);
   /** Сразу при появлении на странице, без ожидания прокрутки (для первого экрана). */
@@ -28,14 +39,15 @@ export class RevealDirective {
         const targets = sel ? host.querySelectorAll(sel) : host.children;
         if (!targets.length) return;
         gsap.from(targets, {
-          y: MOTION.shift,
+          ...FROM[this.revealFx()],
           autoAlpha: 0,
+          transformPerspective: 900,
           duration: MOTION.duration,
           ease: MOTION.ease,
           stagger: MOTION.stagger,
           delay: this.revealDelay(),
-          clearProps: 'transform,opacity,visibility',
-          scrollTrigger: this.revealNow() ? undefined : { trigger: host, start: 'top 85%', once: true },
+          clearProps: CLEAR,
+          scrollTrigger: this.revealNow() ? undefined : { trigger: host, start: 'top 82%', once: true },
         });
       }, host);
     });

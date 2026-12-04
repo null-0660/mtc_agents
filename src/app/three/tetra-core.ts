@@ -37,13 +37,17 @@ interface AtomForm {
   flat: number;
 }
 const T = Math.PI / 3;
+/*
+ * Порядок Эйлера XYZ: сначала Ry разворачивает плоскость орбиты вокруг вертикали,
+ * затем Rx наклоняет её. Разные Ry → у орбит разные нормали, атом объёмный с любого ракурса.
+ */
 const FORMS: AtomForm[] = [
-  // классический атом — три эллипса под 60°
-  { rot: [[0, 0, 0], [0, 0, T], [0, 0, 2 * T]], flat: 0.36 },
-  // гироскоп — три почти круглые взаимно перпендикулярные орбиты
-  { rot: [[0, 0, 0], [Math.PI / 2, 0, 0], [0, Math.PI / 2, 0]], flat: 0.92 },
-  // веер — орбиты расходятся вокруг общей оси
-  { rot: [[Math.PI / 2, 0, 0], [Math.PI / 2, T, 0], [Math.PI / 2, 2 * T, 0]], flat: 0.22 },
+  // классический атом — три вытянутых эллипса в разных плоскостях
+  { rot: [[0.55, 0, 0], [0.55, 2 * T, 0.5], [0.55, 4 * T, -0.5]], flat: 0.42 },
+  // гироскоп — три почти круглые взаимно перпендикулярные орбиты, наклонённые к зрителю
+  { rot: [[0.6, 0.6, 0], [0.6 + Math.PI / 2, 0.6, 0], [0.6, 0.6 + Math.PI / 2, 0]], flat: 0.94 },
+  // веер — орбиты расходятся вокруг наклонной оси, как лепестки
+  { rot: [[1.0, 0.35, 0], [1.0, 0.35 + 2 * T, 0], [1.0, 0.35 + 4 * T, 0]], flat: 0.3 },
 ];
 
 const TRAIL_VERTEX = /* glsl */ `
@@ -53,12 +57,17 @@ const TRAIL_VERTEX = /* glsl */ `
   uniform float uDot;
   attribute float aAng;
   varying float vTrail;
+  varying float vNear;
   void main() {
     float d = fract(uHead - aAng);          // 0 у электрона, растёт к хвосту
     vTrail = exp(-d * 9.0);
     vec4 mv = modelViewMatrix * vec4(position, 1.0);
+    // Глубина относительно центра атома: дальняя половина орбиты тусклее — читается объём.
+    vec4 center = modelViewMatrix * vec4(0.0, 0.0, 0.0, 1.0);
+    float radius = length(modelViewMatrix[0].xyz) * ${ORBIT_A.toFixed(3)};
+    vNear = smoothstep(-radius, radius, mv.z - center.z);
     gl_Position = projectionMatrix * mv;
-    gl_PointSize = uDot * uPixelRatio * (0.4 + 1.6 * vTrail) / -mv.z;
+    gl_PointSize = uDot * uPixelRatio * (0.4 + 1.6 * vTrail) * (0.7 + 0.6 * vNear) / -mv.z;
   }
 `;
 
@@ -67,8 +76,9 @@ const TRAIL_FRAGMENT = /* glsl */ `
   uniform float uShow;
   uniform float uBase;
   varying float vTrail;
+  varying float vNear;
   void main() {
-    float a = (uBase + 0.85 * vTrail) * uShow;
+    float a = (uBase * (0.25 + 1.5 * vNear) + 0.85 * vTrail) * uShow * (0.55 + 0.45 * vNear);
     #ifdef IS_POINTS
       float r = length(gl_PointCoord - 0.5);
       if (r > 0.5) discard;
@@ -203,7 +213,7 @@ export class TetraCore {
       const lineMat = new ShaderMaterial({
         vertexShader: TRAIL_VERTEX,
         fragmentShader: TRAIL_FRAGMENT,
-        uniforms: uniforms(0.22, 0),
+        uniforms: uniforms(0.3, 0),
         transparent: true,
         depthWrite: false,
       });

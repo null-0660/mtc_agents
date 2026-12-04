@@ -1,6 +1,16 @@
-import { ChangeDetectionStrategy, Component, computed, inject, output } from '@angular/core';
+import {
+  afterNextRender,
+  ChangeDetectionStrategy,
+  Component,
+  computed,
+  DestroyRef,
+  ElementRef,
+  inject,
+  output,
+} from '@angular/core';
 import { toSignal } from '@angular/core/rxjs-interop';
 import { AgentApi } from '../core/api/agent.api';
+import { CLEAR, countUp, gsap, reducedMotion } from '../shared/motion/motion';
 
 interface Stat {
   label: string;
@@ -35,17 +45,17 @@ const CYCLE = ['Задача', 'База знаний', 'План', 'Код', '�
         путь, человек только принимает результат.
       </p>
       <ol class="cycle">
-        @for (step of cycle; track step; let i = $index) {
-          <li class="cycle__step" [style.--i]="i">{{ step }}</li>
+        @for (step of cycle; track step) {
+          <li class="cycle__step">{{ step }}</li>
         }
       </ol>
     </section>
 
     <dl class="stats">
-      @for (st of stats(); track st.label; let i = $index) {
-        <div class="stat" [style.--i]="i">
+      @for (st of stats(); track st.label) {
+        <div class="stat">
           <dt>{{ st.label }}</dt>
-          <dd>{{ st.value }}<small>{{ st.note }}</small></dd>
+          <dd><span class="num">{{ st.value }}</span><small>{{ st.note }}</small></dd>
         </div>
       }
     </dl>
@@ -93,7 +103,6 @@ const CYCLE = ['Задача', 'База знаний', 'План', 'Код', '�
       transition:
         transform var(--dur-fast) var(--ease-out),
         background var(--dur-fast) var(--ease-out);
-      animation: rise 500ms var(--ease-out) 200ms both;
 
       &:hover {
         transform: scale(1.06);
@@ -107,13 +116,13 @@ const CYCLE = ['Задача', 'База знаний', 'План', 'Код', '�
 
     .story,
     .stats {
+      will-change: transform;
       padding: var(--sp-6);
       border: 1px solid var(--color-border);
       border-radius: var(--r-xl);
       background: var(--color-bg-glass);
       box-shadow: var(--shadow-md);
       backdrop-filter: blur(10px);
-      animation: rise 700ms var(--ease-out) both;
     }
 
     .story {
@@ -125,7 +134,6 @@ const CYCLE = ['Задача', 'База знаний', 'План', 'Код', '�
       display: grid;
       gap: var(--sp-4);
       margin: 0;
-      animation-delay: 120ms;
     }
 
     .eyebrow {
@@ -167,8 +175,6 @@ const CYCLE = ['Задача', 'База знаний', 'План', 'Код', '�
       background: var(--c-sand);
       color: var(--c-ink-700);
       font-size: var(--fs-sm);
-      animation: rise 500ms var(--ease-out) both;
-      animation-delay: calc(300ms + var(--i) * 70ms);
 
       &::before {
         content: counter(step) ' ';
@@ -177,8 +183,6 @@ const CYCLE = ['Задача', 'База знаний', 'План', 'Код', '�
     }
 
     .stat {
-      animation: rise 500ms var(--ease-out) both;
-      animation-delay: calc(250ms + var(--i) * 90ms);
 
       dt {
         color: var(--c-ink-400);
@@ -212,15 +216,8 @@ const CYCLE = ['Задача', 'База знаний', 'План', 'Код', '�
       }
       color: var(--c-ink-400);
       font-size: var(--fs-sm);
-      animation: rise 600ms var(--ease-out) 600ms both;
     }
 
-    @keyframes rise {
-      from {
-        opacity: 0;
-        transform: translateY(12px);
-      }
-    }
 
     @media (max-width: 900px) {
       :host {
@@ -248,17 +245,43 @@ const CYCLE = ['Задача', 'База знаний', 'План', 'Код', '�
       }
     }
 
-    @media (prefers-reduced-motion: reduce) {
-      * {
-        animation: none !important;
-      }
-    }
   `,
 })
 export class TetraInsideInfoComponent {
   readonly closed = output<void>();
   protected readonly cycle = CYCLE;
   private readonly metrics = toSignal(inject(AgentApi).metrics());
+
+  constructor() {
+    const host = inject<ElementRef<HTMLElement>>(ElementRef).nativeElement;
+    let ctx: gsap.Context | undefined;
+    afterNextRender(() => {
+      if (reducedMotion()) return;
+      ctx = gsap.context(() => this.intro(host), host);
+    });
+    inject(DestroyRef).onDestroy(() => ctx?.revert());
+  }
+
+  /** Карточки «влетают» с боков в перспективе, шаги цикла выскакивают по очереди, цифры досчитываются. */
+  private intro(host: HTMLElement): void {
+    const tl = gsap.timeline({ defaults: { ease: 'expo.out', duration: 1.3, clearProps: CLEAR }, delay: 0.15 });
+    tl.from('.story', { x: -160, rotationY: 35, transformPerspective: 1000, autoAlpha: 0, filter: 'blur(12px)' })
+      .from('.stats', { x: 160, rotationY: -35, transformPerspective: 1000, autoAlpha: 0, filter: 'blur(12px)' }, '<0.1')
+      .from('.story > :not(.cycle)', { y: 24, autoAlpha: 0, stagger: 0.08, duration: 0.9 }, '<0.3')
+      .from('.cycle__step', { scale: 0.4, y: 16, autoAlpha: 0, stagger: 0.06, ease: 'back.out(2.2)', duration: 0.7 }, '<0.2')
+      .from('.stat', { x: 40, autoAlpha: 0, stagger: 0.1, duration: 0.9 }, '<')
+      .from('.close', { scale: 0, rotation: -180, ease: 'back.out(2)', duration: 0.8 }, '<')
+      .from('.hint', { y: 20, autoAlpha: 0, duration: 0.8 }, '-=0.4');
+
+    // Меняем сам текстовый узел, который ведёт Angular, — обновления метрик не теряются.
+    host.querySelectorAll<HTMLElement>('.stat .num').forEach((el, i) => {
+      const node = el.firstChild;
+      if (!(node instanceof Text)) return;
+      const text = node.data;
+      node.data = text.replace(/\d+/g, '0');
+      tl.add(() => void countUp(text, (v) => (node.data = v), [], 1.4), 0.5 + i * 0.1);
+    });
+  }
 
   /** Если сессии ещё нет (лендинг) — показываем цели проекта, иначе живые цифры. */
   protected readonly stats = computed<Stat[]>(() => {

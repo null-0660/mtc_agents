@@ -8,7 +8,7 @@ import { TryButtonComponent } from './try-button.component';
   selector: 'app-cta-section',
   imports: [TryButtonComponent, TetraSectionDirective, RevealDirective],
   template: `
-    <div class="box no-tetra" appTetraSection="cta" appReveal>
+    <div class="box no-tetra" appTetraSection="cta" appReveal revealFx="zoom">
       <p class="eyebrow">Одна задача. Три эксперта. Один результат.</p>
       <h2 class="title">Готовы поработать с TRINITY?</h2>
       <p class="text">

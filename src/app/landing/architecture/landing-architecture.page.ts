@@ -8,7 +8,7 @@ import { TetraSectionDirective } from '../shared/tetra-section.directive';
   selector: 'app-landing-architecture-page',
   imports: [ArchitectureViewComponent, TetraSectionDirective, RevealDirective],
   template: `
-    <div class="wrap" appTetraSection="hidden" appReveal=":scope app-architecture-view > *"><app-architecture-view /></div>
+    <div class="wrap" appTetraSection="hidden" appReveal=":scope app-architecture-view > *" revealFx="zoom"><app-architecture-view /></div>
   `,
   styles: `
     .wrap {

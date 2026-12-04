@@ -1,5 +1,5 @@
 <section class="about" appTetraSection="about">
-  <div class="about__text" appReveal>
+  <div class="about__text" appReveal revealFx="left">
     <h1 class="about__title">Задание → 3 специалиста.<br />1 оркестратор.</h1>
 
     <article
@@ -14,7 +14,7 @@
       <p>Вся работа команды — в одном пространстве.</p>
     </article>
 
-    <ul class="note agents" aria-label="Агенты">
+    <ul class="note agents" aria-label="Агенты" appReveal="li" revealFx="left" [revealDelay]="0.3">
       @for (a of agents; track a.id) {
         <li
           class="agent"
