@@ -25,6 +25,12 @@ import { AgentNamePipe, StampPipe } from '../../shared/pipes';
             } @else if (s.state === 'running') {
               <p class="detail">Выполняется…</p>
             }
+            @if (s.log) {
+              <details class="log">
+                <summary>Лог</summary>
+                <pre>{{ s.log }}</pre>
+              </details>
+            }
           </div>
           <time class="time">{{ s.finishedAt ?? s.startedAt | stamp }}</time>
         </li>
@@ -99,6 +105,24 @@ import { AgentNamePipe, StampPipe } from '../../shared/pipes';
       color: var(--color-text-faint);
       font-size: var(--fs-2xs);
       white-space: nowrap;
+    }
+    .log {
+      margin-top: var(--sp-2);
+      font-size: var(--fs-xs);
+      summary {
+        color: var(--color-text-muted);
+        cursor: pointer;
+      }
+      pre {
+        max-height: 240px;
+        margin: var(--sp-2) 0 0;
+        padding: var(--sp-3);
+        overflow: auto;
+        border-radius: var(--r-md);
+        background: var(--color-surface-soft);
+        white-space: pre-wrap;
+        word-break: break-word;
+      }
     }
     .empty {
       color: var(--color-text-muted);

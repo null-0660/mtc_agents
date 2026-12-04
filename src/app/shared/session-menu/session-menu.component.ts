@@ -1,5 +1,6 @@
 import { ChangeDetectionStrategy, Component, ElementRef, inject, input, signal, viewChild } from '@angular/core';
 import { NgTemplateOutlet } from '@angular/common';
+import { APP_CONFIG } from '../../core/config/app-config';
 import { SessionService } from '../../core/services/session.service';
 import { ToastService } from '../../core/services/toast.service';
 import { plural } from '../../core/utils/format';
@@ -28,6 +29,8 @@ export class SessionMenuComponent {
   private readonly host = inject<ElementRef<HTMLElement>>(ElementRef);
   private readonly fileInput = viewChild.required<ElementRef<HTMLInputElement>>('file');
 
+  /** Общее пространство есть только с бэкендом. */
+  protected readonly shared = inject(APP_CONFIG).api === 'http';
   protected readonly open = signal(false);
   private mode: FileMode = 'load';
 
@@ -61,9 +64,15 @@ export class SessionMenuComponent {
     }
   }
 
-  protected invite(): void {
+  protected async invite(): Promise<void> {
     this.open.set(false);
-    this.toast.show('Приглашение по ссылке появится вместе с бэкендом. Пока — «Сохранить сессию» и отправить файл.');
+    const link = new URL('workspace/board', document.baseURI).href;
+    try {
+      await navigator.clipboard.writeText(link);
+      this.toast.show('Ссылка скопирована', 'success');
+    } catch {
+      this.toast.show(link);
+    }
   }
 
   protected onDocClick(e: MouseEvent): void {

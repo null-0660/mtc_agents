@@ -6,17 +6,20 @@ import {
 } from '@angular/router';
 
 import { routes } from './app.routes';
-import { provideLocalApis } from './core/api';
+import { provideApis } from './core/api';
+import { AppConfig } from './core/config/app-config';
 
-export const appConfig: ApplicationConfig = {
-  providers: [
-    provideBrowserGlobalErrorListeners(),
-    provideRouter(
-      routes,
-      withComponentInputBinding(),
-      withInMemoryScrolling({ scrollPositionRestoration: 'top', anchorScrolling: 'enabled' }),
-    ),
-    // Моковые данные. Для бэкенда — заменить на provideHttpApis() (см. docs/NEXT.md).
-    provideLocalApis(),
-  ],
-};
+export function createAppConfig(config: AppConfig): ApplicationConfig {
+  return {
+    providers: [
+      provideBrowserGlobalErrorListeners(),
+      provideRouter(
+        routes,
+        withComponentInputBinding(),
+        withInMemoryScrolling({ scrollPositionRestoration: 'top', anchorScrolling: 'enabled' }),
+      ),
+      // Режим данных (local / http) — из config.json.
+      provideApis(config),
+    ],
+  };
+}

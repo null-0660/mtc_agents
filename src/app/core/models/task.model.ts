@@ -31,12 +31,16 @@ export interface AgentStep {
   state: StepState;
   startedAt?: string;
   finishedAt?: string;
+  /** Сырой вывод шага: ответ LLM, команда, лог тестов. */
+  log?: string;
 }
 
 export interface TestResult {
   name: string;
   passed: boolean;
   durationMs: number;
+  /** Вывод теста при падении. */
+  output?: string;
 }
 
 export interface ReportMetric {
@@ -66,6 +70,18 @@ export interface Commit {
   message: string;
   url: string;
   filesChanged: number;
+}
+
+/** Данные запуска LLM-агента (заполняет бэкенд). */
+export interface AgentRun {
+  /** Модель LLM. */
+  model: string;
+  promptTokens?: number;
+  completionTokens?: number;
+  /** Сколько раз агент исправлял код по результатам тестов. */
+  fixAttempts?: number;
+  /** Полный лог запуска (JSON со всеми шагами). */
+  logUrl?: string;
 }
 
 export type CommentKind = 'comment' | 'accept' | 'rework';
@@ -115,6 +131,8 @@ export interface Task {
   tests: TestResult[];
   commit: Commit | null;
   report: Report | null;
+  /** Запуск LLM-агента; нет в локальном режиме. */
+  run?: AgentRun | null;
   comments: TaskComment[];
   events: TaskEvent[];
   /** Время агента от старта до «Готово к проверке», минуты. */

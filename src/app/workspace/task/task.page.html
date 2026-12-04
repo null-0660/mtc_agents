@@ -46,6 +46,29 @@
         <dt>Попытка</dt>
         <dd>{{ t.attempt }}</dd>
       </div>
+      @if (t.run; as r) {
+        <div>
+          <dt>Модель</dt>
+          <dd>
+            {{ r.model }}
+            @if (r.promptTokens || r.completionTokens) {
+              <span class="muted"> · {{ (r.promptTokens ?? 0) + (r.completionTokens ?? 0) }} ток.</span>
+            }
+          </dd>
+        </div>
+        @if (r.fixAttempts) {
+          <div>
+            <dt>Исправлений по тестам</dt>
+            <dd>{{ r.fixAttempts }}</dd>
+          </div>
+        }
+        @if (r.logUrl) {
+          <div>
+            <dt>Лог запуска</dt>
+            <dd><a class="link" [href]="r.logUrl" target="_blank" rel="noopener">Открыть</a></dd>
+          </div>
+        }
+      }
     </dl>
     <div class="head__actions">
       <a [routerLink]="['/workspace/chat', t.id]" class="btn btn--outline btn--sm">Открыть в чате</a>

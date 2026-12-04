@@ -3,8 +3,8 @@ import { NewTaskInput, Task } from '../models';
 
 /**
  * Контракт работы с задачами. Компоненты знают только его.
- * Сейчас — LocalTaskApi (localStorage + симуляция агентов),
- * потом — HttpTaskApi (REST + SSE/WebSocket для live-шагов), см. docs/NEXT.md.
+ * Реализации: LocalTaskApi (в браузере) и HttpTaskApi (REST + SSE),
+ * выбираются по config.json, см. docs/API.md.
  */
 export abstract class TaskApi {
   /** Живой список задач (эмитит при каждом изменении). */
