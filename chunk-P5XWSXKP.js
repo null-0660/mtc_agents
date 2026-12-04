@@ -1,0 +1,1 @@
+import{M as o,fa as a}from"./chunk-CYS2KXHO.js";var s=class e{isOpen=a(!1);next=a("/workspace/chat");open(t="/workspace/chat"){this.next.set(t.startsWith("/workspace")?t:"/workspace/chat"),this.isOpen.set(!0)}close(){this.isOpen.set(!1)}static \u0275fac=function(n){return new(n||e)};static \u0275prov=o({token:e,factory:e.\u0275fac,providedIn:"root"})};export{s as a};
