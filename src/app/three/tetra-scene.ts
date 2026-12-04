@@ -73,7 +73,6 @@ export interface FlowHandle {
 export type TetraHit = { kind: 'vertex'; id: AgentId } | { kind: 'body' } | null;
 
 const ORDER: AgentId[] = ['orchestrator', 'analyst', 'data_engineer', 'ml_engineer'];
-const EXECUTORS: AgentId[] = ['analyst', 'data_engineer', 'ml_engineer'];
 const CIRCUMRADIUS = 1.45;
 const SPHERE_R = 0.25;
 const EDGE_R = 0.011;
@@ -155,8 +154,6 @@ interface Pulse {
   t: number;
   speed: number;
   size: number;
-  /** Ambient-импульсы перезапускаются, разовые (dispatch/poke) — исчезают. */
-  ambient: boolean;
   arriveAt: AgentId | null;
 }
 
@@ -209,7 +206,6 @@ export class TetraScene {
   private readonly gOpacity = new Map<AgentId, number>(ORDER.map((id) => [id, 0.14]));
   private readonly pulses: Pulse[] = [];
   private focus: { from: AgentId; to: AgentId } | null = null;
-  private focusE = 0;
   private nextFocusPulse = 0;
   private readonly ripples: Ripple[] = [];
   private readonly textures: Texture[] = [];
@@ -251,7 +247,6 @@ export class TetraScene {
   private flipVel = 0;
   private dragTiltX = 0;
   private lastDragT = 0;
-  private nextDispatch = 0;
 
   private flowState: {
     points: Vector3[];
@@ -362,11 +357,6 @@ export class TetraScene {
     this.particle.add(this.particleGlow);
     this.spinGroup.add(this.particle);
     this.particle.visible = false;
-
-    if (!opts.reducedMotion) {
-      const n = opts.mobile ? 4 : 8;
-      for (let i = 0; i < n; i++) this.spawnAmbient(Math.random());
-    }
   }
 
   // ---------- Публичный API ----------
@@ -374,7 +364,6 @@ export class TetraScene {
   start(): void {
     this.startTime = performance.now();
     this.lastTime = this.startTime;
-    this.nextDispatch = this.startTime + INTRO_MS + 1200;
     if (!this.introDone) {
       this.spinGroup.rotation.y = -Math.PI * 2;
       ORDER.forEach((id) => this.appear.set(id, 0));
@@ -411,15 +400,8 @@ export class TetraScene {
   setFocus(focus: { from: AgentId; to: AgentId } | null): void {
     const same = focus && this.focus && focus.from === this.focus.from && focus.to === this.focus.to;
     if (same || (!focus && !this.focus)) return;
-    const was = this.focus;
     this.focus = focus;
-    if (focus) {
-      this.nextFocusPulse = 0;
-    } else if (was && !this.opts.reducedMotion) {
-      // вернуть фоновые импульсы, погасшие за время фокуса
-      const missing = this.pulses.filter((p) => p.ambient && !p.sprite.visible).length;
-      for (let i = 0; i < missing; i++) this.spawnAmbient(Math.random() * 0.5);
-    }
+    if (focus) this.nextFocusPulse = 0;
     this.wake();
   }
 
@@ -500,7 +482,7 @@ export class TetraScene {
     if (!this.opts.reducedMotion) {
       for (const other of ORDER) {
         if (other === id) continue;
-        this.spawnPulse(this.positions[id], this.positions[other], 1.6, 0.36, false, other, this.accent.get(id)!);
+        this.spawnPulse(this.positions[id], this.positions[other], 1.6, 0.36, other, this.accent.get(id)!);
       }
       this.kick(0.8);
       this.dunes.puff(0.6);
@@ -734,16 +716,15 @@ export class TetraScene {
     to: Vector3,
     speed: number,
     size: number,
-    ambient: boolean,
     arriveAt: AgentId | null,
     color: Color,
     t = 0,
   ): void {
-    let p = this.pulses.find((x) => !x.sprite.visible && x.ambient === ambient);
+    let p = this.pulses.find((x) => !x.sprite.visible);
     if (!p) {
       const sprite = this.makeSprite(color, size, 0);
       this.spinGroup.add(sprite);
-      p = { sprite, from: new Vector3(), to: new Vector3(), t: 0, speed, size, ambient, arriveAt };
+      p = { sprite, from: new Vector3(), to: new Vector3(), t: 0, speed, size, arriveAt };
       this.pulses.push(p);
     }
     p.from.copy(from);
@@ -754,15 +735,6 @@ export class TetraScene {
     p.arriveAt = arriveAt;
     p.sprite.material.color.copy(color);
     p.sprite.visible = true;
-  }
-
-  /** Фоновый импульс по случайному ребру — «команда переговаривается». */
-  private spawnAmbient(t = 0): void {
-    const e = this.edges[Math.floor(Math.random() * this.edges.length)];
-    const forward = Math.random() > 0.5;
-    const a = forward ? e.a : e.b;
-    const b = forward ? e.b : e.a;
-    this.spawnPulse(this.positions[a], this.positions[b], 0.35 + Math.random() * 0.35, 0.3, true, null, this.accent.get(a)!, t);
   }
 
   private spawnRipple(id: AgentId, size: number): void {
@@ -780,25 +752,14 @@ export class TetraScene {
     r.sprite.visible = true;
   }
 
-  /** Orchestrator раз в несколько секунд «отдаёт задачу» случайному агенту. */
-  private dispatch(now: number): void {
-    if (this.opts.reducedMotion || this.flowState || this.focus || this.dragging || !this.autoRotate) return;
-    if (now < this.nextDispatch) return;
-    this.nextDispatch = now + 3200 + Math.random() * 2600;
-    const to = EXECUTORS[Math.floor(Math.random() * EXECUTORS.length)];
-    this.flash.set('orchestrator', 0.6);
-    this.spawnPulse(this.positions.orchestrator, this.positions[to], 1.1, 0.7, false, to, this.accent.get(to)!);
-  }
-
   /** Импульсы текущей задачи по ребру фокуса. */
-  private updateFocus(now: number, dt: number): void {
-    this.focusE = damp(this.focusE, this.focus ? 1 : 0, 3, dt);
+  private updateFocus(now: number): void {
     const f = this.focus;
     if (!f || this.flowState || now < this.nextFocusPulse) return;
     this.nextFocusPulse = now + (this.opts.reducedMotion ? 2400 : 1250);
     this.flash.set(f.from, Math.max(this.flash.get(f.from)!, 0.8));
     this.spawnRipple(f.from, 0.8);
-    this.spawnPulse(this.positions[f.from], this.positions[f.to], 0.75, 0.95, false, f.to, this.accent.get(f.to)!);
+    this.spawnPulse(this.positions[f.from], this.positions[f.to], 0.75, 0.95, f.to, this.accent.get(f.to)!);
   }
 
   private kick(v: number): void {
@@ -828,8 +789,7 @@ export class TetraScene {
     this.updateTilt(dt);
     this.updateInside(dt);
     this.updateHover();
-    this.dispatch(now);
-    this.updateFocus(now, dt);
+    this.updateFocus(now);
     this.updatePulses(dt);
     this.updateRipples(dt);
     this.updateHighlights(dt);
@@ -987,13 +947,12 @@ export class TetraScene {
           this.flash.set(p.arriveAt, 1);
           this.spawnRipple(p.arriveAt, 1.2);
         }
-        if (p.ambient && !this.focus && !this.opts.reducedMotion) this.spawnAmbient();
         continue;
       }
       const k = easeInOutCubic(p.t);
       p.sprite.position.lerpVectors(p.from, p.to, k);
       const fade = Math.sin(Math.PI * p.t);
-      p.sprite.material.opacity = (p.ambient ? 0.75 * (1 - this.focusE) : 1) * fade * (1 - this.insideE);
+      p.sprite.material.opacity = fade * (1 - this.insideE);
       p.sprite.scale.setScalar(p.size * (0.6 + 0.4 * fade));
     }
   }
