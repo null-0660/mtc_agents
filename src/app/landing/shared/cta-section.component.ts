@@ -1,20 +1,23 @@
 import { ChangeDetectionStrategy, Component } from '@angular/core';
+import { MagneticDirective } from '../../shared/motion/magnetic.directive';
 import { RevealDirective } from '../../shared/motion/reveal.directive';
+import { ScrubTextDirective } from '../../shared/motion/scrub-text.directive';
+import { SplitDirective } from '../../shared/motion/split.directive';
 import { TetraSectionDirective } from './tetra-section.directive';
 import { TryButtonComponent } from './try-button.component';
 
 /** Финальный блок: тетраэдр возвращается в центр, «Готовы поработать с TRINITY?». */
 @Component({
   selector: 'app-cta-section',
-  imports: [TryButtonComponent, TetraSectionDirective, RevealDirective],
+  imports: [TryButtonComponent, TetraSectionDirective, RevealDirective, SplitDirective, ScrubTextDirective, MagneticDirective],
   template: `
-    <div class="box no-tetra" appTetraSection="cta" appReveal revealFx="zoom">
+    <div class="box no-tetra" appTetraSection="cta" appReveal=":scope > :not(.title, .text)" revealFx="zoom">
       <p class="eyebrow">Одна задача. Три эксперта. Один результат.</p>
-      <h2 class="title">Готовы поработать с TRINITY?</h2>
-      <p class="text">
+      <h2 class="title" appSplit="chars">Готовы поработать с TRINITY?</h2>
+      <p class="text" appScrubText>
         Поставьте задачу — Orchestrator отдаст её нужному агенту, а вы проверите результат и нажмёте «Принять».
       </p>
-      <app-try-button size="lg" label="Попробовать" />
+      <app-try-button size="lg" label="Попробовать" appMagnetic />
     </div>
   `,
   styles: `

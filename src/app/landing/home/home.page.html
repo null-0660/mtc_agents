@@ -7,14 +7,17 @@
     <p class="hero__slogan">Три специализации. Единый интеллект</p>
     <p class="hero__lead">От данных к решениям — сила совместного интеллекта</p>
     <div class="hero__actions">
-      <app-try-button size="lg" label="Попробовать →" />
-      <a href="#about" class="btn btn--secondary btn--lg" (click)="go($event, 'about')">Что такое TRINITY?</a>
+      <app-try-button size="lg" label="Попробовать →" appMagnetic />
+      <a href="#about" class="btn btn--secondary btn--lg" appMagnetic (click)="go($event, 'about')">Что такое TRINITY?</a>
     </div>
   </div>
   <a href="#how" class="hero__scroll" (click)="go($event, 'how')">Как это работает ↓</a>
 </section>
 
+<div class="scroll-progress" aria-hidden="true"></div>
+<app-marquee />
 <app-about-page id="about" class="section" />
+<app-cycle-section />
 <app-how-it-works-page id="how" class="section" />
 <app-landing-architecture-page id="architecture" class="section" />
 <app-cta-section />

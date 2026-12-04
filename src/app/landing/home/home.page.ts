@@ -8,6 +8,9 @@ import { CtaSectionComponent } from '../shared/cta-section.component';
 import { goToSection, LandingSection } from '../shared/landing-nav';
 import { TetraSectionDirective } from '../shared/tetra-section.directive';
 import { TryButtonComponent } from '../shared/try-button.component';
+import { MagneticDirective } from '../../shared/motion/magnetic.directive';
+import { CycleSectionComponent } from '../cycle/cycle-section.component';
+import { MarqueeComponent } from '../marquee/marquee.component';
 
 /**
  * Длинная главная: hero → О TRINITY → Как это работает → Архитектура → финальный блок.
@@ -22,6 +25,9 @@ import { TryButtonComponent } from '../shared/try-button.component';
     LandingArchitecturePage,
     CtaSectionComponent,
     TetraSectionDirective,
+    MagneticDirective,
+    MarqueeComponent,
+    CycleSectionComponent,
   ],
   templateUrl: './home.page.html',
   styleUrl: './home.page.scss',
@@ -57,6 +63,13 @@ export class HomePage {
       autoAlpha: 0,
       ease: 'none',
       scrollTrigger: { trigger: '.hero', start: 'top top', end: 'bottom 15%', scrub: 0.6 },
+    });
+
+    // Полоса прогресса прокрутки всей страницы.
+    gsap.to('.scroll-progress', {
+      scaleX: 1,
+      ease: 'none',
+      scrollTrigger: { start: 0, end: 'max', scrub: 0.3 },
     });
   }
 

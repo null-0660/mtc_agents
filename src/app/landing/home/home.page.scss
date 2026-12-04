@@ -1,3 +1,14 @@
+.scroll-progress {
+  position: fixed;
+  inset: 0 0 auto;
+  z-index: 100;
+  height: 3px;
+  background: var(--c-ink-700);
+  transform: scaleX(0);
+  transform-origin: left;
+  pointer-events: none;
+}
+
 .section {
   display: block;
   scroll-margin-top: var(--landing-header-h);

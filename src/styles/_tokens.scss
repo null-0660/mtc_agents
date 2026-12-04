@@ -92,6 +92,7 @@
   --fs-3xl: 34px;
   --fs-4xl: 44px;
   --fs-hero: 55px;
+  --fs-display: clamp(48px, 8vw, 128px); /* бегущая строка, крупные цифры */
 
   --fw-regular: 400;
   --fw-medium: 500;

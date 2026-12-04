@@ -5,12 +5,15 @@ import { AGENT_PROFILES } from '../../core/data/agents.data';
 import { TetraController } from '../../three/tetra-controller.service';
 import { goToSection } from '../shared/landing-nav';
 import { RevealDirective } from '../../shared/motion/reveal.directive';
+import { ScrubTextDirective } from '../../shared/motion/scrub-text.directive';
+import { SplitDirective } from '../../shared/motion/split.directive';
+import { TiltDirective } from '../../shared/motion/tilt.directive';
 import { TetraSectionDirective } from '../shared/tetra-section.directive';
 
 /** Секция «О TRINITY»: тетраэдр чуть приближается, краткое описание агентов. */
 @Component({
   selector: 'app-about-page',
-  imports: [TetraSectionDirective, RevealDirective],
+  imports: [TetraSectionDirective, RevealDirective, SplitDirective, ScrubTextDirective, TiltDirective],
   templateUrl: './about.page.html',
   styleUrl: './about.page.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,

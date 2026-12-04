@@ -1,6 +1,6 @@
 <section class="how" appTetraSection="how">
-  <div class="panel" appReveal>
-    <h1 class="title">Проследите, как задача проходит через команду</h1>
+  <div class="panel" appReveal=":scope > :not(.title)">
+    <h1 class="title" appSplit>Проследите, как задача проходит через команду</h1>
 
     <div class="examples" role="radiogroup" aria-label="Пример задачи">
       @for (ex of examples; track ex.title; let i = $index) {

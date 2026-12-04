@@ -10,6 +10,7 @@ import { TryButtonComponent } from '../shared/try-button.component';
 /** Какая секция сейчас на экране — по позе тетраэдра, которую задают секции. */
 const POSE_SECTION: Partial<Record<TetraPoseName, LandingSection>> = {
   about: 'about',
+  cycle: 'how',
   how: 'how',
   hidden: 'architecture',
 };

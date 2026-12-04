@@ -5,6 +5,7 @@ import { TASK_SUGGESTIONS } from '../../core/data/seed-tasks';
 import { routeAgent } from '../../core/data/playbooks';
 import { TetraController } from '../../three/tetra-controller.service';
 import { RevealDirective } from '../../shared/motion/reveal.directive';
+import { SplitDirective } from '../../shared/motion/split.directive';
 import { TetraSectionDirective } from '../shared/tetra-section.directive';
 import { FlowStep, FlowStepComponent } from './flow-step.component';
 
@@ -16,7 +17,7 @@ type RunState = 'idle' | 'running' | 'done';
  */
 @Component({
   selector: 'app-how-it-works-page',
-  imports: [FlowStepComponent, TetraSectionDirective, RevealDirective],
+  imports: [FlowStepComponent, TetraSectionDirective, RevealDirective, SplitDirective],
   templateUrl: './how-it-works.page.html',
   styleUrl: './how-it-works.page.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,

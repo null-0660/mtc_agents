@@ -9,7 +9,7 @@ export interface TetraPose {
   visible: boolean;
 }
 
-export type TetraPoseName = 'hero' | 'about' | 'how' | 'cta' | 'hidden' | 'panel';
+export type TetraPoseName = 'hero' | 'about' | 'cycle' | 'how' | 'cta' | 'hidden' | 'panel';
 
 const DESKTOP: Record<TetraPoseName, TetraPose> = {
   hero: { x: 0.42, y: -0.06, scale: 1, visible: true },
@@ -17,6 +17,7 @@ const DESKTOP: Record<TetraPoseName, TetraPose> = {
   how: { x: -0.46, y: -0.06, scale: 0.94, visible: true },
   cta: { x: 0, y: -0.1, scale: 1.12, visible: true },
   hidden: { x: 0, y: -0.1, scale: 0.001, visible: false },
+  cycle: { x: 0, y: -0.1, scale: 0.001, visible: false },
   panel: { x: 0, y: -0.02, scale: 1.25, visible: true },
 };
 
@@ -27,6 +28,7 @@ const MOBILE: Record<TetraPoseName, TetraPose> = {
   how: { x: 0, y: 0.5, scale: 0.55, visible: true },
   cta: { x: 0, y: 0.38, scale: 0.7, visible: true },
   hidden: { x: 0, y: 0.4, scale: 0.001, visible: false },
+  cycle: { x: 0, y: 0.4, scale: 0.001, visible: false },
   panel: { x: 0, y: 0, scale: 0.9, visible: true },
 };
 
