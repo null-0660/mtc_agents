@@ -1,0 +1,2001 @@
+age,bid_cpm,device_type,region
+38,5.41,tablet,Kazan
+51,11.88,desktop,Saint Petersburg
+53,17.96,desktop,Other
+38,12.56,mobile,Saint Petersburg
+36,9.99,mobile,Saint Petersburg
+50,5.08,mobile,Yekaterinburg
+48,10.18,mobile,Novosibirsk
+30,19.43,mobile,Other
+33,5.66,desktop,Moscow
+20,9.28,mobile,Novosibirsk
+48,8.64,mobile,Novosibirsk
+41,7.4,mobile,Other
+42,11.87,mobile,Other
+28,13.09,mobile,Novosibirsk
+33,13.02,mobile,Saint Petersburg
+39,6.43,mobile,Saint Petersburg
+37,4.6,desktop,Other
+44,11.96,desktop,Kazan
+48,8.14,desktop,Kazan
+63,26.29,desktop,Other
+43,26.9,desktop,Other
+53,28.37,tablet,Novosibirsk
+36,6.55,desktop,Other
+28,13.94,desktop,Moscow
+40,16.21,mobile,Novosibirsk
+29,15.32,mobile,Other
+43,8.78,mobile,Moscow
+36,19.88,mobile,Saint Petersburg
+25,10.49,desktop,Novosibirsk
+59,11.18,mobile,Kazan
+38,4.86,desktop,Moscow
+28,14.47,desktop,Saint Petersburg
+51,9.21,desktop,Saint Petersburg
+36,13.23,mobile,Saint Petersburg
+53,11.79,desktop,Other
+36,11.48,mobile,Novosibirsk
+38,10.25,tablet,Novosibirsk
+46,15.54,desktop,Moscow
+48,9.49,desktop,Yekaterinburg
+50,5.07,desktop,Saint Petersburg
+42,13.94,desktop,Other
+48,7.0,desktop,Other
+50,5.41,mobile,Yekaterinburg
+45,6.29,mobile,Other
+42,12.08,mobile,Moscow
+30,9.99,desktop,Saint Petersburg
+48,3.61,desktop,Novosibirsk
+43,8.66,desktop,Yekaterinburg
+39,18.81,desktop,Other
+54,8.37,tablet,Saint Petersburg
+30,9.65,mobile,Novosibirsk
+58,17.66,mobile,Saint Petersburg
+43,15.61,tablet,Saint Petersburg
+46,17.48,tablet,Yekaterinburg
+39,2.62,desktop,Other
+28,24.95,mobile,Kazan
+42,14.41,tablet,Kazan
+46,35.9,desktop,Moscow
+49,7.09,desktop,Moscow
+41,4.34,mobile,Moscow
+23,10.52,desktop,Other
+29,9.14,desktop,Saint Petersburg
+61,14.54,desktop,Saint Petersburg
+33,17.95,desktop,Kazan
+56,10.04,desktop,Kazan
+35,9.3,desktop,Yekaterinburg
+41,13.62,desktop,Moscow
+49,9.22,mobile,Yekaterinburg
+36,8.85,mobile,Novosibirsk
+57,17.61,mobile,Saint Petersburg
+44,19.69,desktop,Novosibirsk
+47,18.03,mobile,Moscow
+41,9.64,mobile,Other
+49,3.6,tablet,Other
+57,9.74,desktop,Moscow
+42,7.18,mobile,Yekaterinburg
+59,9.83,mobile,Yekaterinburg
+37,7.5,desktop,Other
+50,10.38,mobile,Kazan
+47,6.24,desktop,Kazan
+33,5.53,desktop,Saint Petersburg
+45,19.32,mobile,Moscow
+43,6.46,desktop,Novosibirsk
+35,10.49,mobile,Kazan
+46,16.9,desktop,Other
+44,16.56,mobile,Other
+42,15.6,mobile,Kazan
+42,12.2,mobile,Kazan
+42,15.06,desktop,Other
+40,20.83,mobile,Other
+44,12.97,mobile,Other
+37,4.18,mobile,Other
+67,8.05,desktop,Yekaterinburg
+30,14.85,desktop,Novosibirsk
+38,7.66,tablet,Novosibirsk
+38,23.57,desktop,Saint Petersburg
+61,10.16,desktop,Kazan
+31,10.94,desktop,Yekaterinburg
+47,18.4,mobile,Yekaterinburg
+45,9.57,tablet,Saint Petersburg
+46,11.45,tablet,Novosibirsk
+54,16.44,mobile,Novosibirsk
+54,5.02,desktop,Kazan
+39,9.09,mobile,Saint Petersburg
+45,15.87,desktop,Kazan
+26,10.84,desktop,Moscow
+44,21.84,tablet,Saint Petersburg
+36,4.77,mobile,Yekaterinburg
+41,4.5,desktop,Other
+28,15.41,desktop,Yekaterinburg
+47,16.17,mobile,Kazan
+28,9.52,desktop,Other
+44,12.81,desktop,Yekaterinburg
+32,15.22,desktop,Other
+35,6.98,tablet,Moscow
+53,7.36,mobile,Yekaterinburg
+48,11.53,mobile,Moscow
+53,16.48,mobile,Kazan
+57,5.85,mobile,Other
+36,9.5,desktop,Novosibirsk
+56,9.28,desktop,Kazan
+30,12.92,desktop,Saint Petersburg
+50,10.44,desktop,Other
+39,7.98,mobile,Yekaterinburg
+35,19.58,mobile,Saint Petersburg
+49,8.01,desktop,Other
+52,9.06,desktop,Yekaterinburg
+51,4.73,mobile,Yekaterinburg
+45,7.34,tablet,Moscow
+44,13.57,desktop,Saint Petersburg
+48,12.31,mobile,Other
+46,14.15,desktop,Yekaterinburg
+48,13.81,desktop,Other
+45,29.78,mobile,Moscow
+51,7.21,desktop,Kazan
+28,4.67,desktop,Novosibirsk
+42,6.2,desktop,Kazan
+31,7.38,desktop,Kazan
+45,6.44,desktop,Kazan
+58,10.99,mobile,Novosibirsk
+39,19.62,mobile,Other
+44,22.64,mobile,Saint Petersburg
+50,13.49,mobile,Yekaterinburg
+24,30.59,mobile,Kazan
+38,8.77,desktop,Saint Petersburg
+46,4.64,mobile,Saint Petersburg
+18,17.75,mobile,Other
+34,4.18,desktop,Saint Petersburg
+53,7.19,mobile,Saint Petersburg
+52,13.6,desktop,Kazan
+46,9.96,desktop,Moscow
+51,9.53,mobile,Moscow
+45,5.81,mobile,Moscow
+48,10.43,desktop,Moscow
+40,17.32,mobile,Yekaterinburg
+44,10.59,desktop,Other
+37,6.92,desktop,Saint Petersburg
+54,5.62,desktop,Yekaterinburg
+57,7.0,desktop,Kazan
+55,12.76,tablet,Saint Petersburg
+39,12.45,mobile,Yekaterinburg
+34,7.03,desktop,Yekaterinburg
+54,3.47,desktop,Saint Petersburg
+48,12.94,mobile,Yekaterinburg
+46,6.69,mobile,Moscow
+37,14.8,mobile,Other
+47,7.18,tablet,Other
+33,6.4,mobile,Other
+49,11.32,desktop,Moscow
+55,34.08,desktop,Novosibirsk
+58,15.25,desktop,Kazan
+49,11.22,desktop,Moscow
+31,12.55,mobile,Other
+45,4.37,desktop,Novosibirsk
+62,5.98,tablet,Moscow
+35,2.99,mobile,Other
+42,24.9,tablet,Moscow
+56,22.5,tablet,Yekaterinburg
+49,12.76,mobile,Saint Petersburg
+65,11.22,desktop,Saint Petersburg
+36,4.83,mobile,Other
+34,9.4,desktop,Kazan
+54,25.69,tablet,Saint Petersburg
+32,11.2,desktop,Novosibirsk
+41,7.91,tablet,Other
+42,4.35,mobile,Other
+52,20.91,desktop,Other
+49,10.12,mobile,Other
+47,4.36,desktop,Kazan
+39,6.61,mobile,Saint Petersburg
+54,5.54,mobile,Other
+79,9.82,mobile,Moscow
+49,11.63,mobile,Saint Petersburg
+44,8.15,mobile,Yekaterinburg
+31,15.46,mobile,Saint Petersburg
+37,10.91,desktop,Kazan
+41,17.83,desktop,Other
+38,8.77,mobile,Yekaterinburg
+43,48.07,desktop,Kazan
+59,7.91,desktop,Yekaterinburg
+54,6.67,desktop,Novosibirsk
+42,6.28,mobile,Moscow
+32,9.44,desktop,Moscow
+55,4.44,mobile,Kazan
+43,12.15,mobile,Kazan
+27,4.04,desktop,Yekaterinburg
+49,11.37,desktop,Saint Petersburg
+52,5.34,desktop,Moscow
+21,8.67,mobile,Novosibirsk
+36,14.19,desktop,Yekaterinburg
+42,33.18,desktop,Yekaterinburg
+50,6.12,mobile,Other
+38,9.73,mobile,Novosibirsk
+36,7.3,mobile,Saint Petersburg
+50,6.79,mobile,Novosibirsk
+39,7.33,mobile,Moscow
+48,15.83,mobile,Saint Petersburg
+33,8.22,desktop,Novosibirsk
+31,32.29,desktop,Moscow
+50,12.91,desktop,Saint Petersburg
+45,6.33,desktop,Other
+51,8.73,mobile,Novosibirsk
+38,7.02,tablet,Other
+36,15.64,desktop,Other
+55,4.62,desktop,Saint Petersburg
+29,5.36,mobile,Kazan
+54,7.8,desktop,Yekaterinburg
+55,14.75,desktop,Novosibirsk
+51,19.42,desktop,Saint Petersburg
+37,20.91,desktop,Moscow
+36,13.67,tablet,Moscow
+41,10.06,tablet,Novosibirsk
+31,15.6,desktop,Moscow
+34,5.92,tablet,Kazan
+49,4.17,tablet,Other
+49,13.04,mobile,Novosibirsk
+34,6.34,desktop,Yekaterinburg
+49,10.15,mobile,Saint Petersburg
+47,11.13,mobile,Other
+57,11.87,mobile,Kazan
+48,16.76,desktop,Yekaterinburg
+53,15.9,mobile,Other
+47,11.56,mobile,Saint Petersburg
+52,8.41,mobile,Yekaterinburg
+31,11.07,desktop,Moscow
+42,7.78,desktop,Moscow
+43,9.5,tablet,Yekaterinburg
+41,38.83,desktop,Novosibirsk
+47,11.49,mobile,Saint Petersburg
+49,13.13,desktop,Novosibirsk
+47,7.37,mobile,Other
+41,17.46,tablet,Other
+36,15.33,desktop,Moscow
+53,15.39,desktop,Novosibirsk
+46,11.67,mobile,Moscow
+34,17.59,mobile,Novosibirsk
+41,19.8,desktop,Yekaterinburg
+27,12.08,mobile,Novosibirsk
+43,9.9,desktop,Saint Petersburg
+41,16.4,desktop,Kazan
+38,6.67,desktop,Moscow
+57,7.32,mobile,Saint Petersburg
+33,10.21,desktop,Kazan
+49,4.39,mobile,Saint Petersburg
+63,15.86,desktop,Novosibirsk
+53,6.48,desktop,Novosibirsk
+43,8.28,desktop,Kazan
+33,9.42,desktop,Novosibirsk
+31,10.69,mobile,Novosibirsk
+39,8.83,desktop,Other
+37,10.14,desktop,Moscow
+37,10.18,desktop,Kazan
+40,8.39,desktop,Novosibirsk
+42,7.12,desktop,Saint Petersburg
+47,18.01,mobile,Saint Petersburg
+32,3.66,mobile,Saint Petersburg
+37,9.46,desktop,Kazan
+42,8.29,mobile,Yekaterinburg
+41,12.93,desktop,Novosibirsk
+60,5.07,mobile,Kazan
+45,8.17,mobile,Novosibirsk
+28,9.96,mobile,Saint Petersburg
+47,17.9,desktop,Novosibirsk
+48,12.38,desktop,Novosibirsk
+42,5.8,mobile,Moscow
+32,8.22,mobile,Saint Petersburg
+59,16.33,mobile,Saint Petersburg
+33,5.75,mobile,Other
+49,10.08,desktop,Saint Petersburg
+45,10.44,mobile,Moscow
+48,8.65,mobile,Moscow
+58,40.36,mobile,Moscow
+48,8.53,desktop,Yekaterinburg
+38,13.13,desktop,Novosibirsk
+53,7.15,desktop,Yekaterinburg
+37,13.65,desktop,Other
+44,16.21,tablet,Moscow
+31,7.81,desktop,Yekaterinburg
+34,10.2,desktop,Novosibirsk
+43,6.7,desktop,Novosibirsk
+46,5.92,mobile,Other
+28,17.61,desktop,Saint Petersburg
+47,7.95,desktop,Kazan
+36,3.14,desktop,Novosibirsk
+55,25.35,mobile,Saint Petersburg
+40,7.02,desktop,Other
+33,9.27,desktop,Saint Petersburg
+44,23.82,mobile,Moscow
+35,9.77,mobile,Novosibirsk
+54,9.66,mobile,Novosibirsk
+43,5.67,desktop,Other
+42,4.63,desktop,Other
+48,9.65,desktop,Saint Petersburg
+34,12.57,tablet,Kazan
+31,12.22,desktop,Other
+47,8.24,mobile,Saint Petersburg
+33,10.59,mobile,Yekaterinburg
+33,4.18,mobile,Other
+51,13.2,desktop,Moscow
+48,11.37,mobile,Other
+32,28.13,mobile,Yekaterinburg
+37,10.52,desktop,Other
+35,6.54,desktop,Kazan
+59,10.22,mobile,Novosibirsk
+51,8.9,desktop,Novosibirsk
+39,13.03,desktop,Moscow
+48,10.63,desktop,Kazan
+31,5.58,desktop,Other
+37,4.63,mobile,Other
+44,11.96,mobile,Other
+47,20.94,mobile,Kazan
+42,10.91,desktop,Kazan
+45,15.75,desktop,Kazan
+44,17.4,desktop,Kazan
+42,11.98,desktop,Kazan
+40,6.98,mobile,Moscow
+39,11.56,mobile,Moscow
+45,19.17,mobile,Kazan
+47,13.67,mobile,Saint Petersburg
+45,15.24,desktop,Saint Petersburg
+32,8.32,tablet,Saint Petersburg
+34,9.48,mobile,Other
+47,9.88,desktop,Other
+56,10.22,mobile,Kazan
+44,18.8,desktop,Other
+39,3.24,mobile,Other
+45,10.65,desktop,Saint Petersburg
+33,10.08,mobile,Saint Petersburg
+55,5.28,mobile,Saint Petersburg
+45,14.67,desktop,Moscow
+37,7.3,mobile,Kazan
+41,8.77,desktop,Saint Petersburg
+38,26.43,mobile,Other
+55,17.37,tablet,Kazan
+41,13.97,mobile,Yekaterinburg
+44,12.68,desktop,Other
+48,9.66,desktop,Other
+36,28.49,desktop,Novosibirsk
+45,15.66,mobile,Novosibirsk
+45,7.21,desktop,Other
+29,5.21,mobile,Kazan
+45,13.92,desktop,Other
+43,10.2,desktop,Moscow
+44,5.13,desktop,Kazan
+43,12.99,desktop,Kazan
+45,9.17,mobile,Moscow
+55,13.67,mobile,Moscow
+32,13.08,mobile,Moscow
+40,7.74,desktop,Saint Petersburg
+49,14.39,mobile,Moscow
+47,8.17,desktop,Yekaterinburg
+47,8.44,desktop,Other
+68,8.04,tablet,Kazan
+49,18.46,mobile,Novosibirsk
+53,9.11,mobile,Moscow
+40,20.83,mobile,Other
+34,25.58,desktop,Moscow
+40,7.25,mobile,Saint Petersburg
+49,2.43,mobile,Kazan
+47,17.68,mobile,Other
+47,8.84,desktop,Other
+41,6.8,tablet,Novosibirsk
+40,7.81,mobile,Novosibirsk
+41,8.52,mobile,Kazan
+50,20.06,desktop,Novosibirsk
+51,11.36,mobile,Moscow
+34,19.92,tablet,Saint Petersburg
+50,13.42,desktop,Other
+37,8.98,desktop,Other
+47,8.63,tablet,Saint Petersburg
+41,13.88,desktop,Saint Petersburg
+57,15.8,mobile,Saint Petersburg
+39,17.26,desktop,Yekaterinburg
+45,9.2,mobile,Saint Petersburg
+48,11.45,desktop,Kazan
+35,14.04,tablet,Moscow
+42,8.65,mobile,Moscow
+41,5.94,desktop,Saint Petersburg
+38,7.01,mobile,Novosibirsk
+39,9.3,mobile,Saint Petersburg
+53,14.6,desktop,Yekaterinburg
+38,19.68,desktop,Novosibirsk
+48,5.32,desktop,Novosibirsk
+46,7.78,mobile,Saint Petersburg
+30,8.77,mobile,Novosibirsk
+48,15.6,desktop,Saint Petersburg
+30,8.05,desktop,Kazan
+49,8.46,desktop,Yekaterinburg
+38,5.18,desktop,Other
+43,13.35,desktop,Other
+31,9.67,desktop,Novosibirsk
+44,7.56,mobile,Other
+51,9.21,desktop,Moscow
+36,18.42,desktop,Novosibirsk
+38,6.34,tablet,Saint Petersburg
+47,6.88,desktop,Saint Petersburg
+47,19.61,desktop,Kazan
+21,10.89,mobile,Novosibirsk
+61,14.66,desktop,Novosibirsk
+48,12.82,tablet,Other
+49,10.3,tablet,Kazan
+42,8.81,mobile,Other
+26,15.89,mobile,Other
+49,18.75,desktop,Other
+38,18.03,desktop,Saint Petersburg
+48,5.8,tablet,Kazan
+41,20.13,mobile,Novosibirsk
+45,8.77,desktop,Other
+36,7.19,desktop,Moscow
+51,9.63,mobile,Saint Petersburg
+32,15.89,mobile,Saint Petersburg
+63,13.74,desktop,Saint Petersburg
+63,9.23,mobile,Other
+58,15.94,desktop,Moscow
+54,11.25,desktop,Yekaterinburg
+42,7.87,desktop,Novosibirsk
+53,7.36,mobile,Yekaterinburg
+42,12.87,tablet,Moscow
+29,10.06,desktop,Kazan
+57,5.27,desktop,Kazan
+53,16.02,desktop,Other
+43,8.25,desktop,Novosibirsk
+32,23.24,tablet,Other
+38,5.2,desktop,Saint Petersburg
+27,9.58,desktop,Novosibirsk
+52,7.39,mobile,Kazan
+29,6.44,mobile,Novosibirsk
+46,8.22,desktop,Yekaterinburg
+35,25.41,mobile,Saint Petersburg
+30,11.26,desktop,Moscow
+45,7.06,tablet,Other
+40,4.2,desktop,Other
+51,4.43,mobile,Saint Petersburg
+32,8.02,desktop,Kazan
+36,7.64,mobile,Novosibirsk
+22,9.37,desktop,Kazan
+23,3.37,desktop,Saint Petersburg
+59,10.02,desktop,Other
+62,17.53,desktop,Kazan
+44,23.6,desktop,Novosibirsk
+36,4.07,mobile,Novosibirsk
+40,7.02,mobile,Novosibirsk
+51,6.84,mobile,Moscow
+38,11.28,desktop,Other
+45,5.7,mobile,Saint Petersburg
+43,24.32,mobile,Other
+38,10.72,mobile,Other
+38,9.86,desktop,Novosibirsk
+46,23.25,mobile,Kazan
+34,10.4,desktop,Moscow
+47,12.81,mobile,Yekaterinburg
+39,7.2,desktop,Kazan
+44,5.28,mobile,Moscow
+55,7.73,desktop,Moscow
+41,31.3,mobile,Other
+51,14.39,desktop,Saint Petersburg
+27,12.03,tablet,Saint Petersburg
+39,6.44,mobile,Saint Petersburg
+43,16.54,tablet,Kazan
+60,5.32,mobile,Yekaterinburg
+25,4.79,desktop,Novosibirsk
+42,7.93,desktop,Kazan
+56,27.86,mobile,Moscow
+36,27.08,desktop,Yekaterinburg
+41,8.37,mobile,Moscow
+46,7.48,desktop,Other
+45,4.62,mobile,Moscow
+57,10.9,desktop,Saint Petersburg
+47,11.37,mobile,Yekaterinburg
+55,15.56,tablet,Saint Petersburg
+40,16.53,mobile,Kazan
+36,9.5,desktop,Yekaterinburg
+41,13.85,mobile,Other
+33,7.39,mobile,Moscow
+47,13.72,mobile,Kazan
+40,8.14,desktop,Novosibirsk
+37,13.19,mobile,Moscow
+47,12.67,desktop,Kazan
+33,10.85,tablet,Other
+50,15.6,mobile,Novosibirsk
+39,4.78,mobile,Other
+53,6.16,mobile,Novosibirsk
+39,9.16,mobile,Yekaterinburg
+49,5.1,desktop,Other
+45,8.56,desktop,Saint Petersburg
+50,8.69,mobile,Kazan
+44,20.18,mobile,Novosibirsk
+28,11.26,desktop,Other
+52,17.54,mobile,Other
+42,12.19,desktop,Moscow
+50,8.02,tablet,Novosibirsk
+49,11.21,mobile,Saint Petersburg
+36,15.1,desktop,Novosibirsk
+35,19.04,desktop,Novosibirsk
+49,9.81,desktop,Saint Petersburg
+40,4.6,desktop,Other
+51,4.44,desktop,Yekaterinburg
+41,8.91,desktop,Kazan
+52,3.26,desktop,Other
+47,25.73,desktop,Novosibirsk
+46,14.13,desktop,Kazan
+40,7.63,desktop,Moscow
+45,6.02,mobile,Saint Petersburg
+54,17.53,desktop,Moscow
+43,6.01,mobile,Saint Petersburg
+48,6.3,mobile,Saint Petersburg
+43,7.15,mobile,Kazan
+44,11.1,mobile,Novosibirsk
+59,14.3,desktop,Saint Petersburg
+54,19.04,mobile,Kazan
+44,17.68,desktop,Other
+45,10.49,desktop,Saint Petersburg
+37,17.47,mobile,Novosibirsk
+41,7.5,mobile,Moscow
+46,4.22,desktop,Kazan
+51,7.5,desktop,Novosibirsk
+50,7.01,mobile,Moscow
+33,7.64,mobile,Saint Petersburg
+52,6.49,mobile,Other
+42,8.33,mobile,Saint Petersburg
+34,14.3,mobile,Novosibirsk
+55,24.72,tablet,Kazan
+56,4.43,mobile,Saint Petersburg
+45,5.51,mobile,Novosibirsk
+49,7.06,desktop,Kazan
+50,15.38,desktop,Moscow
+56,9.46,desktop,Other
+50,7.3,desktop,Yekaterinburg
+31,15.0,tablet,Novosibirsk
+61,16.91,mobile,Saint Petersburg
+53,10.39,mobile,Moscow
+38,6.97,desktop,Novosibirsk
+34,12.0,desktop,Novosibirsk
+48,9.33,tablet,Saint Petersburg
+40,9.3,mobile,Novosibirsk
+46,8.12,tablet,Kazan
+50,16.65,mobile,Saint Petersburg
+38,11.88,desktop,Novosibirsk
+33,17.6,desktop,Kazan
+46,20.45,mobile,Kazan
+38,13.19,mobile,Novosibirsk
+44,8.14,desktop,Kazan
+31,17.64,desktop,Other
+41,13.23,mobile,Other
+49,38.54,desktop,Yekaterinburg
+48,12.24,mobile,Yekaterinburg
+36,14.86,mobile,Other
+32,12.12,mobile,Other
+43,9.98,tablet,Saint Petersburg
+48,9.21,mobile,Saint Petersburg
+47,12.15,desktop,Yekaterinburg
+38,13.61,mobile,Other
+46,18.68,tablet,Other
+57,12.24,desktop,Other
+45,8.32,mobile,Saint Petersburg
+28,8.9,mobile,Other
+45,5.41,mobile,Moscow
+61,24.06,mobile,Yekaterinburg
+31,8.0,desktop,Yekaterinburg
+43,17.01,desktop,Kazan
+41,12.04,desktop,Kazan
+44,12.21,desktop,Saint Petersburg
+45,9.89,desktop,Saint Petersburg
+53,7.07,mobile,Other
+44,6.46,mobile,Moscow
+54,24.88,mobile,Yekaterinburg
+42,11.1,desktop,Saint Petersburg
+40,18.41,mobile,Saint Petersburg
+37,20.96,desktop,Saint Petersburg
+27,8.54,mobile,Novosibirsk
+45,12.96,desktop,Yekaterinburg
+61,10.72,mobile,Saint Petersburg
+47,5.88,desktop,Other
+49,9.56,mobile,Moscow
+39,14.07,mobile,Novosibirsk
+41,8.17,mobile,Saint Petersburg
+52,8.91,desktop,Other
+61,9.61,desktop,Moscow
+56,30.14,mobile,Kazan
+50,4.19,desktop,Kazan
+43,13.47,desktop,Kazan
+45,9.24,desktop,Other
+36,7.61,desktop,Moscow
+30,9.13,mobile,Yekaterinburg
+33,14.64,desktop,Other
+43,15.06,desktop,Other
+40,11.51,desktop,Yekaterinburg
+30,18.11,mobile,Kazan
+43,19.77,desktop,Novosibirsk
+40,15.77,mobile,Novosibirsk
+32,7.98,desktop,Other
+40,13.43,mobile,Other
+40,13.46,mobile,Yekaterinburg
+37,6.97,desktop,Kazan
+51,4.78,desktop,Yekaterinburg
+26,3.81,mobile,Moscow
+25,10.86,desktop,Other
+43,12.17,desktop,Kazan
+44,5.81,tablet,Moscow
+47,17.69,desktop,Novosibirsk
+38,11.31,mobile,Saint Petersburg
+35,20.59,mobile,Moscow
+43,12.62,desktop,Kazan
+39,6.15,mobile,Novosibirsk
+57,13.19,tablet,Kazan
+40,14.66,tablet,Moscow
+43,7.97,tablet,Kazan
+65,5.1,mobile,Moscow
+41,11.02,desktop,Other
+48,6.36,desktop,Saint Petersburg
+49,18.36,mobile,Other
+50,8.55,mobile,Moscow
+46,24.84,mobile,Moscow
+45,3.63,mobile,Yekaterinburg
+44,11.22,tablet,Novosibirsk
+38,21.43,desktop,Other
+46,6.72,mobile,Kazan
+61,9.68,desktop,Yekaterinburg
+54,8.57,mobile,Moscow
+46,7.45,mobile,Kazan
+51,11.85,mobile,Yekaterinburg
+35,5.49,desktop,Other
+41,9.92,desktop,Yekaterinburg
+52,13.57,desktop,Novosibirsk
+56,9.42,desktop,Other
+36,6.36,mobile,Moscow
+39,17.55,desktop,Yekaterinburg
+63,15.11,mobile,Other
+44,6.23,mobile,Yekaterinburg
+59,5.49,desktop,Kazan
+45,6.51,mobile,Other
+45,13.77,mobile,Saint Petersburg
+40,12.03,mobile,Other
+51,15.57,mobile,Yekaterinburg
+55,8.91,tablet,Kazan
+34,6.6,mobile,Saint Petersburg
+40,16.6,desktop,Kazan
+51,7.95,tablet,Moscow
+42,11.51,desktop,Moscow
+39,4.83,mobile,Yekaterinburg
+52,7.89,tablet,Saint Petersburg
+53,17.37,mobile,Kazan
+39,7.33,mobile,Moscow
+45,15.76,desktop,Saint Petersburg
+32,3.27,desktop,Saint Petersburg
+35,7.93,desktop,Yekaterinburg
+44,9.62,mobile,Saint Petersburg
+43,25.06,desktop,Moscow
+34,5.84,desktop,Kazan
+37,14.67,tablet,Novosibirsk
+33,17.79,mobile,Novosibirsk
+47,7.31,mobile,Saint Petersburg
+25,8.7,tablet,Other
+34,11.26,desktop,Kazan
+26,5.0,mobile,Kazan
+47,8.35,mobile,Saint Petersburg
+27,19.85,desktop,Saint Petersburg
+43,13.62,desktop,Yekaterinburg
+58,9.7,desktop,Saint Petersburg
+58,11.1,desktop,Novosibirsk
+27,14.02,mobile,Saint Petersburg
+46,15.43,mobile,Saint Petersburg
+34,7.94,desktop,Saint Petersburg
+32,22.59,desktop,Moscow
+42,20.25,mobile,Yekaterinburg
+54,14.71,desktop,Moscow
+48,6.88,mobile,Kazan
+37,6.3,mobile,Saint Petersburg
+49,8.91,tablet,Kazan
+23,10.81,mobile,Other
+36,4.33,mobile,Other
+36,13.43,desktop,Kazan
+44,19.96,mobile,Yekaterinburg
+41,13.99,mobile,Novosibirsk
+42,7.48,desktop,Other
+41,7.05,mobile,Yekaterinburg
+43,12.18,desktop,Moscow
+48,9.71,mobile,Novosibirsk
+44,13.09,mobile,Moscow
+40,14.17,desktop,Novosibirsk
+47,18.1,mobile,Moscow
+50,5.95,desktop,Moscow
+38,11.71,tablet,Novosibirsk
+42,8.74,desktop,Novosibirsk
+53,9.98,mobile,Kazan
+33,16.15,mobile,Other
+59,17.06,desktop,Other
+31,21.1,desktop,Yekaterinburg
+40,12.97,desktop,Other
+34,9.92,desktop,Yekaterinburg
+63,9.24,mobile,Saint Petersburg
+38,4.4,mobile,Other
+38,20.49,desktop,Yekaterinburg
+40,8.93,desktop,Other
+44,13.5,mobile,Moscow
+40,14.72,desktop,Moscow
+42,5.63,desktop,Moscow
+18,6.61,mobile,Kazan
+44,22.73,mobile,Other
+43,12.12,desktop,Yekaterinburg
+52,7.84,desktop,Moscow
+55,9.84,tablet,Yekaterinburg
+41,18.05,mobile,Saint Petersburg
+50,16.73,desktop,Kazan
+33,5.04,desktop,Novosibirsk
+50,23.74,desktop,Moscow
+38,17.0,mobile,Yekaterinburg
+32,9.72,mobile,Kazan
+41,5.78,desktop,Saint Petersburg
+56,17.76,mobile,Yekaterinburg
+45,13.31,mobile,Kazan
+56,5.06,tablet,Yekaterinburg
+36,9.34,mobile,Moscow
+52,50.05,tablet,Saint Petersburg
+37,10.57,desktop,Novosibirsk
+45,7.24,desktop,Saint Petersburg
+45,6.33,mobile,Other
+49,25.43,desktop,Yekaterinburg
+45,16.02,desktop,Yekaterinburg
+36,21.19,tablet,Novosibirsk
+51,11.87,mobile,Yekaterinburg
+59,19.63,mobile,Saint Petersburg
+38,6.86,tablet,Moscow
+26,11.37,mobile,Novosibirsk
+47,12.1,desktop,Yekaterinburg
+40,20.93,mobile,Other
+42,12.3,mobile,Yekaterinburg
+48,7.67,desktop,Yekaterinburg
+39,10.83,desktop,Saint Petersburg
+41,4.53,desktop,Saint Petersburg
+42,3.29,desktop,Other
+56,15.89,desktop,Moscow
+43,8.69,tablet,Other
+32,9.2,mobile,Moscow
+32,15.89,mobile,Kazan
+44,21.08,mobile,Moscow
+33,13.7,desktop,Novosibirsk
+29,27.5,mobile,Saint Petersburg
+49,13.48,desktop,Kazan
+49,12.2,desktop,Other
+40,11.82,desktop,Kazan
+46,5.51,desktop,Saint Petersburg
+45,16.91,desktop,Novosibirsk
+48,3.09,desktop,Yekaterinburg
+48,7.82,mobile,Moscow
+20,10.61,desktop,Yekaterinburg
+41,7.06,mobile,Other
+48,8.37,desktop,Yekaterinburg
+39,26.3,mobile,Novosibirsk
+43,18.21,mobile,Novosibirsk
+50,7.44,mobile,Yekaterinburg
+44,8.29,desktop,Saint Petersburg
+57,5.54,tablet,Novosibirsk
+53,14.92,mobile,Yekaterinburg
+42,9.25,mobile,Saint Petersburg
+41,3.92,mobile,Saint Petersburg
+18,11.03,tablet,Other
+40,13.06,desktop,Saint Petersburg
+31,16.97,mobile,Saint Petersburg
+45,10.11,desktop,Moscow
+44,8.7,desktop,Moscow
+49,28.31,desktop,Other
+56,10.52,desktop,Kazan
+43,15.03,desktop,Novosibirsk
+64,8.01,desktop,Novosibirsk
+45,14.8,mobile,Yekaterinburg
+31,5.06,mobile,Novosibirsk
+38,8.32,mobile,Other
+40,5.73,mobile,Novosibirsk
+48,7.75,mobile,Novosibirsk
+34,19.59,desktop,Yekaterinburg
+40,7.72,desktop,Other
+42,15.02,mobile,Moscow
+39,22.39,mobile,Novosibirsk
+50,10.34,desktop,Yekaterinburg
+49,17.23,desktop,Kazan
+53,13.67,mobile,Other
+40,11.11,desktop,Kazan
+54,15.26,mobile,Moscow
+31,26.31,mobile,Novosibirsk
+31,7.62,desktop,Other
+32,6.49,desktop,Kazan
+43,6.3,mobile,Other
+54,17.24,desktop,Other
+38,18.44,tablet,Other
+39,8.02,mobile,Saint Petersburg
+41,3.6,desktop,Yekaterinburg
+48,7.48,mobile,Other
+39,13.79,desktop,Other
+38,10.14,desktop,Moscow
+31,11.48,mobile,Saint Petersburg
+38,8.07,mobile,Saint Petersburg
+54,17.41,desktop,Novosibirsk
+44,12.45,mobile,Other
+36,14.06,desktop,Kazan
+54,11.35,mobile,Moscow
+38,13.63,desktop,Saint Petersburg
+56,13.19,desktop,Other
+56,6.59,mobile,Saint Petersburg
+44,12.64,desktop,Moscow
+30,15.58,desktop,Saint Petersburg
+64,18.68,desktop,Other
+46,12.91,desktop,Yekaterinburg
+40,6.47,desktop,Saint Petersburg
+52,6.99,desktop,Saint Petersburg
+49,8.44,desktop,Other
+55,11.53,desktop,Yekaterinburg
+37,9.86,mobile,Yekaterinburg
+46,5.98,desktop,Saint Petersburg
+32,5.96,desktop,Saint Petersburg
+49,3.67,tablet,Other
+43,2.2,mobile,Novosibirsk
+46,9.82,mobile,Yekaterinburg
+42,33.45,mobile,Other
+41,25.75,desktop,Yekaterinburg
+35,6.43,desktop,Other
+50,11.3,mobile,Moscow
+56,5.04,mobile,Saint Petersburg
+38,5.44,desktop,Other
+48,5.76,desktop,Other
+47,9.37,desktop,Novosibirsk
+43,9.57,mobile,Novosibirsk
+29,11.9,mobile,Other
+31,14.61,mobile,Novosibirsk
+36,8.86,mobile,Saint Petersburg
+24,10.68,desktop,Yekaterinburg
+56,6.07,mobile,Novosibirsk
+46,5.35,mobile,Kazan
+43,4.96,mobile,Other
+23,14.51,mobile,Yekaterinburg
+27,8.86,mobile,Saint Petersburg
+43,4.11,mobile,Saint Petersburg
+61,10.16,mobile,Other
+37,5.62,desktop,Moscow
+51,24.05,tablet,Other
+39,7.85,desktop,Moscow
+43,14.74,mobile,Yekaterinburg
+54,18.07,tablet,Other
+40,6.5,tablet,Yekaterinburg
+37,10.89,desktop,Other
+56,13.83,mobile,Moscow
+43,11.11,desktop,Kazan
+53,12.56,tablet,Kazan
+37,5.39,desktop,Other
+56,13.83,desktop,Moscow
+45,8.22,desktop,Saint Petersburg
+47,12.49,tablet,Novosibirsk
+44,16.61,mobile,Other
+38,14.65,mobile,Other
+43,12.48,desktop,Other
+39,14.46,mobile,Kazan
+52,14.79,mobile,Kazan
+41,22.15,mobile,Other
+30,10.31,mobile,Other
+28,11.38,mobile,Other
+27,16.71,desktop,Other
+49,8.21,mobile,Other
+33,5.38,desktop,Moscow
+46,13.42,mobile,Saint Petersburg
+44,9.46,tablet,Other
+42,5.73,desktop,Kazan
+47,13.47,tablet,Saint Petersburg
+44,21.45,mobile,Kazan
+19,4.64,mobile,Kazan
+40,17.48,desktop,Other
+47,2.95,desktop,Other
+58,8.58,mobile,Moscow
+58,26.32,desktop,Yekaterinburg
+31,8.9,desktop,Moscow
+40,10.97,mobile,Other
+29,15.35,desktop,Saint Petersburg
+57,4.44,mobile,Kazan
+52,10.87,mobile,Kazan
+46,10.83,desktop,Kazan
+44,26.61,desktop,Kazan
+55,5.65,desktop,Novosibirsk
+54,8.66,desktop,Kazan
+53,6.59,tablet,Moscow
+47,6.25,desktop,Yekaterinburg
+40,18.42,desktop,Kazan
+50,10.63,mobile,Saint Petersburg
+50,7.94,desktop,Novosibirsk
+41,8.09,desktop,Saint Petersburg
+40,7.91,desktop,Other
+53,8.27,mobile,Moscow
+58,5.57,mobile,Novosibirsk
+36,9.21,desktop,Saint Petersburg
+41,8.76,desktop,Kazan
+46,7.18,mobile,Saint Petersburg
+47,11.33,desktop,Kazan
+38,11.82,desktop,Saint Petersburg
+60,7.94,desktop,Novosibirsk
+47,9.76,mobile,Kazan
+48,30.86,desktop,Other
+59,30.27,mobile,Novosibirsk
+39,6.19,mobile,Kazan
+42,6.64,desktop,Other
+32,6.17,mobile,Saint Petersburg
+41,17.79,mobile,Kazan
+30,8.59,mobile,Yekaterinburg
+50,11.82,mobile,Novosibirsk
+47,28.46,desktop,Moscow
+41,10.43,mobile,Yekaterinburg
+42,14.93,desktop,Novosibirsk
+50,13.6,desktop,Yekaterinburg
+33,7.81,mobile,Saint Petersburg
+45,17.81,desktop,Yekaterinburg
+49,6.86,mobile,Other
+27,20.49,mobile,Saint Petersburg
+49,7.82,mobile,Yekaterinburg
+28,8.26,mobile,Other
+42,6.08,mobile,Other
+33,6.61,mobile,Moscow
+56,8.47,desktop,Kazan
+33,3.11,desktop,Moscow
+28,9.33,tablet,Other
+44,8.13,desktop,Yekaterinburg
+39,15.56,desktop,Yekaterinburg
+29,12.96,mobile,Saint Petersburg
+48,7.36,desktop,Kazan
+25,8.34,mobile,Moscow
+34,9.32,tablet,Novosibirsk
+38,22.04,tablet,Yekaterinburg
+50,6.95,mobile,Kazan
+55,7.32,desktop,Other
+53,5.96,desktop,Saint Petersburg
+42,5.0,desktop,Saint Petersburg
+21,12.23,mobile,Yekaterinburg
+47,11.61,desktop,Novosibirsk
+56,19.91,desktop,Moscow
+54,17.65,mobile,Novosibirsk
+47,34.76,desktop,Kazan
+32,10.11,mobile,Kazan
+38,9.2,tablet,Kazan
+60,5.47,mobile,Moscow
+30,14.85,mobile,Saint Petersburg
+33,11.13,mobile,Novosibirsk
+51,14.52,desktop,Yekaterinburg
+39,5.93,desktop,Kazan
+32,12.5,mobile,Other
+57,11.62,mobile,Moscow
+47,11.24,desktop,Yekaterinburg
+40,7.45,mobile,Yekaterinburg
+33,19.0,mobile,Moscow
+61,29.23,tablet,Other
+43,6.02,mobile,Other
+56,15.03,desktop,Saint Petersburg
+51,2.49,mobile,Other
+38,14.65,desktop,Moscow
+38,4.12,desktop,Other
+56,8.06,mobile,Other
+56,5.44,desktop,Saint Petersburg
+26,9.41,tablet,Kazan
+48,15.95,desktop,Novosibirsk
+42,4.14,mobile,Saint Petersburg
+34,8.76,desktop,Yekaterinburg
+45,8.11,desktop,Kazan
+31,23.12,mobile,Moscow
+39,13.01,mobile,Moscow
+36,5.82,mobile,Saint Petersburg
+39,8.28,desktop,Novosibirsk
+42,22.83,mobile,Yekaterinburg
+34,14.99,mobile,Kazan
+57,6.63,desktop,Saint Petersburg
+47,9.17,mobile,Saint Petersburg
+59,9.32,mobile,Novosibirsk
+42,8.01,desktop,Moscow
+38,4.46,mobile,Novosibirsk
+59,7.47,tablet,Yekaterinburg
+38,21.0,mobile,Novosibirsk
+41,8.67,desktop,Yekaterinburg
+49,9.96,desktop,Other
+32,11.25,mobile,Moscow
+49,31.79,mobile,Other
+48,10.53,desktop,Saint Petersburg
+54,18.12,mobile,Moscow
+51,7.77,mobile,Kazan
+55,9.21,tablet,Saint Petersburg
+42,10.55,desktop,Yekaterinburg
+35,7.12,tablet,Other
+62,9.47,mobile,Novosibirsk
+29,16.35,mobile,Kazan
+30,7.03,desktop,Other
+48,10.49,mobile,Yekaterinburg
+58,14.94,mobile,Moscow
+45,6.94,mobile,Other
+52,18.13,mobile,Saint Petersburg
+25,10.87,desktop,Saint Petersburg
+39,9.65,mobile,Moscow
+26,3.84,tablet,Saint Petersburg
+50,8.7,mobile,Saint Petersburg
+29,12.63,mobile,Saint Petersburg
+31,25.1,mobile,Kazan
+48,13.93,desktop,Novosibirsk
+53,18.41,desktop,Other
+42,5.73,desktop,Moscow
+48,9.84,mobile,Saint Petersburg
+48,19.31,mobile,Kazan
+41,6.73,desktop,Moscow
+33,16.99,mobile,Yekaterinburg
+48,15.13,desktop,Kazan
+49,12.03,mobile,Novosibirsk
+51,8.9,mobile,Saint Petersburg
+46,6.4,desktop,Novosibirsk
+32,25.47,mobile,Kazan
+49,14.38,desktop,Other
+43,12.43,desktop,Saint Petersburg
+39,8.53,tablet,Novosibirsk
+40,10.69,desktop,Novosibirsk
+37,11.39,mobile,Saint Petersburg
+51,12.81,desktop,Kazan
+30,15.14,mobile,Novosibirsk
+34,7.09,desktop,Saint Petersburg
+40,5.04,mobile,Yekaterinburg
+58,10.94,tablet,Yekaterinburg
+52,4.38,desktop,Novosibirsk
+28,8.92,desktop,Moscow
+55,8.13,desktop,Kazan
+55,13.41,desktop,Saint Petersburg
+32,28.26,desktop,Kazan
+20,3.97,desktop,Novosibirsk
+42,32.69,mobile,Kazan
+53,9.33,desktop,Kazan
+57,12.48,mobile,Saint Petersburg
+35,5.17,desktop,Saint Petersburg
+59,17.26,desktop,Novosibirsk
+23,10.71,mobile,Moscow
+40,10.17,desktop,Novosibirsk
+39,3.98,desktop,Novosibirsk
+53,10.88,desktop,Other
+55,16.01,desktop,Saint Petersburg
+52,9.32,desktop,Kazan
+31,18.86,desktop,Moscow
+51,18.48,mobile,Other
+48,7.61,mobile,Novosibirsk
+28,23.28,desktop,Kazan
+24,10.73,mobile,Novosibirsk
+52,10.75,mobile,Saint Petersburg
+41,11.02,mobile,Kazan
+31,10.86,mobile,Other
+41,2.81,tablet,Moscow
+46,9.56,mobile,Other
+42,5.3,mobile,Other
+29,23.65,tablet,Other
+60,23.17,tablet,Other
+52,16.05,mobile,Saint Petersburg
+40,9.31,desktop,Kazan
+40,6.33,mobile,Moscow
+46,7.55,desktop,Novosibirsk
+33,27.7,mobile,Saint Petersburg
+46,7.42,mobile,Other
+31,3.23,mobile,Saint Petersburg
+42,17.55,desktop,Saint Petersburg
+32,22.2,mobile,Moscow
+33,24.04,desktop,Novosibirsk
+58,17.62,desktop,Saint Petersburg
+44,19.12,mobile,Saint Petersburg
+45,10.77,desktop,Saint Petersburg
+25,3.71,mobile,Saint Petersburg
+38,10.63,mobile,Other
+47,14.31,mobile,Yekaterinburg
+45,9.8,mobile,Saint Petersburg
+24,9.58,mobile,Saint Petersburg
+45,6.47,desktop,Moscow
+46,6.35,desktop,Yekaterinburg
+55,26.29,desktop,Moscow
+37,26.77,desktop,Moscow
+23,10.47,desktop,Moscow
+34,12.07,mobile,Saint Petersburg
+33,6.42,desktop,Novosibirsk
+50,14.46,desktop,Moscow
+19,25.28,mobile,Novosibirsk
+39,4.88,desktop,Kazan
+56,13.22,tablet,Other
+43,13.73,desktop,Saint Petersburg
+51,13.65,tablet,Novosibirsk
+28,23.84,mobile,Other
+29,29.02,desktop,Other
+56,9.33,mobile,Other
+44,14.68,mobile,Moscow
+44,10.94,tablet,Other
+33,7.64,mobile,Other
+44,12.01,tablet,Saint Petersburg
+33,14.67,desktop,Saint Petersburg
+54,11.69,tablet,Other
+68,6.75,tablet,Saint Petersburg
+47,8.32,desktop,Novosibirsk
+37,8.35,tablet,Yekaterinburg
+20,6.88,desktop,Novosibirsk
+28,12.27,desktop,Moscow
+57,12.92,desktop,Novosibirsk
+34,17.11,mobile,Kazan
+40,6.83,mobile,Other
+49,7.86,mobile,Saint Petersburg
+56,22.81,desktop,Moscow
+41,9.66,mobile,Saint Petersburg
+39,10.64,desktop,Moscow
+44,9.61,desktop,Other
+37,18.48,desktop,Moscow
+38,18.84,desktop,Saint Petersburg
+47,18.29,tablet,Other
+45,10.63,desktop,Saint Petersburg
+62,6.78,desktop,Saint Petersburg
+47,27.46,mobile,Novosibirsk
+53,16.09,tablet,Yekaterinburg
+33,8.35,mobile,Other
+48,21.37,mobile,Kazan
+36,8.02,mobile,Saint Petersburg
+47,21.23,desktop,Kazan
+49,21.96,desktop,Other
+43,6.61,mobile,Yekaterinburg
+65,14.03,desktop,Novosibirsk
+56,15.5,mobile,Yekaterinburg
+54,38.76,mobile,Kazan
+50,7.23,mobile,Novosibirsk
+59,21.46,mobile,Moscow
+30,10.58,desktop,Yekaterinburg
+55,5.64,mobile,Moscow
+34,9.88,mobile,Novosibirsk
+38,10.5,mobile,Kazan
+48,6.18,desktop,Saint Petersburg
+54,12.26,tablet,Moscow
+33,16.93,desktop,Other
+38,11.81,desktop,Saint Petersburg
+44,8.0,tablet,Saint Petersburg
+41,9.74,mobile,Moscow
+51,10.46,mobile,Kazan
+74,11.69,desktop,Saint Petersburg
+47,18.26,mobile,Other
+36,12.01,desktop,Novosibirsk
+31,5.2,desktop,Moscow
+40,7.92,mobile,Kazan
+35,11.39,desktop,Saint Petersburg
+47,18.39,mobile,Moscow
+47,20.06,mobile,Kazan
+39,25.47,desktop,Saint Petersburg
+61,11.19,desktop,Other
+36,15.36,mobile,Kazan
+42,5.07,mobile,Saint Petersburg
+49,13.0,mobile,Other
+51,6.12,mobile,Kazan
+54,10.16,mobile,Saint Petersburg
+47,47.7,mobile,Kazan
+52,12.2,desktop,Other
+37,6.81,desktop,Yekaterinburg
+51,12.86,desktop,Yekaterinburg
+51,8.1,desktop,Yekaterinburg
+57,6.49,desktop,Saint Petersburg
+28,30.01,desktop,Saint Petersburg
+35,17.88,desktop,Kazan
+50,12.46,desktop,Other
+19,8.62,desktop,Novosibirsk
+47,8.98,desktop,Moscow
+53,22.67,desktop,Yekaterinburg
+38,12.22,mobile,Moscow
+39,2.24,mobile,Saint Petersburg
+33,35.18,mobile,Novosibirsk
+38,11.49,mobile,Saint Petersburg
+39,12.45,mobile,Other
+37,18.05,mobile,Yekaterinburg
+36,13.23,mobile,Novosibirsk
+41,15.23,tablet,Other
+40,8.48,mobile,Novosibirsk
+60,5.67,mobile,Other
+39,12.06,mobile,Other
+46,21.45,mobile,Kazan
+38,7.58,desktop,Saint Petersburg
+38,7.29,desktop,Saint Petersburg
+28,19.31,mobile,Other
+29,8.34,desktop,Moscow
+32,8.54,mobile,Other
+45,8.7,desktop,Saint Petersburg
+53,10.15,tablet,Novosibirsk
+27,4.77,tablet,Saint Petersburg
+38,8.01,mobile,Other
+31,11.77,desktop,Moscow
+41,11.72,desktop,Yekaterinburg
+53,18.71,desktop,Other
+39,26.3,mobile,Saint Petersburg
+43,22.34,desktop,Saint Petersburg
+56,16.57,mobile,Other
+47,9.73,mobile,Other
+36,7.68,desktop,Moscow
+44,10.58,desktop,Kazan
+36,14.05,mobile,Saint Petersburg
+47,15.82,desktop,Saint Petersburg
+48,14.32,desktop,Kazan
+31,9.87,tablet,Moscow
+45,15.54,desktop,Yekaterinburg
+42,19.7,desktop,Saint Petersburg
+48,16.28,desktop,Other
+50,10.32,mobile,Kazan
+47,6.91,mobile,Saint Petersburg
+40,6.83,tablet,Other
+51,7.46,mobile,Other
+35,11.92,mobile,Saint Petersburg
+31,13.6,desktop,Other
+18,5.17,mobile,Saint Petersburg
+42,8.15,mobile,Saint Petersburg
+36,11.84,desktop,Yekaterinburg
+47,6.69,mobile,Saint Petersburg
+25,13.03,desktop,Novosibirsk
+37,8.99,mobile,Kazan
+47,7.3,desktop,Other
+34,10.77,mobile,Saint Petersburg
+47,12.76,desktop,Saint Petersburg
+38,6.86,mobile,Yekaterinburg
+43,9.29,mobile,Moscow
+48,13.25,desktop,Other
+52,7.16,mobile,Novosibirsk
+44,4.58,desktop,Novosibirsk
+36,4.86,mobile,Novosibirsk
+39,8.51,mobile,Saint Petersburg
+49,5.42,mobile,Moscow
+34,8.81,desktop,Yekaterinburg
+41,24.11,mobile,Other
+40,5.26,mobile,Saint Petersburg
+42,9.1,desktop,Moscow
+34,30.45,mobile,Novosibirsk
+26,12.86,desktop,Saint Petersburg
+48,8.72,tablet,Kazan
+52,9.69,desktop,Moscow
+27,13.0,desktop,Kazan
+46,24.48,mobile,Yekaterinburg
+53,8.04,tablet,Other
+48,7.18,desktop,Novosibirsk
+39,5.26,mobile,Moscow
+35,11.04,tablet,Novosibirsk
+44,5.19,tablet,Novosibirsk
+45,8.32,desktop,Novosibirsk
+44,6.66,mobile,Other
+41,17.94,desktop,Other
+33,8.13,desktop,Saint Petersburg
+47,12.79,desktop,Yekaterinburg
+47,4.7,mobile,Saint Petersburg
+45,11.2,mobile,Kazan
+44,5.75,mobile,Other
+58,8.48,mobile,Kazan
+37,31.68,desktop,Saint Petersburg
+55,16.71,mobile,Other
+36,9.83,mobile,Novosibirsk
+53,51.91,desktop,Saint Petersburg
+54,6.64,mobile,Other
+40,18.78,mobile,Saint Petersburg
+58,4.87,tablet,Kazan
+47,9.28,mobile,Yekaterinburg
+35,5.34,desktop,Other
+40,11.93,mobile,Saint Petersburg
+53,10.78,mobile,Saint Petersburg
+51,8.99,desktop,Novosibirsk
+33,18.1,mobile,Other
+42,7.9,desktop,Moscow
+45,12.35,mobile,Saint Petersburg
+38,15.8,desktop,Other
+64,4.99,mobile,Novosibirsk
+45,7.21,desktop,Saint Petersburg
+42,10.77,desktop,Yekaterinburg
+54,14.37,desktop,Yekaterinburg
+40,21.34,mobile,Novosibirsk
+52,9.41,desktop,Kazan
+28,8.95,desktop,Novosibirsk
+39,6.78,mobile,Moscow
+52,12.37,desktop,Other
+57,9.04,mobile,Moscow
+36,9.14,mobile,Other
+35,10.0,desktop,Moscow
+48,13.82,mobile,Moscow
+37,7.91,mobile,Saint Petersburg
+41,7.13,desktop,Saint Petersburg
+51,13.01,desktop,Yekaterinburg
+38,2.31,mobile,Novosibirsk
+25,7.75,mobile,Other
+31,5.9,desktop,Kazan
+43,19.14,desktop,Kazan
+26,8.41,desktop,Saint Petersburg
+40,7.92,desktop,Other
+30,10.23,desktop,Moscow
+58,7.79,tablet,Saint Petersburg
+62,8.57,mobile,Moscow
+33,11.01,mobile,Saint Petersburg
+45,8.49,mobile,Kazan
+34,8.46,mobile,Moscow
+40,6.33,mobile,Moscow
+59,5.89,desktop,Other
+39,10.81,mobile,Moscow
+40,12.22,mobile,Kazan
+35,5.13,desktop,Yekaterinburg
+53,15.33,tablet,Other
+18,15.36,mobile,Novosibirsk
+39,17.07,desktop,Moscow
+43,12.18,desktop,Other
+37,14.42,mobile,Yekaterinburg
+51,31.27,desktop,Saint Petersburg
+54,9.02,desktop,Novosibirsk
+30,6.22,mobile,Novosibirsk
+62,4.87,desktop,Saint Petersburg
+30,25.23,mobile,Yekaterinburg
+55,25.39,desktop,Saint Petersburg
+44,6.6,desktop,Kazan
+38,7.29,mobile,Other
+39,8.92,desktop,Yekaterinburg
+43,19.34,mobile,Other
+45,5.51,mobile,Saint Petersburg
+35,3.92,desktop,Novosibirsk
+41,30.99,mobile,Other
+36,12.26,desktop,Novosibirsk
+32,13.16,mobile,Moscow
+36,9.46,desktop,Saint Petersburg
+33,13.24,mobile,Moscow
+39,4.92,mobile,Kazan
+47,6.89,desktop,Other
+44,11.05,desktop,Yekaterinburg
+61,3.37,mobile,Saint Petersburg
+23,9.01,desktop,Saint Petersburg
+47,8.74,mobile,Kazan
+43,9.01,mobile,Kazan
+50,7.96,mobile,Saint Petersburg
+49,6.37,desktop,Novosibirsk
+42,4.22,desktop,Moscow
+45,11.27,desktop,Kazan
+36,9.02,desktop,Yekaterinburg
+49,5.27,mobile,Moscow
+26,10.82,mobile,Kazan
+50,9.05,mobile,Novosibirsk
+43,8.33,desktop,Yekaterinburg
+39,3.57,mobile,Novosibirsk
+41,14.75,desktop,Kazan
+42,5.66,desktop,Saint Petersburg
+55,10.82,desktop,Other
+72,7.0,mobile,Other
+54,8.63,mobile,Moscow
+38,18.66,tablet,Other
+49,13.68,desktop,Novosibirsk
+49,18.45,desktop,Moscow
+35,12.37,desktop,Kazan
+32,12.78,tablet,Moscow
+42,4.3,mobile,Kazan
+50,8.95,tablet,Other
+28,9.37,mobile,Yekaterinburg
+37,19.33,tablet,Kazan
+48,8.14,mobile,Saint Petersburg
+43,11.97,mobile,Kazan
+56,11.74,mobile,Other
+30,18.71,desktop,Saint Petersburg
+64,9.81,tablet,Kazan
+29,15.86,mobile,Yekaterinburg
+25,4.47,mobile,Novosibirsk
+42,4.68,mobile,Novosibirsk
+33,3.35,mobile,Novosibirsk
+43,15.53,desktop,Yekaterinburg
+42,14.69,mobile,Kazan
+41,16.42,tablet,Novosibirsk
+35,7.47,tablet,Novosibirsk
+47,7.91,mobile,Kazan
+40,9.87,desktop,Other
+53,21.58,tablet,Saint Petersburg
+41,24.46,desktop,Moscow
+34,15.59,desktop,Other
+28,12.37,mobile,Moscow
+41,20.44,mobile,Other
+32,9.23,desktop,Kazan
+31,8.62,mobile,Other
+48,9.83,desktop,Kazan
+27,6.43,desktop,Other
+56,9.61,desktop,Novosibirsk
+44,6.0,mobile,Kazan
+43,17.51,mobile,Yekaterinburg
+34,13.76,desktop,Moscow
+50,21.43,mobile,Saint Petersburg
+43,4.64,mobile,Other
+37,27.14,tablet,Saint Petersburg
+45,4.78,desktop,Novosibirsk
+28,5.76,desktop,Kazan
+28,7.69,desktop,Saint Petersburg
+33,20.16,mobile,Other
+46,11.74,tablet,Moscow
+43,9.28,desktop,Kazan
+52,7.05,mobile,Yekaterinburg
+35,5.27,mobile,Moscow
+48,18.47,mobile,Saint Petersburg
+42,15.63,desktop,Novosibirsk
+35,20.62,desktop,Moscow
+46,12.79,desktop,Other
+42,2.8,tablet,Kazan
+37,5.63,desktop,Moscow
+43,13.23,desktop,Saint Petersburg
+42,8.72,desktop,Moscow
+42,7.93,desktop,Novosibirsk
+39,6.04,mobile,Kazan
+31,16.84,desktop,Moscow
+44,13.17,desktop,Kazan
+36,13.47,mobile,Yekaterinburg
+34,7.64,desktop,Kazan
+41,11.45,desktop,Moscow
+50,5.37,mobile,Moscow
+45,9.83,desktop,Saint Petersburg
+38,2.96,mobile,Novosibirsk
+38,4.79,desktop,Novosibirsk
+49,8.92,desktop,Saint Petersburg
+21,34.38,mobile,Saint Petersburg
+50,4.26,desktop,Novosibirsk
+26,5.63,mobile,Moscow
+30,11.69,mobile,Kazan
+38,25.4,desktop,Yekaterinburg
+63,11.6,mobile,Saint Petersburg
+58,14.9,tablet,Kazan
+49,8.86,mobile,Saint Petersburg
+46,8.12,mobile,Kazan
+26,10.93,tablet,Moscow
+44,7.54,desktop,Yekaterinburg
+38,15.06,desktop,Kazan
+36,4.7,desktop,Moscow
+44,16.36,desktop,Kazan
+39,10.69,mobile,Novosibirsk
+51,9.42,mobile,Other
+26,4.61,tablet,Saint Petersburg
+44,6.42,mobile,Saint Petersburg
+35,19.09,desktop,Saint Petersburg
+39,9.45,desktop,Other
+46,12.05,desktop,Yekaterinburg
+33,6.75,desktop,Saint Petersburg
+44,10.33,tablet,Novosibirsk
+41,5.28,mobile,Moscow
+37,11.02,desktop,Kazan
+39,12.62,desktop,Yekaterinburg
+42,12.31,mobile,Kazan
+36,6.67,desktop,Novosibirsk
+43,8.84,desktop,Saint Petersburg
+40,13.72,mobile,Kazan
+37,9.43,desktop,Kazan
+57,9.08,tablet,Moscow
+47,27.16,mobile,Other
+40,6.52,desktop,Novosibirsk
+44,18.0,mobile,Other
+34,5.89,mobile,Novosibirsk
+39,14.55,mobile,Saint Petersburg
+40,14.94,desktop,Yekaterinburg
+32,8.12,mobile,Yekaterinburg
+46,5.7,mobile,Moscow
+38,3.91,desktop,Yekaterinburg
+40,7.71,mobile,Saint Petersburg
+38,13.64,mobile,Moscow
+70,6.12,mobile,Other
+37,11.01,desktop,Moscow
+24,5.01,desktop,Kazan
+29,9.33,desktop,Novosibirsk
+50,5.91,mobile,Kazan
+55,10.08,desktop,Saint Petersburg
+37,8.16,desktop,Kazan
+55,5.78,mobile,Novosibirsk
+50,7.54,mobile,Other
+41,6.57,mobile,Saint Petersburg
+41,5.44,mobile,Moscow
+45,18.02,mobile,Kazan
+51,8.76,tablet,Saint Petersburg
+47,3.49,desktop,Novosibirsk
+37,7.68,desktop,Novosibirsk
+41,16.57,mobile,Novosibirsk
+61,7.17,desktop,Other
+45,22.17,desktop,Kazan
+51,6.83,tablet,Other
+48,13.49,mobile,Kazan
+45,17.61,desktop,Saint Petersburg
+44,13.13,mobile,Novosibirsk
+51,5.27,desktop,Novosibirsk
+49,6.55,tablet,Other
+45,18.82,desktop,Saint Petersburg
+37,7.01,desktop,Saint Petersburg
+46,17.08,desktop,Other
+42,8.46,tablet,Moscow
+40,11.25,mobile,Kazan
+67,5.24,mobile,Kazan
+29,7.74,desktop,Saint Petersburg
+52,6.77,tablet,Saint Petersburg
+35,11.74,desktop,Other
+44,10.99,mobile,Moscow
+66,13.21,desktop,Novosibirsk
+34,8.2,mobile,Novosibirsk
+36,6.59,mobile,Kazan
+43,11.49,mobile,Yekaterinburg
+35,6.27,mobile,Moscow
+51,17.98,desktop,Other
+38,9.9,mobile,Moscow
+49,8.91,mobile,Saint Petersburg
+31,13.21,desktop,Other
+27,10.09,mobile,Saint Petersburg
+41,4.58,mobile,Saint Petersburg
+29,6.17,mobile,Other
+57,17.79,mobile,Moscow
+29,10.93,desktop,Saint Petersburg
+34,4.52,mobile,Yekaterinburg
+47,12.5,mobile,Novosibirsk
+38,7.93,mobile,Other
+29,6.77,mobile,Novosibirsk
+61,5.92,mobile,Other
+34,17.29,mobile,Moscow
+41,3.92,mobile,Kazan
+41,6.9,mobile,Moscow
+49,11.13,desktop,Other
+47,23.08,mobile,Other
+36,13.83,mobile,Saint Petersburg
+40,6.87,desktop,Other
+41,22.53,mobile,Kazan
+50,5.33,desktop,Moscow
+32,11.97,mobile,Kazan
+61,13.38,desktop,Other
+36,6.75,tablet,Saint Petersburg
+43,14.86,mobile,Moscow
+33,8.11,mobile,Other
+31,14.84,desktop,Yekaterinburg
+35,4.18,tablet,Yekaterinburg
+34,12.4,mobile,Novosibirsk
+39,8.53,desktop,Kazan
+34,18.63,mobile,Saint Petersburg
+49,10.26,desktop,Moscow
+36,19.58,mobile,Other
+35,13.52,desktop,Yekaterinburg
+39,9.84,mobile,Novosibirsk
+52,15.55,desktop,Other
+45,15.6,mobile,Moscow
+42,13.28,desktop,Other
+30,3.33,desktop,Novosibirsk
+33,6.42,desktop,Other
+31,20.95,tablet,Saint Petersburg
+55,5.6,desktop,Saint Petersburg
+48,16.3,desktop,Novosibirsk
+35,14.93,mobile,Other
+38,7.29,tablet,Other
+36,3.87,desktop,Yekaterinburg
+35,7.89,desktop,Kazan
+47,29.64,desktop,Saint Petersburg
+40,6.81,desktop,Novosibirsk
+62,7.05,desktop,Other
+54,6.37,desktop,Novosibirsk
+55,19.25,desktop,Saint Petersburg
+49,9.29,mobile,Other
+39,7.67,tablet,Moscow
+48,21.26,desktop,Yekaterinburg
+40,14.01,desktop,Kazan
+58,6.62,desktop,Kazan
+47,5.69,desktop,Novosibirsk
+45,18.71,desktop,Kazan
+44,10.57,desktop,Moscow
+59,4.83,desktop,Saint Petersburg
+30,4.3,desktop,Kazan
+60,6.0,desktop,Novosibirsk
+41,5.64,mobile,Kazan
+30,3.77,desktop,Yekaterinburg
+36,6.05,desktop,Moscow
+28,6.62,desktop,Novosibirsk
+49,8.32,desktop,Yekaterinburg
+34,24.45,mobile,Kazan
+45,9.18,mobile,Yekaterinburg
+53,9.64,desktop,Saint Petersburg
+37,13.53,tablet,Saint Petersburg
+41,9.31,desktop,Moscow
+31,12.81,mobile,Novosibirsk
+40,12.06,desktop,Saint Petersburg
+66,11.15,desktop,Saint Petersburg
+50,41.81,desktop,Other
+41,16.54,mobile,Yekaterinburg
+37,6.11,mobile,Kazan
+43,12.62,desktop,Yekaterinburg
+44,7.06,desktop,Saint Petersburg
+39,13.11,desktop,Moscow
+48,5.27,mobile,Other
+34,6.03,mobile,Yekaterinburg
+34,12.45,mobile,Novosibirsk
+46,17.27,tablet,Other
+32,13.48,mobile,Moscow
+50,16.07,desktop,Novosibirsk
+43,12.64,desktop,Moscow
+27,11.43,desktop,Yekaterinburg
+44,8.15,mobile,Other
+28,15.74,desktop,Moscow
+49,17.5,desktop,Other
+41,10.16,mobile,Kazan
+60,9.89,desktop,Yekaterinburg
+53,23.24,mobile,Moscow
+33,10.38,tablet,Kazan
+25,10.89,desktop,Yekaterinburg
+36,13.36,mobile,Saint Petersburg
+32,9.99,desktop,Yekaterinburg
+59,6.96,desktop,Moscow
+43,12.67,desktop,Other
+51,10.28,mobile,Saint Petersburg
+40,26.34,mobile,Yekaterinburg
+41,15.55,desktop,Novosibirsk
+43,7.79,desktop,Novosibirsk
+53,15.1,desktop,Other
+46,12.23,mobile,Other
+33,20.18,desktop,Saint Petersburg
+58,8.07,mobile,Yekaterinburg
+40,11.52,desktop,Novosibirsk
+39,9.98,mobile,Moscow
+18,10.8,mobile,Novosibirsk
+49,6.74,mobile,Moscow
+44,13.98,desktop,Other
+44,12.92,mobile,Novosibirsk
+39,19.94,desktop,Kazan
+38,10.43,mobile,Yekaterinburg
+40,8.53,desktop,Other
+47,15.56,desktop,Novosibirsk
+49,7.05,mobile,Other
+41,18.04,mobile,Other
+52,18.02,mobile,Moscow
+42,19.66,desktop,Moscow
+38,12.66,tablet,Saint Petersburg
+45,8.22,mobile,Novosibirsk
+31,11.07,desktop,Kazan
+45,12.68,desktop,Saint Petersburg
+29,7.92,desktop,Other
+34,20.42,desktop,Moscow
+25,14.01,tablet,Novosibirsk
+41,6.71,desktop,Yekaterinburg
+57,26.88,desktop,Yekaterinburg
+42,11.01,mobile,Moscow
+49,6.07,desktop,Novosibirsk
+64,6.92,tablet,Novosibirsk
+47,22.06,tablet,Saint Petersburg
+36,26.11,mobile,Kazan
+37,17.37,desktop,Kazan
+43,20.28,mobile,Yekaterinburg
+37,19.27,desktop,Kazan
+38,13.85,mobile,Yekaterinburg
+52,12.36,desktop,Other
+52,13.73,mobile,Novosibirsk
+28,15.15,mobile,Moscow
+36,7.24,mobile,Novosibirsk
+39,15.12,mobile,Saint Petersburg
+48,21.74,desktop,Other
+53,9.46,desktop,Kazan
+67,8.97,desktop,Moscow
+39,13.31,desktop,Novosibirsk
+39,7.58,desktop,Moscow
+48,5.43,mobile,Other
+37,18.61,desktop,Other
+42,8.37,desktop,Novosibirsk
+39,10.58,mobile,Kazan
+19,7.73,desktop,Kazan
+44,19.85,desktop,Yekaterinburg
+41,16.06,desktop,Moscow
+54,9.3,desktop,Other
+43,5.81,mobile,Saint Petersburg
+32,8.82,desktop,Saint Petersburg
+41,13.94,mobile,Saint Petersburg
+24,11.52,desktop,Other
+32,11.07,mobile,Other
+49,11.66,desktop,Saint Petersburg
+41,15.32,desktop,Saint Petersburg
+51,10.27,mobile,Other
+25,13.13,mobile,Yekaterinburg
+41,6.4,mobile,Other
+39,37.6,desktop,Other
+52,9.1,tablet,Novosibirsk
+49,11.61,mobile,Moscow
+49,13.92,desktop,Novosibirsk
+57,8.54,desktop,Other
+40,10.53,desktop,Yekaterinburg
+55,10.46,desktop,Other
+34,6.64,desktop,Yekaterinburg
+33,13.06,desktop,Other
+50,4.6,mobile,Novosibirsk
+29,25.19,mobile,Moscow
+48,15.59,desktop,Yekaterinburg
+44,14.43,desktop,Moscow
+53,4.4,mobile,Yekaterinburg
+42,7.05,tablet,Other
+44,21.0,mobile,Saint Petersburg
+48,83.56,desktop,Other
+37,19.06,desktop,Moscow
+37,17.61,desktop,Novosibirsk
+47,13.63,desktop,Other
+43,6.86,mobile,Novosibirsk
+39,17.25,mobile,Other
+42,6.05,mobile,Other
+57,5.72,desktop,Kazan
+39,5.55,mobile,Novosibirsk
+39,17.08,desktop,Moscow
+28,10.19,mobile,Yekaterinburg
+43,11.03,desktop,Saint Petersburg
+49,10.41,mobile,Other
+51,5.97,desktop,Novosibirsk
+44,7.5,desktop,Kazan
+52,7.69,tablet,Other
+50,5.19,desktop,Moscow
+53,8.15,desktop,Other
+52,6.11,mobile,Moscow
+57,14.0,tablet,Saint Petersburg
+41,14.59,desktop,Kazan
+31,5.49,desktop,Saint Petersburg
+49,9.04,desktop,Novosibirsk
+50,26.52,mobile,Novosibirsk
+57,6.42,desktop,Other
+55,12.98,mobile,Saint Petersburg
+61,11.05,mobile,Saint Petersburg
+49,18.11,mobile,Moscow
+45,12.15,desktop,Yekaterinburg
+31,8.45,mobile,Moscow
+46,10.84,desktop,Saint Petersburg
+38,10.92,desktop,Other
+45,10.02,desktop,Other
+43,5.42,mobile,Other
+47,19.52,tablet,Moscow
+42,17.87,mobile,Kazan
+51,6.22,desktop,Saint Petersburg
+18,9.02,desktop,Yekaterinburg
+45,9.37,mobile,Yekaterinburg
+54,5.88,desktop,Other
+60,4.12,mobile,Kazan
+50,7.5,desktop,Saint Petersburg
+58,8.77,mobile,Kazan
+45,5.1,tablet,Other
+43,11.46,desktop,Moscow
+48,18.75,mobile,Other
+43,15.98,desktop,Saint Petersburg
+36,9.84,mobile,Saint Petersburg
+38,4.18,tablet,Other
+33,15.0,desktop,Moscow
+48,11.28,desktop,Novosibirsk
+43,12.96,desktop,Moscow
+40,27.61,tablet,Kazan
+38,6.94,desktop,Kazan
+48,2.49,desktop,Other
+50,6.19,mobile,Other
+33,13.37,mobile,Novosibirsk
+31,10.63,desktop,Yekaterinburg
+52,5.71,desktop,Saint Petersburg
+31,5.16,desktop,Kazan
+48,8.78,desktop,Yekaterinburg
+58,5.62,desktop,Moscow
+58,13.6,desktop,Other
+50,8.54,desktop,Saint Petersburg
+49,7.66,mobile,Moscow
+63,7.18,desktop,Other
+22,11.96,mobile,Kazan
+39,10.71,desktop,Novosibirsk
+51,11.6,desktop,Saint Petersburg
+40,11.47,desktop,Yekaterinburg
+54,10.11,mobile,Kazan
+43,6.26,desktop,Saint Petersburg
+44,7.28,mobile,Novosibirsk
+41,8.61,mobile,Saint Petersburg
+38,29.45,desktop,Saint Petersburg
+38,5.34,desktop,Moscow
+45,8.5,mobile,Saint Petersburg
+36,11.01,tablet,Saint Petersburg
+52,9.01,desktop,Novosibirsk
+49,17.94,tablet,Kazan
+53,8.99,desktop,Saint Petersburg
+33,9.33,tablet,Kazan
+28,15.76,desktop,Saint Petersburg
+43,25.93,tablet,Yekaterinburg
+69,21.19,desktop,Other
+54,9.79,mobile,Novosibirsk
+38,10.23,mobile,Novosibirsk
+47,10.73,desktop,Saint Petersburg
+50,11.29,mobile,Moscow
+31,6.86,tablet,Novosibirsk
+55,16.75,mobile,Kazan
+41,11.63,desktop,Kazan
+42,10.25,desktop,Other
+43,5.55,desktop,Saint Petersburg
+53,10.82,tablet,Other
+36,4.07,desktop,Kazan
+28,7.84,desktop,Saint Petersburg
+46,7.91,mobile,Moscow
+25,12.1,desktop,Kazan
+40,26.84,desktop,Saint Petersburg
+54,13.96,mobile,Novosibirsk
+48,21.63,mobile,Novosibirsk
+52,14.48,desktop,Yekaterinburg
+49,18.4,mobile,Kazan
+65,26.54,desktop,Kazan
+38,7.27,mobile,Yekaterinburg
+47,7.04,tablet,Other
+39,14.65,tablet,Moscow
+52,10.47,tablet,Other
+42,11.71,desktop,Moscow
+58,9.26,mobile,Saint Petersburg
+38,7.78,desktop,Novosibirsk
+56,23.58,desktop,Moscow
+48,6.05,tablet,Saint Petersburg
+43,14.78,mobile,Saint Petersburg
+48,13.63,mobile,Novosibirsk
+45,4.76,tablet,Kazan
+46,6.92,desktop,Moscow
+41,7.53,mobile,Yekaterinburg
+37,13.91,desktop,Saint Petersburg
+40,8.73,mobile,Other
+28,10.05,desktop,Moscow
+51,5.06,mobile,Kazan
+32,33.55,mobile,Yekaterinburg
+41,10.87,mobile,Kazan
+49,13.46,mobile,Other
+51,8.0,desktop,Saint Petersburg
+27,7.57,mobile,Novosibirsk
+42,27.29,desktop,Yekaterinburg
+47,4.02,desktop,Novosibirsk
+43,12.05,desktop,Yekaterinburg
+55,5.72,desktop,Saint Petersburg
+36,8.56,mobile,Moscow
+25,7.62,mobile,Moscow
+50,6.4,desktop,Other
+38,10.67,desktop,Novosibirsk
+27,2.9,tablet,Saint Petersburg
+42,8.96,tablet,Kazan
+54,10.02,desktop,Novosibirsk
+32,5.31,desktop,Yekaterinburg
+64,22.35,desktop,Yekaterinburg
+35,7.79,desktop,Novosibirsk
+44,9.31,tablet,Saint Petersburg
+32,7.8,desktop,Kazan
+43,10.07,mobile,Saint Petersburg
+42,20.17,mobile,Moscow
+30,36.11,mobile,Novosibirsk
+68,15.22,mobile,Novosibirsk
+39,18.07,desktop,Other
+39,24.73,desktop,Saint Petersburg
+52,11.88,mobile,Novosibirsk
+59,22.99,desktop,Other
+53,15.58,mobile,Kazan
+32,11.27,desktop,Other
+45,12.49,mobile,Other
+26,4.22,desktop,Other
+51,12.13,desktop,Other
+28,4.85,desktop,Kazan
+36,4.65,desktop,Yekaterinburg
+43,11.55,mobile,Other
+47,6.01,desktop,Other
+41,10.45,mobile,Moscow
+57,11.24,desktop,Saint Petersburg
+50,11.49,desktop,Saint Petersburg
+49,6.67,desktop,Other
+32,16.43,tablet,Saint Petersburg
+58,10.03,mobile,Saint Petersburg
+36,13.07,desktop,Kazan
+59,5.76,mobile,Moscow
+61,9.59,desktop,Other
+48,18.15,desktop,Yekaterinburg
+52,17.03,desktop,Saint Petersburg
+18,7.04,desktop,Saint Petersburg
+41,7.98,desktop,Novosibirsk
+53,6.4,mobile,Kazan
+51,7.55,tablet,Yekaterinburg
+32,5.21,tablet,Saint Petersburg
+40,9.79,desktop,Other
+20,14.39,mobile,Novosibirsk
+47,7.08,mobile,Novosibirsk
+26,10.02,desktop,Yekaterinburg
+53,9.39,tablet,Other
+54,17.77,desktop,Novosibirsk
+39,7.72,mobile,Yekaterinburg
+48,7.86,mobile,Other
+41,6.87,desktop,Other
+45,5.94,mobile,Novosibirsk
+33,13.66,mobile,Novosibirsk
+49,9.8,mobile,Yekaterinburg
+28,10.78,mobile,Kazan
+27,19.83,mobile,Saint Petersburg
+42,20.41,desktop,Kazan
+41,4.6,mobile,Yekaterinburg
+45,14.5,desktop,Saint Petersburg
+37,11.74,desktop,Other
+60,8.32,tablet,Saint Petersburg
+44,12.35,desktop,Other
+45,4.42,desktop,Saint Petersburg
+45,21.79,desktop,Moscow
+52,13.56,desktop,Moscow
+48,6.8,desktop,Yekaterinburg
+47,7.82,desktop,Yekaterinburg
+50,4.47,desktop,Saint Petersburg
+27,8.96,desktop,Novosibirsk
+27,8.24,mobile,Yekaterinburg
+42,5.41,mobile,Moscow
+41,15.46,mobile,Saint Petersburg
+48,19.85,desktop,Moscow
+43,10.34,desktop,Moscow
+48,9.0,desktop,Saint Petersburg
+32,13.03,mobile,Novosibirsk
+43,10.38,mobile,Novosibirsk
+31,6.1,mobile,Other
+46,7.57,desktop,Novosibirsk
+26,9.04,mobile,Kazan
+46,11.87,mobile,Saint Petersburg
+30,10.53,mobile,Moscow
+40,11.65,desktop,Kazan
+51,4.89,mobile,Saint Petersburg
+45,14.62,desktop,Saint Petersburg
+28,10.5,desktop,Other
+37,37.58,tablet,Saint Petersburg
+29,8.64,desktop,Moscow
+28,12.33,mobile,Other
+44,43.15,mobile,Saint Petersburg
+48,11.55,desktop,Yekaterinburg
+47,10.14,mobile,Moscow
+48,6.4,tablet,Yekaterinburg
+43,22.51,desktop,Other
+41,5.87,mobile,Novosibirsk
+33,12.98,mobile,Yekaterinburg
+39,8.27,tablet,Saint Petersburg
+31,9.54,tablet,Yekaterinburg
+35,5.15,desktop,Kazan
+44,20.52,mobile,Saint Petersburg
+42,9.13,desktop,Saint Petersburg
+71,5.71,mobile,Novosibirsk
+31,19.62,mobile,Other
+42,8.15,desktop,Other
+30,12.4,tablet,Other
+40,15.97,desktop,Kazan
+40,13.29,desktop,Novosibirsk
+51,3.5,mobile,Other
+39,14.85,mobile,Moscow
+41,9.97,mobile,Yekaterinburg
+39,8.89,desktop,Saint Petersburg
+30,9.93,mobile,Other
+37,4.69,desktop,Other
+40,11.54,mobile,Other
+44,5.3,desktop,Saint Petersburg
+48,9.09,mobile,Other
+41,11.34,mobile,Moscow
+41,17.94,desktop,Saint Petersburg
+28,6.96,desktop,Kazan
+48,21.67,tablet,Novosibirsk
+37,16.83,mobile,Other
+50,8.46,desktop,Saint Petersburg
+55,6.02,tablet,Yekaterinburg
+41,5.09,mobile,Yekaterinburg
+34,12.01,desktop,Moscow
+43,7.25,tablet,Other
+46,19.1,desktop,Saint Petersburg
+40,7.47,desktop,Saint Petersburg
+38,6.68,desktop,Yekaterinburg
+48,11.78,desktop,Novosibirsk
+47,7.44,desktop,Other
+40,10.53,tablet,Saint Petersburg
+28,17.17,mobile,Saint Petersburg
+47,11.12,desktop,Other
+36,11.14,desktop,Kazan
+45,11.62,mobile,Yekaterinburg
+44,4.5,desktop,Saint Petersburg
+26,12.75,desktop,Other
+44,11.36,desktop,Novosibirsk
+48,16.39,desktop,Saint Petersburg
+49,14.2,mobile,Moscow
+44,9.48,tablet,Saint Petersburg
+25,17.57,desktop,Saint Petersburg
+54,9.06,desktop,Moscow
+47,11.86,mobile,Saint Petersburg
+32,8.97,desktop,Moscow
+36,13.21,tablet,Yekaterinburg
+45,8.69,mobile,Yekaterinburg
+49,23.9,mobile,Yekaterinburg
+39,28.75,desktop,Other
+50,16.23,desktop,Saint Petersburg
+27,22.66,desktop,Other
+34,4.86,desktop,Other
+24,5.15,tablet,Other
+35,8.93,desktop,Saint Petersburg
+57,10.7,desktop,Saint Petersburg
+62,9.5,desktop,Kazan
+45,4.61,desktop,Moscow
+37,18.65,mobile,Moscow
+41,30.79,mobile,Moscow
+47,19.9,desktop,Kazan
+29,18.04,desktop,Other
+38,11.74,desktop,Saint Petersburg
+56,6.88,desktop,Other
+34,10.87,desktop,Novosibirsk
+36,30.05,mobile,Moscow
+43,8.79,desktop,Yekaterinburg
+46,8.35,desktop,Moscow
+37,18.24,mobile,Other
+44,18.86,desktop,Novosibirsk
+48,6.86,desktop,Novosibirsk
+61,9.2,desktop,Novosibirsk
+42,8.16,desktop,Saint Petersburg
+43,10.86,mobile,Other
+57,18.21,desktop,Other
+38,7.01,desktop,Novosibirsk

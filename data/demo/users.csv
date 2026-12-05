@@ -1,0 +1,1501 @@
+user_id,age,region,device_type,user_segment,preferred_category,registration_date,is_active
+U000001,46,Kazan,desktop,new,electronics,2026-09-29,True
+U000002,31,Other,mobile,active,travel,2026-01-23,True
+U000003,30,Saint Petersburg,mobile,active,retail,2026-03-07,True
+U000004,35,Saint Petersburg,desktop,active,retail,2026-05-25,True
+U000005,49,Novosibirsk,mobile,new,electronics,2026-05-27,True
+U000006,30,Yekaterinburg,desktop,active,electronics,2025-12-23,True
+U000007,66,Novosibirsk,mobile,active,electronics,2026-09-30,True
+U000008,43,Saint Petersburg,mobile,new,retail,2026-02-20,True
+U000009,63,Moscow,mobile,loyal,electronics,2026-08-19,True
+U000010,54,Novosibirsk,desktop,active,retail,2026-09-27,True
+U000011,35,Moscow,mobile,active,retail,2026-04-23,True
+U000012,30,Moscow,desktop,active,travel,2025-11-10,True
+U000013,57,Kazan,desktop,price_sensitive,electronics,2026-02-06,True
+U000014,35,Novosibirsk,mobile,new,electronics,2026-01-27,True
+U000015,31,Other,mobile,new,education,2026-02-12,True
+U000016,67,Moscow,desktop,active,education,2026-01-18,True
+U000017,43,Moscow,desktop,active,travel,2026-04-28,True
+U000018,20,Other,mobile,active,food,2026-09-15,True
+U000019,44,Moscow,mobile,loyal,retail,2025-12-30,True
+U000020,42,Moscow,mobile,active,education,2026-05-21,True
+U000021,63,Moscow,mobile,new,travel,2026-05-02,True
+U000022,55,Yekaterinburg,desktop,active,food,2026-06-19,True
+U000023,28,Other,mobile,loyal,education,2026-08-26,True
+U000024,25,Novosibirsk,mobile,price_sensitive,food,2025-11-28,False
+U000025,49,Kazan,mobile,loyal,education,2026-01-20,True
+U000026,20,Moscow,mobile,active,retail,2026-03-11,True
+U000027,34,Saint Petersburg,mobile,loyal,finance,2026-06-07,True
+U000028,25,Saint Petersburg,desktop,loyal,electronics,2026-01-05,True
+U000029,19,Moscow,mobile,active,electronics,2026-04-16,True
+U000030,66,Moscow,mobile,active,retail,2026-05-23,True
+U000031,22,Saint Petersburg,desktop,loyal,food,2026-05-21,True
+U000032,18,Moscow,mobile,active,retail,2026-08-10,True
+U000033,67,Yekaterinburg,mobile,loyal,education,2026-09-28,True
+U000034,27,Kazan,mobile,active,retail,2026-04-13,True
+U000035,61,Moscow,tablet,active,travel,2025-12-12,True
+U000036,19,Yekaterinburg,desktop,new,food,2026-10-08,True
+U000037,26,Novosibirsk,mobile,loyal,electronics,2025-12-23,True
+U000038,23,Novosibirsk,mobile,price_sensitive,food,2026-01-03,True
+U000039,55,Novosibirsk,mobile,new,food,2026-07-23,True
+U000040,50,Saint Petersburg,mobile,active,education,2026-03-16,True
+U000041,43,Other,mobile,new,travel,2026-09-01,True
+U000042,30,Moscow,desktop,new,education,2026-01-29,True
+U000043,22,Saint Petersburg,desktop,price_sensitive,electronics,2026-02-19,True
+U000044,48,Moscow,mobile,active,education,2026-06-24,True
+U000045,30,Saint Petersburg,desktop,active,food,2026-10-07,True
+U000046,49,Saint Petersburg,tablet,active,retail,2025-11-12,True
+U000047,54,Moscow,mobile,price_sensitive,electronics,2026-05-22,True
+U000048,63,Novosibirsk,mobile,active,education,2025-12-10,True
+U000049,44,Saint Petersburg,desktop,loyal,retail,2026-02-27,True
+U000050,18,Moscow,mobile,active,education,2026-01-21,True
+U000051,32,Moscow,desktop,new,retail,2026-01-28,True
+U000052,63,Saint Petersburg,mobile,loyal,education,2026-08-22,True
+U000053,46,Saint Petersburg,mobile,new,food,2026-06-21,True
+U000054,50,Saint Petersburg,desktop,loyal,retail,2026-05-15,True
+U000055,42,Moscow,mobile,active,food,2026-05-03,True
+U000056,26,Novosibirsk,mobile,loyal,retail,2026-10-16,True
+U000057,65,Other,mobile,loyal,electronics,2026-04-16,True
+U000058,58,Yekaterinburg,mobile,loyal,education,2026-09-05,False
+U000059,70,Kazan,mobile,new,finance,2026-02-03,True
+U000060,63,Other,mobile,loyal,finance,2026-02-25,True
+U000061,33,Other,mobile,price_sensitive,travel,2025-11-30,True
+U000062,31,Kazan,mobile,active,travel,2026-02-02,True
+U000063,31,Other,mobile,active,retail,2026-06-20,True
+U000064,66,Other,desktop,loyal,travel,2025-11-13,True
+U000065,47,Novosibirsk,mobile,new,finance,2026-06-04,True
+U000066,42,Saint Petersburg,mobile,loyal,retail,2026-07-05,True
+U000067,69,Moscow,mobile,loyal,finance,2025-12-06,True
+U000068,49,Moscow,mobile,new,retail,2026-06-19,True
+U000069,66,Saint Petersburg,desktop,active,education,2026-10-04,True
+U000070,70,Yekaterinburg,mobile,active,education,2026-05-14,False
+U000071,22,Saint Petersburg,mobile,active,travel,2026-01-15,True
+U000072,37,Yekaterinburg,tablet,price_sensitive,education,2026-08-24,False
+U000073,56,Yekaterinburg,desktop,new,travel,2026-05-16,True
+U000074,61,Other,desktop,active,education,2026-09-14,True
+U000075,25,Moscow,desktop,loyal,finance,2026-02-24,True
+U000076,34,Moscow,desktop,new,finance,2026-05-11,True
+U000077,47,Novosibirsk,mobile,loyal,food,2026-07-03,True
+U000078,60,Other,mobile,new,finance,2026-08-10,True
+U000079,23,Other,mobile,active,food,2026-04-09,True
+U000080,49,Other,mobile,new,travel,2026-03-02,True
+U000081,33,Other,mobile,loyal,travel,2025-11-23,True
+U000082,29,Saint Petersburg,mobile,loyal,travel,2026-05-25,True
+U000083,45,Saint Petersburg,mobile,loyal,food,2026-09-03,True
+U000084,39,Moscow,desktop,price_sensitive,retail,2026-01-01,False
+U000085,51,Kazan,desktop,loyal,food,2026-03-16,True
+U000086,34,Other,mobile,loyal,food,2026-02-19,True
+U000087,61,Saint Petersburg,mobile,active,food,2026-09-26,True
+U000088,22,Yekaterinburg,mobile,price_sensitive,education,2026-07-10,True
+U000089,63,Moscow,mobile,loyal,food,2026-01-25,False
+U000090,19,Moscow,desktop,price_sensitive,electronics,2026-01-02,True
+U000091,57,Moscow,desktop,active,travel,2026-05-26,True
+U000092,36,Moscow,desktop,active,travel,2026-01-12,False
+U000093,38,Other,desktop,loyal,food,2025-12-29,True
+U000094,19,Saint Petersburg,tablet,new,travel,2026-06-12,True
+U000095,55,Other,mobile,new,electronics,2025-12-09,True
+U000096,26,Kazan,mobile,price_sensitive,retail,2026-07-19,True
+U000097,52,Moscow,mobile,active,finance,2026-08-05,True
+U000098,56,Moscow,mobile,new,finance,2026-02-25,True
+U000099,62,Novosibirsk,mobile,active,travel,2026-03-14,True
+U000100,55,Moscow,mobile,active,electronics,2026-09-11,False
+U000101,33,Other,tablet,loyal,food,2026-01-01,False
+U000102,57,Moscow,mobile,price_sensitive,travel,2026-08-20,True
+U000103,61,Kazan,tablet,price_sensitive,retail,2026-01-12,True
+U000104,34,Novosibirsk,desktop,loyal,electronics,2026-10-29,True
+U000105,24,Moscow,mobile,loyal,retail,2026-01-14,True
+U000106,65,Moscow,mobile,active,education,2026-01-18,True
+U000107,25,Other,mobile,price_sensitive,food,2026-01-20,True
+U000108,49,Moscow,mobile,new,finance,2026-03-03,True
+U000109,30,Saint Petersburg,mobile,new,finance,2026-05-13,True
+U000110,24,Saint Petersburg,desktop,price_sensitive,retail,2026-02-17,True
+U000111,59,Moscow,mobile,price_sensitive,travel,2026-07-23,True
+U000112,25,Novosibirsk,mobile,active,retail,2026-01-20,True
+U000113,53,Novosibirsk,desktop,loyal,education,2026-04-12,True
+U000114,54,Saint Petersburg,mobile,active,retail,2026-05-17,True
+U000115,21,Other,mobile,active,electronics,2026-04-30,True
+U000116,27,Moscow,mobile,active,electronics,2026-04-07,True
+U000117,60,Moscow,mobile,new,finance,2026-10-18,True
+U000118,44,Yekaterinburg,mobile,active,food,2026-09-11,True
+U000119,24,Other,mobile,active,retail,2026-08-03,True
+U000120,70,Moscow,mobile,active,education,2026-09-20,True
+U000121,32,Moscow,mobile,new,food,2026-05-24,True
+U000122,18,Yekaterinburg,mobile,price_sensitive,electronics,2026-03-02,True
+U000123,66,Novosibirsk,mobile,loyal,education,2026-03-07,True
+U000124,18,Moscow,mobile,price_sensitive,travel,2026-05-13,True
+U000125,47,Saint Petersburg,mobile,new,finance,2025-12-24,True
+U000126,70,Novosibirsk,mobile,loyal,retail,2026-04-09,True
+U000127,48,Saint Petersburg,mobile,loyal,education,2026-10-03,True
+U000128,48,Moscow,mobile,active,travel,2026-01-26,True
+U000129,38,Moscow,mobile,new,food,2026-04-05,True
+U000130,24,Saint Petersburg,desktop,active,finance,2026-03-14,True
+U000131,48,Saint Petersburg,mobile,active,education,2026-04-09,True
+U000132,65,Other,desktop,active,education,2026-04-13,True
+U000133,22,Kazan,mobile,active,finance,2026-09-29,True
+U000134,64,Kazan,mobile,active,travel,2026-04-11,True
+U000135,39,Other,desktop,loyal,food,2026-01-15,False
+U000136,46,Saint Petersburg,desktop,new,finance,2026-07-13,False
+U000137,26,Saint Petersburg,desktop,active,retail,2026-03-26,True
+U000138,50,Other,mobile,loyal,finance,2026-10-20,True
+U000139,27,Moscow,desktop,new,electronics,2026-06-27,True
+U000140,32,Novosibirsk,mobile,active,retail,2026-05-26,True
+U000141,56,Novosibirsk,mobile,new,travel,2025-11-08,True
+U000142,20,Moscow,mobile,new,education,2026-08-14,True
+U000143,41,Saint Petersburg,tablet,active,retail,2026-07-23,True
+U000144,49,Moscow,mobile,new,retail,2026-06-05,True
+U000145,24,Moscow,desktop,active,travel,2025-11-04,True
+U000146,33,Saint Petersburg,mobile,price_sensitive,retail,2025-12-25,True
+U000147,36,Moscow,desktop,price_sensitive,retail,2026-10-19,False
+U000148,53,Novosibirsk,desktop,new,finance,2026-08-07,True
+U000149,69,Other,desktop,active,retail,2026-01-05,True
+U000150,62,Novosibirsk,mobile,active,food,2026-10-10,False
+U000151,28,Moscow,mobile,loyal,retail,2025-12-24,True
+U000152,18,Moscow,mobile,loyal,electronics,2026-07-21,True
+U000153,20,Moscow,mobile,new,food,2025-12-01,True
+U000154,49,Moscow,mobile,new,electronics,2026-07-17,True
+U000155,26,Other,mobile,active,electronics,2026-05-26,True
+U000156,30,Saint Petersburg,mobile,price_sensitive,travel,2026-03-05,True
+U000157,62,Moscow,mobile,price_sensitive,education,2026-09-16,True
+U000158,64,Other,mobile,new,retail,2026-04-12,True
+U000159,62,Saint Petersburg,desktop,active,retail,2026-05-01,False
+U000160,31,Moscow,mobile,new,education,2026-01-19,True
+U000161,50,Moscow,tablet,loyal,retail,2025-11-03,True
+U000162,50,Kazan,tablet,price_sensitive,finance,2026-03-04,True
+U000163,27,Novosibirsk,mobile,active,finance,2026-06-05,True
+U000164,47,Moscow,desktop,new,retail,2026-06-06,True
+U000165,45,Other,mobile,active,retail,2026-06-01,True
+U000166,38,Other,mobile,active,electronics,2026-01-08,True
+U000167,57,Other,mobile,loyal,electronics,2026-07-07,True
+U000168,53,Moscow,mobile,active,retail,2026-09-01,True
+U000169,46,Moscow,mobile,price_sensitive,education,2026-07-02,True
+U000170,56,Other,mobile,active,retail,2026-10-23,True
+U000171,58,Saint Petersburg,tablet,new,food,2026-09-23,True
+U000172,48,Kazan,mobile,active,food,2026-09-29,True
+U000173,32,Novosibirsk,desktop,new,electronics,2026-01-24,True
+U000174,58,Moscow,tablet,active,travel,2026-02-11,True
+U000175,56,Novosibirsk,mobile,loyal,retail,2026-02-20,True
+U000176,70,Other,mobile,new,finance,2026-05-16,True
+U000177,25,Novosibirsk,desktop,new,education,2026-02-12,True
+U000178,40,Saint Petersburg,mobile,new,travel,2026-09-03,True
+U000179,66,Other,mobile,new,retail,2025-12-08,True
+U000180,45,Yekaterinburg,mobile,price_sensitive,food,2026-05-02,False
+U000181,67,Novosibirsk,desktop,price_sensitive,food,2025-11-24,True
+U000182,18,Other,mobile,new,retail,2026-09-06,True
+U000183,19,Novosibirsk,mobile,loyal,retail,2026-05-03,True
+U000184,60,Moscow,mobile,loyal,retail,2026-02-20,True
+U000185,36,Moscow,mobile,price_sensitive,retail,2026-05-04,True
+U000186,45,Moscow,mobile,active,electronics,2026-05-22,True
+U000187,40,Yekaterinburg,desktop,active,retail,2026-09-01,True
+U000188,39,Yekaterinburg,desktop,active,electronics,2026-06-15,True
+U000189,67,Yekaterinburg,mobile,price_sensitive,finance,2026-08-06,True
+U000190,22,Saint Petersburg,mobile,loyal,education,2026-07-14,True
+U000191,58,Novosibirsk,mobile,active,food,2026-02-25,True
+U000192,65,Other,mobile,active,travel,2026-03-16,True
+U000193,52,Moscow,mobile,loyal,travel,2026-03-24,True
+U000194,38,Novosibirsk,mobile,price_sensitive,retail,2026-06-22,True
+U000195,26,Kazan,mobile,active,retail,2025-11-16,True
+U000196,54,Yekaterinburg,mobile,loyal,electronics,2026-09-30,True
+U000197,42,Moscow,mobile,active,retail,2026-06-29,True
+U000198,25,Novosibirsk,mobile,active,electronics,2026-09-19,True
+U000199,37,Other,mobile,active,travel,2026-06-30,True
+U000200,68,Novosibirsk,desktop,loyal,retail,2025-11-15,True
+U000201,32,Other,desktop,price_sensitive,electronics,2026-06-20,True
+U000202,27,Other,desktop,active,electronics,2025-12-05,False
+U000203,54,Saint Petersburg,desktop,active,food,2026-05-04,True
+U000204,28,Kazan,mobile,active,finance,2026-02-19,True
+U000205,66,Saint Petersburg,desktop,new,electronics,2026-05-18,True
+U000206,63,Other,mobile,active,education,2026-07-27,True
+U000207,70,Moscow,mobile,new,finance,2026-01-26,True
+U000208,66,Saint Petersburg,mobile,active,education,2025-11-13,True
+U000209,30,Other,mobile,new,food,2026-07-28,True
+U000210,29,Moscow,mobile,active,travel,2026-01-21,True
+U000211,36,Novosibirsk,mobile,loyal,education,2026-07-28,True
+U000212,42,Saint Petersburg,desktop,active,education,2026-02-13,True
+U000213,64,Other,desktop,active,finance,2026-01-17,True
+U000214,56,Other,mobile,price_sensitive,education,2026-05-21,True
+U000215,52,Saint Petersburg,mobile,active,retail,2026-02-05,True
+U000216,64,Novosibirsk,desktop,new,retail,2026-07-24,True
+U000217,52,Saint Petersburg,mobile,active,retail,2026-10-03,True
+U000218,38,Kazan,mobile,active,travel,2026-09-26,True
+U000219,39,Kazan,mobile,active,education,2026-05-22,True
+U000220,45,Other,mobile,new,electronics,2025-12-07,True
+U000221,22,Moscow,mobile,active,electronics,2026-09-15,True
+U000222,57,Moscow,desktop,active,retail,2026-05-19,True
+U000223,52,Kazan,desktop,active,electronics,2026-02-17,True
+U000224,56,Yekaterinburg,mobile,active,travel,2026-08-19,False
+U000225,46,Yekaterinburg,mobile,new,travel,2026-02-11,True
+U000226,59,Moscow,desktop,active,finance,2026-07-12,True
+U000227,68,Saint Petersburg,mobile,loyal,finance,2026-01-10,True
+U000228,48,Other,mobile,active,education,2026-04-04,True
+U000229,41,Moscow,mobile,active,electronics,2026-04-15,True
+U000230,23,Saint Petersburg,mobile,active,travel,2026-08-28,True
+U000231,59,Other,mobile,active,retail,2026-05-16,False
+U000232,65,Moscow,mobile,price_sensitive,food,2025-12-24,False
+U000233,55,Novosibirsk,mobile,active,travel,2026-10-24,True
+U000234,63,Moscow,mobile,active,travel,2026-01-28,True
+U000235,63,Other,mobile,price_sensitive,food,2026-05-05,True
+U000236,60,Novosibirsk,mobile,loyal,retail,2026-02-12,True
+U000237,44,Other,tablet,loyal,electronics,2026-03-04,True
+U000238,23,Moscow,mobile,new,education,2026-05-27,True
+U000239,18,Yekaterinburg,mobile,new,travel,2026-07-11,True
+U000240,28,Novosibirsk,mobile,loyal,retail,2026-03-17,True
+U000241,40,Moscow,desktop,new,finance,2026-09-10,True
+U000242,57,Moscow,mobile,active,retail,2026-04-02,True
+U000243,42,Moscow,desktop,loyal,electronics,2026-09-27,True
+U000244,19,Other,mobile,active,travel,2026-03-09,True
+U000245,29,Kazan,mobile,new,retail,2026-03-17,True
+U000246,69,Kazan,mobile,new,food,2026-10-01,True
+U000247,70,Novosibirsk,mobile,active,finance,2026-01-29,True
+U000248,37,Yekaterinburg,desktop,active,travel,2026-06-02,True
+U000249,60,Saint Petersburg,desktop,price_sensitive,education,2026-01-18,True
+U000250,56,Saint Petersburg,mobile,new,retail,2026-10-16,True
+U000251,67,Kazan,tablet,new,finance,2026-08-27,True
+U000252,65,Moscow,mobile,active,finance,2026-05-05,True
+U000253,51,Other,mobile,active,electronics,2026-08-24,True
+U000254,38,Novosibirsk,mobile,active,finance,2026-07-03,True
+U000255,51,Saint Petersburg,mobile,price_sensitive,education,2026-03-05,True
+U000256,34,Yekaterinburg,desktop,active,retail,2026-09-09,True
+U000257,36,Moscow,mobile,active,education,2026-02-27,True
+U000258,50,Other,mobile,price_sensitive,electronics,2026-09-24,True
+U000259,48,Other,mobile,new,retail,2026-08-29,True
+U000260,48,Other,mobile,price_sensitive,retail,2026-04-01,True
+U000261,38,Saint Petersburg,mobile,active,retail,2026-01-16,True
+U000262,39,Moscow,mobile,active,finance,2026-08-30,False
+U000263,18,Moscow,mobile,price_sensitive,finance,2026-07-14,True
+U000264,49,Moscow,mobile,active,electronics,2025-11-29,True
+U000265,48,Moscow,mobile,active,finance,2025-11-05,True
+U000266,67,Moscow,mobile,active,food,2026-04-03,False
+U000267,44,Other,mobile,loyal,finance,2026-05-22,True
+U000268,42,Moscow,desktop,active,finance,2026-06-27,True
+U000269,21,Moscow,tablet,new,finance,2026-03-23,True
+U000270,28,Other,mobile,loyal,finance,2026-03-30,True
+U000271,35,Yekaterinburg,tablet,loyal,education,2026-07-16,False
+U000272,37,Novosibirsk,mobile,active,finance,2026-10-23,False
+U000273,37,Kazan,mobile,new,finance,2026-09-06,True
+U000274,38,Other,desktop,active,education,2025-11-17,True
+U000275,58,Kazan,desktop,new,electronics,2026-06-01,True
+U000276,24,Yekaterinburg,desktop,new,finance,2026-05-09,True
+U000277,35,Kazan,mobile,active,education,2026-05-14,True
+U000278,26,Saint Petersburg,mobile,new,finance,2026-01-20,True
+U000279,34,Saint Petersburg,mobile,active,retail,2026-10-08,True
+U000280,54,Saint Petersburg,mobile,loyal,travel,2026-10-01,True
+U000281,20,Moscow,mobile,active,food,2026-07-23,True
+U000282,35,Novosibirsk,mobile,price_sensitive,finance,2026-05-07,True
+U000283,19,Moscow,mobile,price_sensitive,food,2026-03-01,True
+U000284,68,Moscow,mobile,active,retail,2026-05-06,True
+U000285,56,Moscow,mobile,price_sensitive,food,2026-05-24,True
+U000286,30,Other,mobile,price_sensitive,retail,2025-11-24,True
+U000287,28,Saint Petersburg,mobile,active,travel,2026-09-03,True
+U000288,23,Kazan,mobile,loyal,electronics,2026-04-06,True
+U000289,43,Other,mobile,new,finance,2026-04-17,True
+U000290,57,Moscow,mobile,loyal,electronics,2026-05-12,False
+U000291,48,Novosibirsk,mobile,active,food,2026-01-11,True
+U000292,64,Saint Petersburg,desktop,new,electronics,2026-07-26,True
+U000293,36,Moscow,mobile,active,travel,2025-11-18,True
+U000294,32,Kazan,mobile,price_sensitive,food,2026-07-03,True
+U000295,43,Other,mobile,active,food,2026-04-16,False
+U000296,28,Moscow,tablet,new,finance,2026-04-25,False
+U000297,69,Yekaterinburg,desktop,new,food,2025-12-26,True
+U000298,27,Moscow,mobile,active,education,2026-05-25,True
+U000299,43,Yekaterinburg,mobile,loyal,food,2026-07-20,True
+U000300,45,Kazan,mobile,loyal,food,2026-10-24,True
+U000301,21,Kazan,desktop,active,food,2026-06-21,False
+U000302,42,Kazan,mobile,new,food,2026-01-04,True
+U000303,42,Moscow,mobile,new,finance,2026-10-28,True
+U000304,31,Kazan,tablet,active,food,2025-12-09,True
+U000305,24,Kazan,desktop,loyal,finance,2026-04-17,True
+U000306,20,Kazan,mobile,loyal,travel,2026-09-10,True
+U000307,18,Moscow,mobile,active,education,2026-07-14,True
+U000308,43,Saint Petersburg,mobile,active,finance,2026-04-13,True
+U000309,22,Saint Petersburg,mobile,active,education,2026-07-09,True
+U000310,68,Moscow,mobile,active,travel,2026-09-22,True
+U000311,30,Moscow,desktop,active,finance,2026-03-03,True
+U000312,52,Saint Petersburg,desktop,loyal,retail,2026-03-01,True
+U000313,53,Novosibirsk,mobile,active,electronics,2026-09-18,True
+U000314,44,Moscow,mobile,price_sensitive,travel,2026-07-21,True
+U000315,64,Other,mobile,active,electronics,2026-08-04,True
+U000316,23,Yekaterinburg,mobile,new,retail,2026-03-05,True
+U000317,30,Novosibirsk,desktop,active,finance,2026-02-08,True
+U000318,31,Saint Petersburg,mobile,active,retail,2026-02-09,False
+U000319,25,Yekaterinburg,mobile,active,finance,2025-11-24,True
+U000320,33,Kazan,mobile,active,education,2026-01-25,True
+U000321,34,Other,mobile,loyal,retail,2026-07-07,True
+U000322,58,Yekaterinburg,mobile,active,food,2026-09-22,True
+U000323,33,Yekaterinburg,desktop,loyal,retail,2026-03-22,True
+U000324,64,Kazan,desktop,loyal,electronics,2025-12-02,True
+U000325,58,Novosibirsk,mobile,active,education,2025-11-11,True
+U000326,65,Moscow,desktop,active,travel,2026-08-09,True
+U000327,23,Yekaterinburg,mobile,new,finance,2026-08-06,True
+U000328,70,Yekaterinburg,desktop,active,electronics,2026-10-18,False
+U000329,50,Other,mobile,loyal,finance,2026-09-10,True
+U000330,70,Yekaterinburg,mobile,price_sensitive,education,2026-04-13,False
+U000331,36,Saint Petersburg,desktop,active,education,2026-04-15,True
+U000332,68,Other,mobile,active,electronics,2026-06-18,True
+U000333,49,Saint Petersburg,mobile,loyal,electronics,2026-07-11,True
+U000334,21,Moscow,mobile,loyal,electronics,2026-01-02,True
+U000335,39,Moscow,mobile,active,food,2026-05-17,True
+U000336,25,Moscow,mobile,loyal,travel,2026-01-10,True
+U000337,67,Moscow,mobile,new,education,2025-11-15,True
+U000338,34,Saint Petersburg,desktop,new,travel,2026-07-08,True
+U000339,29,Novosibirsk,mobile,new,retail,2026-08-19,True
+U000340,47,Novosibirsk,mobile,new,food,2025-11-19,True
+U000341,40,Moscow,mobile,price_sensitive,electronics,2026-03-14,True
+U000342,23,Yekaterinburg,desktop,active,education,2026-07-18,True
+U000343,61,Moscow,mobile,active,travel,2026-03-19,True
+U000344,62,Other,mobile,active,travel,2026-04-27,True
+U000345,57,Moscow,mobile,active,electronics,2025-12-06,True
+U000346,50,Kazan,mobile,active,travel,2026-07-30,True
+U000347,39,Saint Petersburg,desktop,new,food,2025-11-05,True
+U000348,46,Kazan,mobile,loyal,travel,2025-11-25,True
+U000349,45,Saint Petersburg,desktop,new,food,2026-08-27,True
+U000350,26,Novosibirsk,mobile,loyal,travel,2026-09-02,True
+U000351,22,Moscow,mobile,new,finance,2026-04-20,True
+U000352,31,Other,mobile,loyal,education,2026-10-15,True
+U000353,42,Yekaterinburg,mobile,loyal,electronics,2026-07-15,True
+U000354,26,Novosibirsk,mobile,new,food,2026-05-26,True
+U000355,23,Other,mobile,new,electronics,2025-11-13,True
+U000356,63,Other,mobile,price_sensitive,travel,2025-11-04,True
+U000357,37,Moscow,mobile,active,education,2026-09-06,True
+U000358,48,Moscow,mobile,loyal,travel,2025-12-11,True
+U000359,45,Moscow,mobile,new,education,2026-09-28,True
+U000360,56,Moscow,mobile,active,travel,2026-02-01,True
+U000361,57,Yekaterinburg,mobile,active,retail,2025-12-28,False
+U000362,33,Other,mobile,price_sensitive,retail,2025-12-11,True
+U000363,62,Other,mobile,active,education,2026-08-11,True
+U000364,37,Yekaterinburg,mobile,loyal,electronics,2025-12-10,True
+U000365,62,Kazan,mobile,loyal,travel,2026-09-19,True
+U000366,39,Other,mobile,new,food,2026-04-26,True
+U000367,23,Other,mobile,active,electronics,2026-05-14,True
+U000368,58,Moscow,mobile,active,electronics,2026-07-09,True
+U000369,19,Yekaterinburg,mobile,active,food,2026-10-23,True
+U000370,58,Other,mobile,loyal,finance,2026-01-23,True
+U000371,20,Saint Petersburg,desktop,active,retail,2026-07-01,True
+U000372,28,Saint Petersburg,mobile,active,food,2026-03-05,True
+U000373,49,Other,desktop,loyal,retail,2026-06-04,False
+U000374,67,Other,mobile,active,food,2026-06-17,True
+U000375,39,Other,mobile,active,retail,2025-12-13,True
+U000376,24,Novosibirsk,mobile,active,finance,2026-09-27,False
+U000377,30,Moscow,mobile,active,food,2026-02-05,True
+U000378,65,Saint Petersburg,desktop,loyal,electronics,2026-02-02,True
+U000379,56,Yekaterinburg,mobile,active,food,2026-06-15,True
+U000380,23,Yekaterinburg,tablet,active,electronics,2026-07-28,True
+U000381,38,Yekaterinburg,mobile,new,retail,2026-10-30,True
+U000382,32,Kazan,desktop,active,education,2025-11-25,True
+U000383,27,Saint Petersburg,desktop,active,finance,2025-11-21,True
+U000384,62,Novosibirsk,mobile,active,retail,2026-08-05,True
+U000385,50,Saint Petersburg,mobile,price_sensitive,education,2026-10-20,True
+U000386,27,Saint Petersburg,mobile,loyal,finance,2026-09-17,True
+U000387,52,Moscow,mobile,new,electronics,2026-10-07,True
+U000388,39,Moscow,desktop,loyal,travel,2026-01-02,True
+U000389,21,Other,mobile,active,food,2025-12-11,True
+U000390,41,Saint Petersburg,mobile,price_sensitive,retail,2026-09-06,True
+U000391,27,Moscow,mobile,active,retail,2026-02-02,True
+U000392,30,Novosibirsk,mobile,active,travel,2026-08-27,True
+U000393,64,Yekaterinburg,tablet,active,travel,2026-06-20,True
+U000394,55,Moscow,mobile,active,food,2026-03-27,True
+U000395,25,Saint Petersburg,desktop,loyal,electronics,2026-02-11,True
+U000396,63,Moscow,desktop,active,retail,2025-12-17,True
+U000397,48,Kazan,mobile,active,education,2026-10-15,True
+U000398,64,Moscow,mobile,active,travel,2026-08-21,True
+U000399,57,Moscow,mobile,price_sensitive,education,2026-07-21,True
+U000400,35,Moscow,mobile,loyal,education,2026-07-11,True
+U000401,46,Yekaterinburg,mobile,active,retail,2025-11-02,True
+U000402,46,Moscow,desktop,active,electronics,2026-01-22,True
+U000403,56,Other,mobile,new,travel,2026-07-07,False
+U000404,31,Moscow,desktop,price_sensitive,travel,2025-11-12,True
+U000405,35,Kazan,desktop,loyal,finance,2026-05-03,True
+U000406,30,Saint Petersburg,desktop,active,electronics,2026-05-02,True
+U000407,33,Saint Petersburg,mobile,price_sensitive,travel,2026-05-27,True
+U000408,26,Moscow,mobile,new,finance,2026-09-09,False
+U000409,19,Novosibirsk,mobile,loyal,finance,2025-11-25,True
+U000410,67,Other,mobile,new,retail,2026-10-26,True
+U000411,21,Moscow,mobile,new,education,2026-08-29,True
+U000412,65,Moscow,mobile,active,food,2026-08-09,True
+U000413,18,Other,mobile,active,travel,2026-07-22,True
+U000414,59,Yekaterinburg,mobile,price_sensitive,travel,2026-09-14,True
+U000415,35,Moscow,mobile,active,retail,2026-10-25,False
+U000416,45,Moscow,mobile,loyal,finance,2026-02-27,True
+U000417,32,Kazan,mobile,loyal,education,2025-11-13,True
+U000418,44,Novosibirsk,desktop,loyal,retail,2026-09-17,True
+U000419,41,Yekaterinburg,mobile,price_sensitive,retail,2026-07-16,True
+U000420,46,Other,desktop,active,education,2026-04-30,True
+U000421,38,Yekaterinburg,desktop,active,electronics,2025-11-28,True
+U000422,46,Saint Petersburg,mobile,new,retail,2026-02-21,True
+U000423,61,Saint Petersburg,mobile,active,travel,2026-01-26,True
+U000424,41,Saint Petersburg,mobile,price_sensitive,food,2026-04-03,True
+U000425,37,Moscow,mobile,active,travel,2026-06-02,True
+U000426,24,Moscow,mobile,active,travel,2026-08-20,True
+U000427,37,Saint Petersburg,mobile,new,electronics,2025-12-21,True
+U000428,24,Kazan,desktop,active,electronics,2026-01-12,False
+U000429,27,Moscow,desktop,loyal,education,2026-10-22,False
+U000430,68,Saint Petersburg,desktop,active,finance,2026-02-13,True
+U000431,22,Kazan,mobile,loyal,finance,2026-10-01,True
+U000432,43,Kazan,mobile,loyal,retail,2026-02-05,True
+U000433,62,Novosibirsk,tablet,loyal,electronics,2026-01-04,True
+U000434,68,Novosibirsk,mobile,active,electronics,2026-09-14,True
+U000435,25,Kazan,mobile,loyal,travel,2026-05-27,True
+U000436,26,Moscow,mobile,new,food,2026-09-16,True
+U000437,37,Saint Petersburg,mobile,active,travel,2026-04-08,True
+U000438,47,Kazan,mobile,loyal,finance,2025-11-28,True
+U000439,68,Moscow,mobile,loyal,electronics,2026-10-02,True
+U000440,29,Moscow,mobile,new,travel,2026-06-09,True
+U000441,26,Moscow,mobile,price_sensitive,travel,2025-11-11,True
+U000442,31,Saint Petersburg,mobile,new,travel,2026-07-14,True
+U000443,64,Saint Petersburg,mobile,active,education,2026-09-13,True
+U000444,19,Moscow,mobile,price_sensitive,finance,2026-05-07,True
+U000445,38,Other,desktop,active,finance,2026-04-29,True
+U000446,24,Other,mobile,loyal,electronics,2026-03-04,False
+U000447,26,Moscow,mobile,active,retail,2026-07-09,True
+U000448,66,Other,desktop,loyal,retail,2025-11-18,True
+U000449,18,Moscow,mobile,loyal,electronics,2026-04-25,True
+U000450,35,Other,desktop,loyal,electronics,2026-07-19,True
+U000451,66,Other,mobile,active,electronics,2025-11-16,True
+U000452,50,Moscow,mobile,loyal,retail,2025-11-29,True
+U000453,21,Novosibirsk,mobile,active,education,2026-05-03,True
+U000454,42,Other,mobile,price_sensitive,travel,2026-10-22,False
+U000455,69,Other,tablet,active,retail,2026-03-28,True
+U000456,39,Other,desktop,active,finance,2026-04-12,True
+U000457,46,Yekaterinburg,desktop,price_sensitive,finance,2026-09-08,True
+U000458,46,Moscow,desktop,active,travel,2026-03-15,True
+U000459,53,Other,mobile,active,travel,2025-12-29,True
+U000460,27,Kazan,desktop,loyal,travel,2026-09-23,True
+U000461,62,Kazan,mobile,new,travel,2026-02-10,True
+U000462,70,Saint Petersburg,desktop,new,education,2026-09-10,True
+U000463,25,Yekaterinburg,mobile,active,education,2026-02-01,True
+U000464,61,Moscow,mobile,active,travel,2026-06-01,True
+U000465,61,Novosibirsk,desktop,active,education,2026-10-29,True
+U000466,57,Moscow,desktop,new,food,2025-11-14,True
+U000467,37,Novosibirsk,mobile,active,food,2026-09-01,True
+U000468,42,Other,mobile,active,finance,2026-03-29,True
+U000469,62,Saint Petersburg,mobile,new,travel,2026-08-26,True
+U000470,26,Yekaterinburg,tablet,loyal,travel,2025-11-26,True
+U000471,61,Saint Petersburg,mobile,loyal,retail,2026-02-05,True
+U000472,66,Other,mobile,new,retail,2026-01-12,True
+U000473,54,Novosibirsk,mobile,active,electronics,2026-05-27,True
+U000474,36,Saint Petersburg,mobile,price_sensitive,travel,2026-05-14,True
+U000475,47,Moscow,mobile,active,food,2026-03-15,True
+U000476,20,Moscow,mobile,active,food,2026-01-19,True
+U000477,67,Saint Petersburg,desktop,active,retail,2025-12-27,True
+U000478,36,Other,desktop,new,education,2026-10-25,True
+U000479,21,Novosibirsk,desktop,loyal,travel,2026-03-04,True
+U000480,60,Moscow,mobile,price_sensitive,electronics,2026-09-22,False
+U000481,52,Other,mobile,price_sensitive,education,2026-07-19,True
+U000482,51,Saint Petersburg,desktop,active,electronics,2026-01-03,True
+U000483,20,Other,desktop,active,retail,2026-08-01,True
+U000484,57,Moscow,mobile,new,finance,2026-01-14,True
+U000485,51,Kazan,mobile,active,travel,2026-05-16,True
+U000486,60,Other,desktop,active,retail,2026-08-08,True
+U000487,61,Moscow,mobile,loyal,finance,2026-07-02,True
+U000488,29,Kazan,desktop,new,food,2026-04-21,True
+U000489,29,Other,mobile,price_sensitive,retail,2026-01-26,True
+U000490,66,Moscow,mobile,new,finance,2026-03-25,True
+U000491,46,Moscow,mobile,new,electronics,2025-11-26,True
+U000492,41,Kazan,mobile,price_sensitive,retail,2025-12-20,True
+U000493,33,Saint Petersburg,desktop,loyal,finance,2026-01-30,True
+U000494,51,Moscow,mobile,active,education,2026-03-26,True
+U000495,57,Saint Petersburg,mobile,active,electronics,2026-07-18,True
+U000496,18,Novosibirsk,desktop,active,education,2026-06-03,False
+U000497,47,Moscow,desktop,new,travel,2026-09-18,True
+U000498,70,Saint Petersburg,desktop,active,electronics,2026-06-17,True
+U000499,32,Other,mobile,active,finance,2025-11-28,True
+U000500,32,Yekaterinburg,desktop,active,travel,2026-05-29,True
+U000501,64,Other,mobile,new,finance,2026-09-20,True
+U000502,21,Saint Petersburg,mobile,loyal,food,2026-03-08,True
+U000503,39,Other,mobile,loyal,finance,2025-11-15,True
+U000504,42,Kazan,mobile,new,finance,2025-12-20,True
+U000505,60,Moscow,desktop,new,travel,2026-07-24,True
+U000506,24,Other,mobile,active,travel,2026-05-19,True
+U000507,41,Yekaterinburg,mobile,loyal,finance,2026-04-21,True
+U000508,26,Moscow,desktop,loyal,travel,2026-08-02,True
+U000509,59,Moscow,mobile,loyal,finance,2026-07-26,True
+U000510,51,Kazan,mobile,active,education,2026-08-06,True
+U000511,44,Moscow,tablet,active,electronics,2025-11-03,True
+U000512,38,Moscow,desktop,active,education,2026-02-02,True
+U000513,26,Moscow,tablet,new,education,2025-12-29,True
+U000514,66,Saint Petersburg,tablet,loyal,electronics,2026-01-07,True
+U000515,52,Saint Petersburg,desktop,new,food,2025-11-16,True
+U000516,34,Yekaterinburg,desktop,active,retail,2026-09-23,True
+U000517,39,Moscow,mobile,active,education,2025-12-15,True
+U000518,56,Moscow,mobile,active,travel,2026-10-07,True
+U000519,56,Kazan,mobile,active,food,2026-05-11,True
+U000520,42,Saint Petersburg,desktop,active,finance,2026-03-29,True
+U000521,34,Kazan,mobile,price_sensitive,retail,2026-06-23,True
+U000522,52,Moscow,desktop,loyal,education,2026-09-08,True
+U000523,52,Moscow,mobile,price_sensitive,travel,2026-08-23,True
+U000524,49,Moscow,mobile,loyal,retail,2026-01-04,True
+U000525,21,Saint Petersburg,mobile,loyal,electronics,2026-07-07,True
+U000526,43,Saint Petersburg,mobile,active,retail,2026-07-11,True
+U000527,50,Novosibirsk,mobile,active,travel,2025-11-29,True
+U000528,68,Saint Petersburg,mobile,active,food,2026-09-09,True
+U000529,45,Yekaterinburg,desktop,active,food,2025-12-02,True
+U000530,36,Yekaterinburg,mobile,new,travel,2025-11-30,True
+U000531,47,Moscow,mobile,new,travel,2026-03-28,True
+U000532,27,Yekaterinburg,mobile,price_sensitive,education,2026-09-01,True
+U000533,22,Saint Petersburg,mobile,new,finance,2026-09-05,True
+U000534,53,Saint Petersburg,mobile,active,retail,2026-07-20,True
+U000535,70,Moscow,desktop,active,retail,2026-04-04,False
+U000536,62,Novosibirsk,desktop,new,food,2026-09-06,True
+U000537,48,Other,mobile,price_sensitive,travel,2026-05-19,True
+U000538,20,Moscow,mobile,new,retail,2026-09-19,True
+U000539,70,Kazan,mobile,price_sensitive,finance,2026-04-18,True
+U000540,41,Novosibirsk,mobile,loyal,retail,2026-10-24,True
+U000541,33,Moscow,desktop,active,food,2026-02-15,True
+U000542,65,Novosibirsk,mobile,new,travel,2026-10-11,True
+U000543,57,Kazan,desktop,active,retail,2026-08-22,True
+U000544,57,Other,mobile,active,finance,2026-08-29,True
+U000545,32,Other,mobile,active,electronics,2026-01-02,True
+U000546,70,Moscow,mobile,price_sensitive,electronics,2026-10-12,False
+U000547,42,Saint Petersburg,mobile,active,food,2026-05-28,True
+U000548,46,Yekaterinburg,tablet,loyal,retail,2026-03-30,True
+U000549,57,Moscow,mobile,new,retail,2026-04-27,True
+U000550,52,Saint Petersburg,desktop,price_sensitive,retail,2026-02-26,True
+U000551,27,Other,desktop,active,travel,2026-01-12,True
+U000552,34,Moscow,mobile,active,food,2026-06-10,True
+U000553,37,Saint Petersburg,mobile,active,electronics,2026-01-03,True
+U000554,68,Other,mobile,new,finance,2026-07-08,True
+U000555,55,Saint Petersburg,mobile,loyal,electronics,2025-11-07,True
+U000556,37,Saint Petersburg,desktop,active,electronics,2026-05-01,True
+U000557,56,Other,mobile,active,finance,2026-02-06,True
+U000558,57,Saint Petersburg,desktop,active,food,2025-12-17,True
+U000559,38,Moscow,mobile,active,travel,2026-01-16,True
+U000560,39,Moscow,mobile,new,retail,2025-12-26,True
+U000561,65,Other,desktop,new,travel,2026-04-19,True
+U000562,47,Moscow,mobile,new,food,2026-10-16,True
+U000563,25,Yekaterinburg,desktop,active,food,2026-05-05,True
+U000564,56,Moscow,mobile,new,finance,2026-08-26,True
+U000565,49,Saint Petersburg,tablet,price_sensitive,food,2025-12-12,True
+U000566,44,Other,desktop,active,travel,2026-08-06,True
+U000567,56,Yekaterinburg,desktop,loyal,travel,2026-08-09,True
+U000568,66,Other,mobile,active,retail,2026-08-02,False
+U000569,35,Moscow,desktop,active,education,2026-03-12,True
+U000570,40,Yekaterinburg,mobile,active,education,2026-04-07,True
+U000571,28,Other,desktop,active,finance,2025-11-20,True
+U000572,52,Saint Petersburg,mobile,active,electronics,2026-06-02,True
+U000573,39,Moscow,mobile,active,food,2026-07-21,True
+U000574,36,Other,mobile,active,electronics,2026-10-14,False
+U000575,54,Saint Petersburg,mobile,price_sensitive,finance,2026-10-29,True
+U000576,39,Yekaterinburg,mobile,active,education,2026-06-18,True
+U000577,42,Other,desktop,active,finance,2025-11-29,False
+U000578,41,Moscow,mobile,new,travel,2026-04-24,True
+U000579,31,Saint Petersburg,desktop,active,travel,2025-12-10,True
+U000580,24,Moscow,mobile,loyal,education,2026-09-24,True
+U000581,61,Saint Petersburg,desktop,new,electronics,2026-09-28,True
+U000582,22,Moscow,desktop,active,food,2026-01-01,True
+U000583,35,Kazan,mobile,active,education,2026-09-23,True
+U000584,53,Moscow,desktop,new,education,2026-10-13,True
+U000585,24,Kazan,desktop,price_sensitive,education,2026-06-06,True
+U000586,52,Moscow,desktop,active,education,2025-11-29,True
+U000587,56,Saint Petersburg,mobile,loyal,education,2026-02-23,True
+U000588,53,Saint Petersburg,mobile,active,education,2026-09-25,True
+U000589,34,Kazan,desktop,price_sensitive,electronics,2025-12-31,True
+U000590,19,Saint Petersburg,mobile,active,retail,2025-12-28,True
+U000591,65,Saint Petersburg,desktop,active,retail,2026-01-13,True
+U000592,35,Other,mobile,loyal,food,2025-12-07,True
+U000593,60,Yekaterinburg,desktop,active,finance,2026-08-05,True
+U000594,28,Moscow,mobile,active,food,2025-11-09,True
+U000595,26,Other,mobile,price_sensitive,education,2026-07-07,True
+U000596,59,Saint Petersburg,tablet,active,electronics,2026-01-13,True
+U000597,67,Moscow,desktop,loyal,food,2026-04-04,True
+U000598,63,Yekaterinburg,desktop,loyal,finance,2026-01-21,True
+U000599,57,Moscow,tablet,loyal,travel,2026-03-17,True
+U000600,31,Moscow,mobile,price_sensitive,education,2026-03-12,True
+U000601,66,Novosibirsk,mobile,active,food,2026-03-21,True
+U000602,53,Moscow,mobile,active,finance,2026-01-21,True
+U000603,27,Novosibirsk,mobile,new,education,2026-02-04,False
+U000604,24,Other,mobile,active,travel,2026-09-13,True
+U000605,64,Kazan,desktop,loyal,education,2026-01-04,True
+U000606,32,Kazan,mobile,active,electronics,2026-04-19,True
+U000607,58,Kazan,mobile,new,electronics,2026-07-06,True
+U000608,25,Other,mobile,active,retail,2026-04-27,True
+U000609,32,Saint Petersburg,mobile,active,travel,2025-11-14,True
+U000610,33,Moscow,mobile,loyal,food,2025-12-23,True
+U000611,32,Yekaterinburg,mobile,new,education,2026-01-01,True
+U000612,53,Yekaterinburg,mobile,active,retail,2026-05-16,True
+U000613,66,Moscow,mobile,loyal,retail,2026-01-19,True
+U000614,66,Kazan,desktop,price_sensitive,food,2026-06-13,True
+U000615,57,Moscow,mobile,new,travel,2026-02-24,True
+U000616,28,Other,mobile,price_sensitive,education,2026-03-13,True
+U000617,68,Moscow,mobile,active,retail,2026-08-02,True
+U000618,46,Moscow,mobile,loyal,travel,2026-07-27,True
+U000619,46,Moscow,mobile,new,retail,2026-10-09,True
+U000620,55,Moscow,tablet,active,food,2026-09-11,False
+U000621,58,Moscow,mobile,loyal,education,2026-05-27,True
+U000622,68,Moscow,mobile,active,retail,2026-05-11,True
+U000623,48,Moscow,mobile,active,finance,2026-09-01,True
+U000624,50,Moscow,desktop,active,education,2026-06-02,True
+U000625,57,Saint Petersburg,mobile,active,retail,2026-03-26,True
+U000626,31,Saint Petersburg,mobile,new,education,2026-08-08,True
+U000627,34,Saint Petersburg,desktop,active,education,2026-06-30,True
+U000628,51,Saint Petersburg,mobile,new,retail,2026-06-20,False
+U000629,21,Moscow,mobile,price_sensitive,retail,2026-05-01,True
+U000630,34,Moscow,mobile,price_sensitive,food,2026-06-20,True
+U000631,56,Moscow,mobile,active,retail,2026-02-05,True
+U000632,69,Novosibirsk,tablet,new,electronics,2026-07-04,True
+U000633,45,Other,mobile,new,retail,2026-05-27,False
+U000634,39,Other,mobile,active,electronics,2026-06-15,True
+U000635,41,Yekaterinburg,mobile,price_sensitive,travel,2026-08-26,True
+U000636,54,Yekaterinburg,mobile,active,food,2026-02-24,True
+U000637,46,Saint Petersburg,desktop,new,education,2026-08-07,True
+U000638,19,Novosibirsk,mobile,new,travel,2026-07-15,True
+U000639,46,Novosibirsk,desktop,active,electronics,2026-01-16,True
+U000640,39,Other,mobile,loyal,electronics,2025-11-20,True
+U000641,55,Other,mobile,loyal,education,2026-03-01,True
+U000642,64,Saint Petersburg,mobile,active,finance,2025-12-02,True
+U000643,69,Novosibirsk,desktop,active,finance,2025-12-25,True
+U000644,50,Novosibirsk,mobile,price_sensitive,travel,2026-05-09,True
+U000645,37,Saint Petersburg,mobile,active,food,2026-01-24,True
+U000646,41,Other,desktop,loyal,education,2026-07-04,True
+U000647,27,Moscow,mobile,price_sensitive,finance,2026-05-17,True
+U000648,67,Other,mobile,active,retail,2026-04-20,True
+U000649,62,Novosibirsk,mobile,price_sensitive,electronics,2025-11-16,False
+U000650,63,Moscow,desktop,active,electronics,2025-12-27,True
+U000651,35,Kazan,mobile,loyal,travel,2026-05-06,True
+U000652,35,Moscow,mobile,new,finance,2026-03-08,True
+U000653,63,Novosibirsk,mobile,active,education,2026-08-19,True
+U000654,46,Novosibirsk,mobile,new,education,2026-01-12,True
+U000655,55,Kazan,mobile,new,food,2026-04-13,True
+U000656,43,Other,mobile,new,electronics,2026-04-21,True
+U000657,41,Moscow,mobile,active,finance,2026-01-26,False
+U000658,51,Moscow,mobile,active,travel,2026-03-15,True
+U000659,61,Saint Petersburg,desktop,active,retail,2026-10-05,True
+U000660,35,Moscow,mobile,active,finance,2026-07-19,True
+U000661,60,Saint Petersburg,mobile,price_sensitive,travel,2026-08-28,True
+U000662,30,Moscow,desktop,price_sensitive,travel,2026-02-06,True
+U000663,39,Saint Petersburg,desktop,new,retail,2026-10-19,True
+U000664,66,Saint Petersburg,mobile,active,education,2026-08-19,True
+U000665,68,Other,mobile,loyal,finance,2026-03-28,True
+U000666,66,Moscow,mobile,loyal,electronics,2026-02-21,True
+U000667,34,Other,mobile,active,travel,2026-05-01,True
+U000668,62,Saint Petersburg,mobile,loyal,travel,2025-12-22,True
+U000669,67,Saint Petersburg,mobile,new,education,2025-12-01,True
+U000670,69,Yekaterinburg,mobile,active,food,2026-09-13,True
+U000671,19,Saint Petersburg,mobile,loyal,education,2025-11-19,True
+U000672,57,Moscow,mobile,loyal,travel,2026-03-22,True
+U000673,70,Yekaterinburg,mobile,loyal,finance,2026-03-14,True
+U000674,58,Moscow,mobile,new,travel,2026-09-27,True
+U000675,30,Saint Petersburg,desktop,new,electronics,2026-03-19,True
+U000676,58,Yekaterinburg,desktop,new,travel,2026-02-09,True
+U000677,23,Saint Petersburg,mobile,new,travel,2026-04-03,False
+U000678,43,Other,mobile,new,retail,2026-10-01,True
+U000679,51,Moscow,mobile,active,electronics,2026-04-24,True
+U000680,42,Other,mobile,active,food,2025-11-25,False
+U000681,55,Novosibirsk,desktop,loyal,electronics,2026-02-10,True
+U000682,30,Other,mobile,active,education,2026-09-11,True
+U000683,50,Other,mobile,new,education,2025-11-16,True
+U000684,52,Moscow,mobile,loyal,education,2025-11-16,True
+U000685,51,Yekaterinburg,mobile,new,retail,2026-08-31,True
+U000686,33,Moscow,mobile,price_sensitive,education,2026-01-13,True
+U000687,34,Novosibirsk,mobile,new,travel,2026-06-05,True
+U000688,31,Yekaterinburg,tablet,active,travel,2026-03-29,True
+U000689,42,Moscow,mobile,price_sensitive,travel,2026-05-22,True
+U000690,49,Other,mobile,active,finance,2026-01-20,True
+U000691,37,Moscow,mobile,active,education,2025-11-03,True
+U000692,39,Yekaterinburg,mobile,loyal,electronics,2026-01-15,True
+U000693,33,Novosibirsk,mobile,new,education,2025-11-26,True
+U000694,29,Moscow,mobile,loyal,education,2025-11-21,True
+U000695,52,Yekaterinburg,desktop,price_sensitive,travel,2026-09-29,True
+U000696,61,Novosibirsk,mobile,price_sensitive,food,2026-07-31,True
+U000697,33,Moscow,mobile,active,electronics,2026-02-11,True
+U000698,63,Yekaterinburg,mobile,active,travel,2026-03-31,True
+U000699,48,Moscow,mobile,loyal,food,2026-10-13,True
+U000700,26,Kazan,mobile,active,food,2026-09-27,True
+U000701,37,Moscow,desktop,active,education,2026-04-25,True
+U000702,18,Other,mobile,new,food,2026-03-21,True
+U000703,20,Other,mobile,new,electronics,2026-08-31,True
+U000704,35,Moscow,mobile,active,education,2026-08-30,True
+U000705,42,Saint Petersburg,mobile,new,retail,2026-09-14,False
+U000706,60,Yekaterinburg,mobile,new,food,2026-04-09,True
+U000707,25,Kazan,mobile,new,travel,2026-10-29,True
+U000708,62,Saint Petersburg,mobile,price_sensitive,travel,2026-04-06,True
+U000709,30,Moscow,mobile,new,food,2026-05-11,True
+U000710,25,Moscow,desktop,new,finance,2026-05-15,True
+U000711,55,Other,desktop,active,education,2026-02-26,True
+U000712,59,Saint Petersburg,desktop,active,travel,2026-04-24,True
+U000713,50,Other,tablet,price_sensitive,travel,2026-02-09,True
+U000714,24,Yekaterinburg,desktop,price_sensitive,finance,2026-01-26,True
+U000715,24,Other,desktop,active,travel,2025-12-01,False
+U000716,38,Moscow,desktop,active,education,2026-01-14,True
+U000717,41,Moscow,desktop,active,retail,2026-04-26,True
+U000718,70,Other,desktop,new,electronics,2026-05-05,True
+U000719,33,Other,desktop,active,education,2026-08-07,True
+U000720,28,Saint Petersburg,mobile,new,travel,2026-03-27,True
+U000721,68,Saint Petersburg,mobile,new,electronics,2026-09-11,True
+U000722,26,Saint Petersburg,mobile,active,travel,2025-11-27,True
+U000723,19,Saint Petersburg,desktop,new,retail,2025-12-28,True
+U000724,40,Moscow,mobile,new,electronics,2026-09-18,True
+U000725,39,Other,desktop,active,education,2026-01-18,True
+U000726,50,Moscow,desktop,active,electronics,2026-09-19,True
+U000727,64,Kazan,tablet,new,travel,2026-02-11,True
+U000728,67,Moscow,mobile,new,retail,2026-09-30,True
+U000729,33,Moscow,desktop,new,education,2026-05-07,True
+U000730,69,Kazan,desktop,active,education,2026-03-06,True
+U000731,51,Saint Petersburg,desktop,loyal,education,2026-02-08,True
+U000732,21,Kazan,desktop,price_sensitive,travel,2026-06-01,True
+U000733,67,Moscow,mobile,active,electronics,2025-11-30,True
+U000734,25,Other,mobile,active,travel,2026-01-23,True
+U000735,49,Novosibirsk,mobile,loyal,finance,2026-08-17,True
+U000736,59,Other,tablet,loyal,finance,2026-03-01,True
+U000737,31,Moscow,mobile,new,travel,2026-02-08,True
+U000738,32,Saint Petersburg,desktop,new,electronics,2026-07-02,True
+U000739,43,Saint Petersburg,desktop,active,retail,2026-02-05,True
+U000740,64,Yekaterinburg,mobile,active,food,2025-12-08,True
+U000741,29,Moscow,mobile,new,travel,2026-01-07,False
+U000742,53,Moscow,mobile,active,education,2026-01-27,False
+U000743,41,Saint Petersburg,desktop,active,finance,2026-03-15,True
+U000744,23,Moscow,mobile,active,retail,2026-07-25,True
+U000745,55,Saint Petersburg,mobile,active,finance,2026-01-15,True
+U000746,62,Moscow,desktop,loyal,education,2026-06-21,True
+U000747,48,Moscow,mobile,active,finance,2026-04-21,True
+U000748,27,Kazan,desktop,new,food,2026-07-09,True
+U000749,26,Saint Petersburg,mobile,new,education,2026-07-10,True
+U000750,40,Saint Petersburg,mobile,loyal,finance,2026-09-04,True
+U000751,44,Yekaterinburg,mobile,active,electronics,2025-11-16,True
+U000752,47,Novosibirsk,mobile,new,finance,2026-09-08,True
+U000753,30,Saint Petersburg,mobile,active,travel,2026-09-30,True
+U000754,44,Yekaterinburg,desktop,loyal,finance,2025-11-25,True
+U000755,33,Other,mobile,loyal,food,2026-04-12,True
+U000756,54,Yekaterinburg,mobile,price_sensitive,education,2026-05-25,True
+U000757,60,Other,mobile,active,finance,2026-02-05,False
+U000758,52,Novosibirsk,mobile,active,finance,2026-06-14,True
+U000759,18,Moscow,desktop,active,food,2026-09-15,True
+U000760,70,Saint Petersburg,mobile,new,travel,2026-02-08,True
+U000761,19,Kazan,tablet,loyal,electronics,2026-08-28,True
+U000762,70,Other,mobile,active,food,2026-04-13,True
+U000763,19,Saint Petersburg,mobile,new,retail,2025-11-20,True
+U000764,45,Moscow,mobile,price_sensitive,education,2025-11-25,True
+U000765,23,Yekaterinburg,mobile,active,travel,2026-06-22,True
+U000766,23,Moscow,desktop,new,electronics,2026-01-20,True
+U000767,54,Novosibirsk,mobile,active,travel,2026-03-22,True
+U000768,56,Yekaterinburg,mobile,price_sensitive,food,2026-05-10,True
+U000769,24,Novosibirsk,mobile,price_sensitive,electronics,2026-09-11,True
+U000770,69,Other,mobile,active,finance,2026-06-17,True
+U000771,34,Kazan,desktop,price_sensitive,finance,2026-03-08,True
+U000772,34,Kazan,tablet,price_sensitive,education,2025-11-06,True
+U000773,33,Novosibirsk,mobile,loyal,electronics,2026-10-30,True
+U000774,42,Other,desktop,price_sensitive,finance,2026-02-12,True
+U000775,27,Other,desktop,active,retail,2025-12-27,True
+U000776,40,Moscow,mobile,loyal,retail,2025-11-19,True
+U000777,29,Yekaterinburg,desktop,active,education,2026-05-30,True
+U000778,20,Moscow,mobile,loyal,education,2026-09-18,True
+U000779,37,Other,desktop,new,travel,2026-07-25,True
+U000780,53,Kazan,tablet,loyal,finance,2025-12-26,True
+U000781,58,Saint Petersburg,mobile,price_sensitive,travel,2025-12-16,True
+U000782,36,Moscow,desktop,active,retail,2026-03-14,True
+U000783,35,Saint Petersburg,desktop,price_sensitive,electronics,2026-09-17,True
+U000784,59,Kazan,mobile,active,electronics,2026-09-17,True
+U000785,54,Moscow,mobile,new,education,2026-05-10,True
+U000786,62,Moscow,desktop,new,finance,2026-03-31,False
+U000787,66,Other,tablet,loyal,finance,2026-10-20,True
+U000788,61,Novosibirsk,mobile,active,retail,2026-02-24,True
+U000789,67,Moscow,mobile,active,travel,2026-04-16,True
+U000790,40,Moscow,mobile,active,electronics,2026-10-27,True
+U000791,38,Other,mobile,active,retail,2026-09-27,False
+U000792,35,Kazan,mobile,active,food,2026-05-19,True
+U000793,30,Kazan,mobile,price_sensitive,travel,2026-02-10,True
+U000794,57,Saint Petersburg,mobile,loyal,food,2026-01-04,False
+U000795,55,Moscow,mobile,loyal,travel,2026-05-28,True
+U000796,60,Moscow,mobile,active,retail,2026-07-16,True
+U000797,26,Novosibirsk,mobile,price_sensitive,retail,2025-11-13,True
+U000798,44,Moscow,desktop,active,electronics,2026-05-18,True
+U000799,29,Moscow,mobile,active,electronics,2026-07-09,True
+U000800,65,Novosibirsk,mobile,new,food,2026-05-23,True
+U000801,32,Other,mobile,active,education,2026-10-27,True
+U000802,25,Novosibirsk,mobile,active,retail,2026-07-14,True
+U000803,48,Saint Petersburg,mobile,loyal,finance,2026-04-27,True
+U000804,64,Yekaterinburg,mobile,active,finance,2025-12-01,True
+U000805,66,Saint Petersburg,mobile,new,retail,2026-02-05,True
+U000806,23,Saint Petersburg,mobile,loyal,retail,2026-01-20,True
+U000807,35,Yekaterinburg,mobile,price_sensitive,retail,2026-04-16,True
+U000808,26,Saint Petersburg,mobile,active,electronics,2026-09-21,True
+U000809,34,Yekaterinburg,desktop,new,retail,2026-06-11,True
+U000810,46,Other,desktop,active,finance,2025-11-03,True
+U000811,32,Other,mobile,active,retail,2026-10-15,True
+U000812,21,Moscow,mobile,active,food,2025-12-15,True
+U000813,45,Saint Petersburg,mobile,active,electronics,2026-02-24,True
+U000814,20,Moscow,mobile,loyal,education,2026-07-20,True
+U000815,30,Saint Petersburg,mobile,active,retail,2026-01-21,True
+U000816,18,Moscow,mobile,active,finance,2025-12-31,True
+U000817,22,Moscow,mobile,new,travel,2026-10-16,True
+U000818,41,Novosibirsk,mobile,price_sensitive,electronics,2026-09-23,True
+U000819,63,Yekaterinburg,mobile,active,retail,2026-03-03,True
+U000820,59,Other,desktop,active,finance,2025-11-02,False
+U000821,23,Moscow,desktop,new,travel,2026-10-23,True
+U000822,19,Moscow,mobile,loyal,retail,2026-03-03,False
+U000823,35,Saint Petersburg,mobile,price_sensitive,travel,2026-09-12,True
+U000824,52,Moscow,mobile,new,food,2026-03-09,True
+U000825,57,Moscow,desktop,new,electronics,2026-03-19,True
+U000826,61,Other,mobile,new,travel,2026-09-29,False
+U000827,36,Moscow,mobile,active,travel,2026-02-26,True
+U000828,26,Moscow,mobile,price_sensitive,education,2025-12-09,True
+U000829,19,Yekaterinburg,desktop,active,electronics,2025-12-21,True
+U000830,25,Yekaterinburg,mobile,active,electronics,2026-10-21,True
+U000831,21,Yekaterinburg,mobile,loyal,education,2026-08-03,True
+U000832,63,Saint Petersburg,mobile,loyal,retail,2026-08-05,True
+U000833,32,Other,mobile,active,retail,2026-05-20,True
+U000834,61,Moscow,mobile,new,travel,2026-09-09,True
+U000835,47,Saint Petersburg,mobile,active,finance,2025-12-25,True
+U000836,46,Kazan,mobile,loyal,finance,2026-01-22,True
+U000837,42,Other,mobile,loyal,retail,2026-01-10,True
+U000838,61,Saint Petersburg,mobile,loyal,education,2026-08-20,False
+U000839,20,Yekaterinburg,desktop,loyal,electronics,2026-10-26,True
+U000840,22,Moscow,mobile,active,food,2025-12-04,True
+U000841,40,Moscow,mobile,active,retail,2026-07-18,True
+U000842,38,Moscow,mobile,new,travel,2026-03-07,True
+U000843,46,Novosibirsk,mobile,price_sensitive,electronics,2025-12-04,True
+U000844,57,Moscow,mobile,active,electronics,2026-10-18,True
+U000845,49,Novosibirsk,tablet,active,food,2026-10-30,True
+U000846,31,Moscow,mobile,new,food,2026-10-30,True
+U000847,35,Other,desktop,loyal,travel,2026-09-05,True
+U000848,57,Other,desktop,loyal,food,2026-10-13,True
+U000849,28,Moscow,mobile,loyal,finance,2026-01-06,True
+U000850,44,Moscow,mobile,new,retail,2026-03-25,True
+U000851,46,Moscow,mobile,price_sensitive,education,2025-11-09,False
+U000852,57,Other,mobile,loyal,retail,2026-01-13,False
+U000853,55,Moscow,mobile,loyal,finance,2025-11-15,True
+U000854,42,Yekaterinburg,mobile,loyal,retail,2026-08-06,True
+U000855,34,Saint Petersburg,mobile,price_sensitive,finance,2026-07-19,True
+U000856,37,Novosibirsk,mobile,price_sensitive,travel,2025-12-26,False
+U000857,39,Yekaterinburg,desktop,active,retail,2026-08-03,True
+U000858,29,Yekaterinburg,mobile,active,travel,2026-10-11,True
+U000859,51,Other,desktop,active,education,2026-03-02,True
+U000860,29,Moscow,mobile,loyal,retail,2026-01-13,True
+U000861,52,Other,mobile,loyal,education,2025-11-13,True
+U000862,57,Moscow,mobile,new,travel,2025-11-28,True
+U000863,68,Saint Petersburg,mobile,new,electronics,2026-09-18,True
+U000864,24,Other,mobile,price_sensitive,travel,2026-01-23,True
+U000865,58,Kazan,desktop,price_sensitive,finance,2025-12-28,True
+U000866,22,Kazan,mobile,price_sensitive,retail,2026-02-19,True
+U000867,35,Moscow,mobile,active,electronics,2026-01-06,True
+U000868,27,Saint Petersburg,mobile,loyal,education,2025-12-30,True
+U000869,26,Saint Petersburg,mobile,loyal,electronics,2026-05-22,True
+U000870,27,Yekaterinburg,mobile,active,electronics,2026-10-17,True
+U000871,20,Saint Petersburg,mobile,new,electronics,2026-05-18,True
+U000872,61,Saint Petersburg,mobile,price_sensitive,travel,2026-08-19,True
+U000873,21,Saint Petersburg,mobile,new,retail,2026-09-20,True
+U000874,39,Moscow,mobile,active,electronics,2026-09-16,True
+U000875,55,Saint Petersburg,tablet,loyal,education,2026-02-20,True
+U000876,70,Moscow,mobile,loyal,finance,2026-05-01,True
+U000877,63,Other,mobile,active,education,2026-04-18,False
+U000878,25,Kazan,tablet,loyal,education,2026-02-02,True
+U000879,70,Moscow,mobile,new,finance,2026-04-15,True
+U000880,52,Kazan,mobile,loyal,electronics,2026-03-16,True
+U000881,27,Other,desktop,new,food,2026-09-30,True
+U000882,41,Moscow,desktop,loyal,travel,2025-12-26,True
+U000883,66,Moscow,desktop,loyal,food,2026-05-21,True
+U000884,38,Moscow,mobile,new,education,2026-09-05,True
+U000885,27,Moscow,tablet,active,electronics,2026-01-08,True
+U000886,64,Novosibirsk,mobile,loyal,education,2026-02-06,True
+U000887,68,Other,tablet,new,food,2026-10-12,True
+U000888,69,Moscow,desktop,new,food,2026-08-22,False
+U000889,68,Novosibirsk,desktop,active,education,2026-10-26,True
+U000890,64,Moscow,mobile,price_sensitive,finance,2026-07-25,True
+U000891,42,Yekaterinburg,mobile,active,retail,2026-09-25,True
+U000892,28,Novosibirsk,mobile,active,retail,2026-02-15,True
+U000893,50,Saint Petersburg,mobile,price_sensitive,finance,2026-04-24,True
+U000894,29,Moscow,mobile,active,food,2025-11-09,True
+U000895,43,Yekaterinburg,desktop,active,electronics,2026-02-01,True
+U000896,52,Other,mobile,active,travel,2026-03-23,True
+U000897,68,Moscow,mobile,active,retail,2026-04-29,True
+U000898,33,Moscow,mobile,active,food,2026-10-12,True
+U000899,31,Moscow,mobile,loyal,travel,2026-10-06,True
+U000900,56,Yekaterinburg,mobile,new,food,2026-03-21,True
+U000901,18,Yekaterinburg,mobile,loyal,retail,2026-10-30,True
+U000902,48,Novosibirsk,desktop,new,finance,2026-10-16,True
+U000903,57,Novosibirsk,desktop,active,retail,2026-08-13,True
+U000904,47,Other,mobile,new,finance,2025-12-14,True
+U000905,38,Novosibirsk,mobile,active,education,2026-05-17,True
+U000906,61,Moscow,mobile,loyal,travel,2026-02-15,True
+U000907,37,Yekaterinburg,desktop,active,travel,2026-06-04,True
+U000908,55,Moscow,desktop,new,finance,2026-08-29,True
+U000909,42,Saint Petersburg,mobile,active,finance,2026-06-18,True
+U000910,19,Other,desktop,loyal,food,2026-09-28,True
+U000911,46,Kazan,mobile,active,education,2026-01-24,True
+U000912,20,Other,mobile,loyal,food,2026-08-26,False
+U000913,67,Saint Petersburg,desktop,active,food,2026-06-16,True
+U000914,49,Yekaterinburg,mobile,new,travel,2025-11-09,False
+U000915,37,Yekaterinburg,mobile,loyal,retail,2026-03-30,True
+U000916,43,Moscow,mobile,active,food,2026-05-18,True
+U000917,50,Moscow,mobile,new,food,2026-04-17,True
+U000918,31,Yekaterinburg,mobile,price_sensitive,electronics,2026-01-19,True
+U000919,33,Moscow,mobile,new,retail,2026-07-31,True
+U000920,40,Other,mobile,active,food,2026-03-14,True
+U000921,31,Moscow,mobile,active,education,2025-12-18,False
+U000922,58,Moscow,desktop,active,finance,2026-04-06,True
+U000923,23,Novosibirsk,mobile,loyal,retail,2026-05-22,False
+U000924,61,Moscow,desktop,new,food,2026-09-09,True
+U000925,36,Other,mobile,price_sensitive,finance,2026-08-02,True
+U000926,47,Novosibirsk,mobile,loyal,food,2025-11-21,True
+U000927,26,Moscow,mobile,price_sensitive,food,2026-04-17,True
+U000928,38,Kazan,desktop,loyal,finance,2026-07-14,False
+U000929,57,Kazan,mobile,price_sensitive,retail,2026-06-01,True
+U000930,32,Novosibirsk,desktop,active,electronics,2026-04-04,False
+U000931,25,Other,mobile,active,travel,2026-04-19,False
+U000932,45,Kazan,mobile,active,education,2026-02-19,True
+U000933,26,Yekaterinburg,mobile,loyal,travel,2026-07-30,True
+U000934,34,Saint Petersburg,mobile,active,finance,2026-03-09,True
+U000935,41,Kazan,mobile,loyal,education,2026-05-23,True
+U000936,47,Other,mobile,new,food,2025-11-23,True
+U000937,51,Yekaterinburg,mobile,loyal,electronics,2026-09-04,True
+U000938,53,Kazan,mobile,new,education,2026-09-07,True
+U000939,62,Saint Petersburg,mobile,price_sensitive,food,2026-05-16,True
+U000940,21,Novosibirsk,mobile,new,education,2026-04-29,True
+U000941,37,Other,mobile,new,food,2026-02-22,True
+U000942,18,Moscow,mobile,loyal,travel,2026-06-06,True
+U000943,18,Moscow,mobile,loyal,retail,2025-12-03,True
+U000944,29,Yekaterinburg,mobile,loyal,electronics,2026-05-12,True
+U000945,49,Yekaterinburg,mobile,price_sensitive,food,2026-09-14,True
+U000946,65,Yekaterinburg,desktop,active,education,2026-09-18,True
+U000947,58,Moscow,mobile,loyal,food,2025-11-11,True
+U000948,52,Saint Petersburg,mobile,active,electronics,2026-09-13,True
+U000949,59,Yekaterinburg,desktop,active,electronics,2025-11-20,True
+U000950,27,Yekaterinburg,mobile,active,retail,2026-07-22,True
+U000951,62,Kazan,mobile,new,retail,2026-09-27,True
+U000952,65,Novosibirsk,tablet,active,retail,2026-07-13,True
+U000953,23,Kazan,desktop,loyal,education,2026-03-22,True
+U000954,42,Novosibirsk,desktop,new,food,2026-05-29,True
+U000955,61,Kazan,mobile,price_sensitive,finance,2026-01-19,True
+U000956,43,Yekaterinburg,mobile,active,travel,2026-03-23,True
+U000957,62,Kazan,tablet,new,travel,2026-06-08,True
+U000958,67,Moscow,desktop,loyal,finance,2026-03-14,True
+U000959,43,Moscow,mobile,new,travel,2025-11-12,True
+U000960,21,Yekaterinburg,mobile,new,travel,2026-06-04,True
+U000961,36,Other,mobile,loyal,food,2026-09-06,True
+U000962,29,Kazan,mobile,new,food,2026-06-05,True
+U000963,43,Moscow,mobile,new,retail,2025-12-30,True
+U000964,49,Yekaterinburg,mobile,loyal,travel,2026-08-13,True
+U000965,42,Moscow,mobile,new,education,2025-11-20,True
+U000966,28,Novosibirsk,mobile,loyal,education,2026-03-31,True
+U000967,33,Other,mobile,loyal,food,2026-03-27,True
+U000968,54,Yekaterinburg,mobile,new,food,2026-07-08,True
+U000969,19,Yekaterinburg,mobile,active,retail,2025-11-30,True
+U000970,29,Saint Petersburg,mobile,new,education,2026-10-18,True
+U000971,65,Saint Petersburg,tablet,loyal,food,2026-07-15,True
+U000972,23,Other,mobile,new,education,2026-06-01,True
+U000973,39,Novosibirsk,mobile,price_sensitive,education,2026-05-11,True
+U000974,28,Yekaterinburg,mobile,new,finance,2026-05-12,True
+U000975,23,Saint Petersburg,mobile,loyal,retail,2026-09-08,True
+U000976,40,Moscow,mobile,new,electronics,2026-08-10,True
+U000977,45,Moscow,mobile,new,travel,2026-09-27,True
+U000978,27,Moscow,mobile,active,retail,2026-04-06,True
+U000979,22,Saint Petersburg,mobile,active,finance,2026-06-26,True
+U000980,25,Other,mobile,price_sensitive,education,2026-04-09,True
+U000981,52,Yekaterinburg,mobile,new,travel,2026-03-31,True
+U000982,63,Moscow,mobile,new,finance,2026-02-18,True
+U000983,27,Moscow,mobile,active,electronics,2026-04-15,True
+U000984,34,Saint Petersburg,mobile,active,electronics,2026-03-10,True
+U000985,36,Novosibirsk,mobile,price_sensitive,finance,2026-04-01,True
+U000986,37,Saint Petersburg,mobile,price_sensitive,education,2026-03-08,True
+U000987,30,Novosibirsk,mobile,price_sensitive,electronics,2026-03-21,True
+U000988,20,Novosibirsk,mobile,new,retail,2026-07-08,True
+U000989,45,Moscow,tablet,active,finance,2026-08-03,True
+U000990,36,Kazan,tablet,loyal,education,2026-01-18,True
+U000991,36,Other,tablet,active,retail,2026-06-29,True
+U000992,32,Saint Petersburg,mobile,loyal,retail,2026-04-15,True
+U000993,67,Moscow,mobile,active,electronics,2026-08-21,True
+U000994,50,Other,mobile,active,travel,2026-05-27,True
+U000995,40,Other,mobile,price_sensitive,finance,2026-04-22,True
+U000996,28,Yekaterinburg,mobile,active,travel,2026-03-18,True
+U000997,60,Yekaterinburg,mobile,price_sensitive,finance,2026-04-23,True
+U000998,65,Moscow,mobile,active,travel,2026-06-22,True
+U000999,19,Novosibirsk,mobile,new,finance,2025-11-15,True
+U001000,67,Yekaterinburg,mobile,active,electronics,2026-04-28,True
+U001001,55,Moscow,desktop,new,food,2026-01-10,True
+U001002,23,Kazan,mobile,active,education,2026-02-05,True
+U001003,57,Other,desktop,new,retail,2026-04-11,True
+U001004,23,Other,mobile,loyal,finance,2025-12-13,True
+U001005,20,Moscow,mobile,price_sensitive,finance,2026-09-15,True
+U001006,24,Moscow,mobile,active,electronics,2025-11-30,True
+U001007,42,Other,mobile,new,electronics,2025-12-26,True
+U001008,50,Other,mobile,active,education,2026-05-01,True
+U001009,39,Yekaterinburg,mobile,loyal,education,2026-02-07,True
+U001010,24,Kazan,mobile,active,food,2026-04-25,True
+U001011,28,Saint Petersburg,mobile,new,finance,2026-07-26,True
+U001012,63,Saint Petersburg,mobile,active,retail,2026-01-13,False
+U001013,69,Moscow,desktop,active,education,2026-08-03,True
+U001014,57,Moscow,mobile,active,education,2026-07-09,True
+U001015,23,Moscow,mobile,new,finance,2026-04-25,True
+U001016,61,Other,mobile,price_sensitive,retail,2025-12-31,True
+U001017,54,Moscow,mobile,new,food,2026-06-14,True
+U001018,45,Moscow,mobile,new,electronics,2026-05-05,True
+U001019,25,Yekaterinburg,mobile,new,education,2026-10-16,False
+U001020,70,Moscow,desktop,active,electronics,2026-09-19,True
+U001021,41,Moscow,mobile,active,food,2026-10-11,True
+U001022,20,Yekaterinburg,mobile,active,food,2026-10-05,True
+U001023,29,Saint Petersburg,mobile,active,retail,2025-12-19,True
+U001024,39,Kazan,desktop,loyal,retail,2025-12-29,False
+U001025,21,Other,desktop,active,food,2026-01-05,True
+U001026,35,Moscow,desktop,price_sensitive,finance,2026-10-11,True
+U001027,42,Other,mobile,active,finance,2026-10-03,True
+U001028,68,Other,mobile,new,food,2026-07-21,True
+U001029,22,Other,mobile,price_sensitive,finance,2026-04-09,True
+U001030,48,Kazan,desktop,loyal,retail,2026-07-02,True
+U001031,66,Kazan,mobile,active,retail,2026-05-07,True
+U001032,60,Kazan,mobile,loyal,travel,2026-08-30,True
+U001033,67,Kazan,mobile,active,electronics,2026-02-07,True
+U001034,27,Moscow,mobile,active,food,2026-07-09,True
+U001035,60,Other,mobile,loyal,education,2026-10-07,True
+U001036,69,Yekaterinburg,mobile,loyal,electronics,2026-02-03,False
+U001037,35,Novosibirsk,mobile,active,food,2025-12-07,True
+U001038,44,Saint Petersburg,desktop,active,finance,2026-10-26,True
+U001039,46,Moscow,mobile,active,travel,2026-05-26,True
+U001040,44,Yekaterinburg,desktop,new,finance,2026-01-03,True
+U001041,33,Yekaterinburg,mobile,price_sensitive,retail,2026-02-16,True
+U001042,69,Saint Petersburg,desktop,active,education,2025-12-24,True
+U001043,68,Saint Petersburg,mobile,active,finance,2026-06-02,True
+U001044,38,Moscow,desktop,active,travel,2026-06-18,True
+U001045,60,Yekaterinburg,mobile,active,travel,2026-02-15,True
+U001046,39,Saint Petersburg,mobile,active,retail,2026-09-06,True
+U001047,60,Other,mobile,price_sensitive,education,2026-08-05,True
+U001048,48,Moscow,mobile,loyal,finance,2026-03-27,True
+U001049,42,Saint Petersburg,mobile,loyal,retail,2026-03-02,True
+U001050,24,Moscow,desktop,active,travel,2026-09-18,True
+U001051,52,Yekaterinburg,desktop,active,retail,2026-04-29,True
+U001052,35,Yekaterinburg,mobile,new,education,2026-06-21,True
+U001053,29,Kazan,mobile,active,finance,2026-05-02,True
+U001054,28,Other,mobile,new,finance,2025-11-17,True
+U001055,70,Moscow,desktop,loyal,finance,2026-10-04,True
+U001056,23,Kazan,desktop,price_sensitive,retail,2025-11-03,True
+U001057,60,Moscow,mobile,active,retail,2026-05-21,True
+U001058,63,Moscow,tablet,active,electronics,2026-01-23,True
+U001059,19,Saint Petersburg,mobile,loyal,finance,2026-05-30,False
+U001060,49,Moscow,desktop,new,retail,2026-07-10,True
+U001061,48,Kazan,tablet,price_sensitive,finance,2026-01-24,True
+U001062,37,Kazan,desktop,active,finance,2026-02-23,True
+U001063,53,Novosibirsk,mobile,new,travel,2026-09-09,True
+U001064,39,Yekaterinburg,mobile,new,education,2026-02-17,True
+U001065,41,Kazan,mobile,price_sensitive,finance,2026-01-30,True
+U001066,40,Saint Petersburg,desktop,active,food,2026-06-12,True
+U001067,60,Moscow,mobile,loyal,food,2025-11-29,True
+U001068,51,Moscow,mobile,new,retail,2026-03-12,True
+U001069,38,Kazan,desktop,new,electronics,2026-07-02,False
+U001070,67,Other,mobile,price_sensitive,travel,2026-10-28,True
+U001071,60,Moscow,mobile,new,electronics,2026-02-28,True
+U001072,67,Yekaterinburg,mobile,new,finance,2026-08-16,True
+U001073,56,Novosibirsk,mobile,active,travel,2026-01-29,True
+U001074,38,Other,mobile,price_sensitive,retail,2026-04-23,True
+U001075,58,Yekaterinburg,mobile,active,education,2026-05-15,False
+U001076,35,Kazan,mobile,new,electronics,2026-09-02,True
+U001077,32,Kazan,mobile,price_sensitive,retail,2026-02-15,True
+U001078,41,Other,mobile,loyal,electronics,2026-09-01,True
+U001079,69,Moscow,mobile,price_sensitive,education,2026-06-01,True
+U001080,48,Other,mobile,loyal,food,2025-12-31,True
+U001081,38,Moscow,mobile,loyal,finance,2025-11-30,False
+U001082,42,Other,mobile,active,education,2025-11-05,True
+U001083,33,Moscow,desktop,active,finance,2025-11-17,True
+U001084,52,Moscow,mobile,loyal,finance,2026-04-12,True
+U001085,36,Moscow,mobile,loyal,retail,2026-08-20,True
+U001086,47,Saint Petersburg,desktop,price_sensitive,education,2025-12-30,True
+U001087,37,Saint Petersburg,mobile,active,food,2026-01-13,True
+U001088,34,Moscow,mobile,active,electronics,2025-11-05,True
+U001089,69,Saint Petersburg,mobile,active,food,2026-03-09,True
+U001090,36,Saint Petersburg,mobile,active,finance,2026-09-10,True
+U001091,21,Novosibirsk,mobile,active,retail,2026-05-01,True
+U001092,38,Other,desktop,loyal,education,2026-05-21,True
+U001093,46,Kazan,desktop,active,education,2025-12-29,True
+U001094,23,Moscow,mobile,new,retail,2026-06-11,True
+U001095,34,Moscow,mobile,active,retail,2026-07-04,True
+U001096,26,Other,mobile,loyal,electronics,2026-10-02,True
+U001097,44,Moscow,mobile,price_sensitive,retail,2025-12-31,True
+U001098,56,Saint Petersburg,mobile,active,food,2026-01-30,True
+U001099,69,Other,mobile,active,education,2026-10-16,True
+U001100,38,Other,desktop,active,finance,2026-05-27,True
+U001101,63,Saint Petersburg,mobile,active,finance,2026-05-10,True
+U001102,29,Kazan,mobile,new,education,2026-05-14,True
+U001103,59,Saint Petersburg,mobile,price_sensitive,travel,2025-12-01,True
+U001104,47,Novosibirsk,mobile,price_sensitive,finance,2026-09-07,True
+U001105,58,Moscow,desktop,active,retail,2026-07-12,True
+U001106,58,Moscow,mobile,active,education,2026-08-27,True
+U001107,46,Kazan,desktop,new,education,2026-08-04,True
+U001108,31,Moscow,desktop,active,retail,2025-12-05,True
+U001109,45,Kazan,desktop,active,food,2025-11-23,True
+U001110,61,Saint Petersburg,mobile,loyal,retail,2026-10-15,True
+U001111,69,Other,mobile,new,retail,2026-03-15,True
+U001112,67,Novosibirsk,desktop,loyal,travel,2026-08-08,True
+U001113,27,Yekaterinburg,desktop,active,travel,2026-08-22,True
+U001114,49,Novosibirsk,mobile,loyal,education,2026-07-17,True
+U001115,23,Moscow,desktop,loyal,food,2026-08-22,True
+U001116,53,Yekaterinburg,mobile,active,retail,2026-05-06,True
+U001117,70,Moscow,mobile,active,electronics,2025-11-03,True
+U001118,20,Other,desktop,loyal,education,2026-04-01,True
+U001119,52,Other,mobile,active,electronics,2026-02-10,True
+U001120,68,Other,mobile,new,finance,2026-05-05,True
+U001121,62,Other,tablet,active,retail,2026-10-26,True
+U001122,38,Other,desktop,active,travel,2026-10-01,True
+U001123,23,Moscow,desktop,loyal,travel,2026-07-26,True
+U001124,66,Other,mobile,active,travel,2026-08-04,True
+U001125,66,Yekaterinburg,tablet,new,retail,2025-12-30,True
+U001126,48,Saint Petersburg,mobile,active,retail,2025-12-28,True
+U001127,69,Yekaterinburg,mobile,loyal,electronics,2025-12-25,True
+U001128,18,Saint Petersburg,mobile,loyal,education,2026-03-13,True
+U001129,50,Moscow,desktop,new,electronics,2026-04-12,False
+U001130,20,Moscow,desktop,active,travel,2026-03-09,False
+U001131,67,Moscow,desktop,active,education,2026-06-05,True
+U001132,54,Yekaterinburg,mobile,new,food,2026-03-02,True
+U001133,66,Other,mobile,active,food,2026-01-15,True
+U001134,47,Kazan,mobile,new,electronics,2026-01-27,True
+U001135,22,Yekaterinburg,mobile,new,food,2026-03-22,True
+U001136,19,Saint Petersburg,mobile,loyal,electronics,2026-10-10,True
+U001137,35,Saint Petersburg,mobile,active,electronics,2026-02-10,True
+U001138,57,Moscow,desktop,loyal,electronics,2026-06-20,True
+U001139,26,Other,desktop,new,food,2026-02-03,True
+U001140,63,Moscow,desktop,active,education,2026-04-18,True
+U001141,30,Kazan,mobile,active,finance,2025-12-15,True
+U001142,44,Novosibirsk,mobile,loyal,food,2026-06-30,True
+U001143,28,Yekaterinburg,mobile,loyal,retail,2025-11-26,True
+U001144,42,Other,mobile,active,electronics,2025-12-28,True
+U001145,41,Moscow,mobile,loyal,education,2026-07-03,True
+U001146,18,Other,mobile,active,electronics,2026-05-09,True
+U001147,48,Novosibirsk,mobile,active,finance,2026-04-21,True
+U001148,59,Novosibirsk,mobile,new,electronics,2026-01-25,True
+U001149,67,Kazan,mobile,active,travel,2026-02-23,False
+U001150,35,Other,mobile,new,travel,2025-12-25,True
+U001151,64,Other,mobile,price_sensitive,finance,2026-06-19,True
+U001152,64,Saint Petersburg,mobile,active,electronics,2026-05-01,True
+U001153,70,Novosibirsk,mobile,active,finance,2026-05-28,False
+U001154,37,Novosibirsk,mobile,active,travel,2025-12-04,True
+U001155,63,Saint Petersburg,mobile,active,education,2026-07-12,False
+U001156,47,Other,mobile,new,food,2026-04-01,True
+U001157,21,Saint Petersburg,desktop,price_sensitive,travel,2026-09-18,True
+U001158,32,Yekaterinburg,mobile,loyal,education,2025-12-26,True
+U001159,53,Moscow,mobile,new,retail,2026-06-14,True
+U001160,26,Moscow,mobile,loyal,education,2026-06-30,True
+U001161,41,Other,mobile,active,travel,2026-04-02,False
+U001162,59,Saint Petersburg,mobile,new,food,2026-05-03,True
+U001163,25,Saint Petersburg,desktop,active,education,2025-12-27,True
+U001164,44,Moscow,mobile,new,electronics,2026-04-21,True
+U001165,29,Yekaterinburg,mobile,new,electronics,2026-04-26,True
+U001166,46,Novosibirsk,mobile,loyal,food,2026-09-23,False
+U001167,30,Other,mobile,active,finance,2026-10-24,True
+U001168,69,Moscow,mobile,price_sensitive,finance,2026-06-08,True
+U001169,22,Yekaterinburg,mobile,loyal,travel,2025-11-02,False
+U001170,69,Saint Petersburg,mobile,loyal,travel,2025-12-02,True
+U001171,59,Kazan,tablet,active,food,2026-03-17,True
+U001172,63,Saint Petersburg,desktop,price_sensitive,finance,2026-03-16,True
+U001173,63,Saint Petersburg,tablet,active,electronics,2026-06-11,True
+U001174,27,Saint Petersburg,mobile,active,retail,2026-08-28,True
+U001175,67,Yekaterinburg,desktop,active,retail,2026-10-28,True
+U001176,49,Yekaterinburg,mobile,price_sensitive,education,2026-06-30,True
+U001177,68,Saint Petersburg,mobile,new,education,2026-07-08,True
+U001178,64,Novosibirsk,tablet,active,education,2026-08-23,True
+U001179,48,Novosibirsk,mobile,loyal,finance,2026-07-29,True
+U001180,37,Saint Petersburg,desktop,active,electronics,2026-10-22,True
+U001181,24,Novosibirsk,desktop,price_sensitive,food,2026-03-24,True
+U001182,23,Other,mobile,active,finance,2025-11-28,True
+U001183,38,Moscow,mobile,new,food,2026-02-22,True
+U001184,60,Yekaterinburg,mobile,active,food,2026-05-21,True
+U001185,44,Moscow,desktop,active,travel,2026-06-01,True
+U001186,43,Novosibirsk,desktop,new,travel,2026-07-12,True
+U001187,30,Moscow,mobile,new,finance,2026-09-10,True
+U001188,47,Kazan,mobile,new,food,2026-03-28,True
+U001189,51,Moscow,mobile,loyal,education,2026-04-08,True
+U001190,70,Yekaterinburg,mobile,price_sensitive,education,2026-10-29,True
+U001191,56,Other,mobile,active,food,2026-06-02,True
+U001192,50,Saint Petersburg,desktop,new,travel,2026-07-22,True
+U001193,66,Other,mobile,active,food,2026-08-31,True
+U001194,40,Other,desktop,price_sensitive,finance,2026-02-18,True
+U001195,67,Other,mobile,loyal,education,2026-04-23,True
+U001196,37,Moscow,mobile,active,finance,2026-03-15,True
+U001197,24,Novosibirsk,mobile,new,travel,2026-02-14,False
+U001198,40,Moscow,desktop,price_sensitive,retail,2025-11-08,True
+U001199,24,Saint Petersburg,mobile,price_sensitive,retail,2026-01-12,True
+U001200,24,Other,mobile,new,travel,2026-03-20,True
+U001201,64,Kazan,mobile,loyal,electronics,2025-12-16,True
+U001202,60,Yekaterinburg,desktop,new,retail,2026-05-11,True
+U001203,29,Saint Petersburg,mobile,new,education,2025-11-07,True
+U001204,62,Novosibirsk,mobile,loyal,retail,2026-01-27,True
+U001205,21,Kazan,desktop,active,education,2026-03-09,True
+U001206,33,Saint Petersburg,desktop,active,finance,2025-12-07,True
+U001207,55,Other,mobile,price_sensitive,travel,2026-04-27,True
+U001208,34,Moscow,mobile,loyal,retail,2026-02-11,True
+U001209,56,Moscow,mobile,new,food,2026-07-20,True
+U001210,64,Kazan,mobile,active,food,2025-11-15,False
+U001211,21,Other,mobile,loyal,retail,2026-03-19,True
+U001212,19,Moscow,mobile,active,retail,2026-01-20,True
+U001213,67,Moscow,mobile,price_sensitive,electronics,2026-05-17,True
+U001214,45,Moscow,mobile,loyal,education,2025-12-20,True
+U001215,44,Other,mobile,new,retail,2026-10-04,True
+U001216,42,Moscow,mobile,new,finance,2026-09-20,True
+U001217,40,Yekaterinburg,mobile,loyal,electronics,2026-04-30,True
+U001218,54,Other,mobile,price_sensitive,retail,2026-02-07,True
+U001219,48,Moscow,tablet,new,finance,2026-01-10,True
+U001220,26,Yekaterinburg,mobile,new,retail,2026-05-24,True
+U001221,51,Yekaterinburg,mobile,loyal,travel,2026-03-09,True
+U001222,53,Novosibirsk,mobile,new,food,2026-04-13,True
+U001223,24,Saint Petersburg,mobile,new,travel,2025-11-16,True
+U001224,37,Saint Petersburg,mobile,price_sensitive,finance,2026-03-07,True
+U001225,59,Moscow,mobile,loyal,travel,2026-06-02,True
+U001226,50,Novosibirsk,desktop,price_sensitive,electronics,2025-11-12,True
+U001227,25,Novosibirsk,mobile,loyal,retail,2026-09-22,True
+U001228,20,Moscow,mobile,active,retail,2025-11-07,False
+U001229,48,Saint Petersburg,mobile,price_sensitive,finance,2026-09-05,True
+U001230,42,Other,mobile,active,education,2026-07-19,True
+U001231,68,Moscow,tablet,active,food,2026-01-05,True
+U001232,45,Moscow,mobile,price_sensitive,retail,2026-02-06,True
+U001233,67,Yekaterinburg,desktop,loyal,finance,2025-11-12,False
+U001234,29,Saint Petersburg,desktop,price_sensitive,travel,2026-02-01,False
+U001235,41,Moscow,mobile,new,finance,2026-03-14,True
+U001236,25,Saint Petersburg,mobile,price_sensitive,education,2026-06-27,True
+U001237,48,Moscow,mobile,active,education,2026-10-30,False
+U001238,27,Yekaterinburg,desktop,loyal,finance,2026-09-16,False
+U001239,44,Kazan,mobile,price_sensitive,retail,2026-07-15,True
+U001240,36,Yekaterinburg,mobile,active,finance,2026-10-17,True
+U001241,27,Moscow,desktop,loyal,electronics,2026-04-30,True
+U001242,23,Other,desktop,loyal,food,2026-01-22,False
+U001243,45,Moscow,mobile,loyal,travel,2025-11-15,True
+U001244,68,Novosibirsk,mobile,price_sensitive,finance,2026-05-06,True
+U001245,28,Saint Petersburg,desktop,loyal,finance,2025-12-17,True
+U001246,39,Novosibirsk,mobile,new,retail,2025-11-07,True
+U001247,29,Moscow,desktop,new,retail,2025-12-23,True
+U001248,60,Moscow,mobile,price_sensitive,travel,2026-05-15,True
+U001249,39,Yekaterinburg,mobile,price_sensitive,electronics,2026-07-05,True
+U001250,69,Moscow,desktop,price_sensitive,retail,2025-11-10,False
+U001251,30,Moscow,mobile,new,finance,2026-08-04,True
+U001252,22,Novosibirsk,mobile,active,education,2026-06-04,True
+U001253,48,Other,mobile,loyal,education,2026-10-05,True
+U001254,52,Moscow,mobile,loyal,electronics,2026-01-16,True
+U001255,70,Other,desktop,new,electronics,2026-03-09,True
+U001256,64,Novosibirsk,mobile,active,electronics,2026-10-01,True
+U001257,64,Other,mobile,new,travel,2026-08-12,True
+U001258,51,Kazan,mobile,active,finance,2026-04-12,True
+U001259,37,Kazan,tablet,active,travel,2026-04-18,True
+U001260,40,Yekaterinburg,mobile,new,food,2026-01-13,True
+U001261,25,Kazan,tablet,new,electronics,2026-07-27,False
+U001262,40,Other,desktop,price_sensitive,food,2025-11-29,True
+U001263,37,Moscow,mobile,loyal,electronics,2026-05-23,True
+U001264,19,Saint Petersburg,desktop,price_sensitive,retail,2026-01-05,True
+U001265,28,Moscow,mobile,active,electronics,2026-08-06,True
+U001266,46,Other,mobile,active,education,2026-10-18,True
+U001267,37,Saint Petersburg,mobile,active,electronics,2026-10-11,True
+U001268,70,Kazan,desktop,active,electronics,2026-06-18,True
+U001269,43,Other,desktop,active,finance,2025-11-19,True
+U001270,68,Other,desktop,loyal,food,2026-10-14,True
+U001271,53,Moscow,tablet,loyal,travel,2026-06-19,True
+U001272,20,Novosibirsk,mobile,price_sensitive,finance,2026-09-22,True
+U001273,28,Other,desktop,active,travel,2025-11-26,False
+U001274,55,Moscow,desktop,active,retail,2026-02-28,True
+U001275,46,Novosibirsk,mobile,active,education,2026-01-27,True
+U001276,33,Saint Petersburg,mobile,new,food,2026-02-14,True
+U001277,45,Kazan,mobile,loyal,finance,2026-03-06,True
+U001278,65,Yekaterinburg,desktop,active,food,2026-01-23,True
+U001279,38,Moscow,mobile,loyal,retail,2026-10-29,False
+U001280,20,Moscow,desktop,new,travel,2025-12-20,True
+U001281,34,Moscow,mobile,price_sensitive,electronics,2026-02-04,True
+U001282,67,Moscow,mobile,price_sensitive,retail,2026-02-04,True
+U001283,58,Kazan,mobile,active,food,2026-06-10,True
+U001284,62,Saint Petersburg,mobile,price_sensitive,food,2026-01-13,True
+U001285,66,Moscow,desktop,active,electronics,2026-06-15,True
+U001286,24,Kazan,mobile,loyal,finance,2026-10-14,True
+U001287,32,Kazan,desktop,price_sensitive,food,2025-12-05,True
+U001288,21,Yekaterinburg,mobile,loyal,travel,2026-08-07,True
+U001289,18,Other,tablet,loyal,food,2026-09-24,True
+U001290,62,Saint Petersburg,mobile,active,electronics,2026-03-19,True
+U001291,67,Other,mobile,loyal,retail,2026-08-07,True
+U001292,26,Moscow,mobile,loyal,retail,2025-12-23,True
+U001293,56,Novosibirsk,mobile,new,retail,2026-05-23,True
+U001294,46,Other,mobile,new,retail,2026-10-30,True
+U001295,21,Other,desktop,loyal,finance,2025-11-19,False
+U001296,66,Yekaterinburg,mobile,loyal,retail,2026-04-27,True
+U001297,64,Kazan,mobile,active,education,2026-07-28,True
+U001298,48,Saint Petersburg,mobile,price_sensitive,education,2026-02-27,False
+U001299,55,Kazan,mobile,loyal,finance,2026-04-21,True
+U001300,39,Novosibirsk,mobile,active,finance,2026-10-21,True
+U001301,60,Other,mobile,active,food,2026-01-28,True
+U001302,41,Yekaterinburg,desktop,active,electronics,2026-06-07,True
+U001303,70,Moscow,tablet,loyal,electronics,2026-02-19,True
+U001304,21,Yekaterinburg,mobile,active,education,2025-12-09,True
+U001305,27,Moscow,mobile,active,electronics,2026-03-23,False
+U001306,69,Moscow,mobile,loyal,food,2026-03-01,True
+U001307,33,Saint Petersburg,mobile,loyal,electronics,2026-07-31,True
+U001308,34,Novosibirsk,mobile,loyal,electronics,2026-08-06,True
+U001309,59,Moscow,desktop,new,finance,2026-06-02,True
+U001310,28,Moscow,mobile,loyal,electronics,2025-12-25,True
+U001311,45,Moscow,mobile,active,education,2026-04-24,True
+U001312,33,Other,desktop,new,travel,2026-06-27,True
+U001313,28,Kazan,mobile,loyal,retail,2026-01-21,True
+U001314,69,Moscow,desktop,loyal,electronics,2025-12-25,True
+U001315,28,Moscow,mobile,active,food,2025-12-07,False
+U001316,22,Yekaterinburg,mobile,loyal,education,2026-07-15,True
+U001317,53,Moscow,desktop,active,electronics,2026-02-15,True
+U001318,63,Yekaterinburg,desktop,new,food,2026-03-31,True
+U001319,24,Saint Petersburg,desktop,active,finance,2026-05-21,True
+U001320,55,Other,mobile,active,travel,2026-06-09,False
+U001321,46,Moscow,desktop,loyal,travel,2026-09-20,True
+U001322,61,Kazan,mobile,loyal,finance,2026-07-23,True
+U001323,24,Moscow,mobile,loyal,food,2026-04-14,True
+U001324,69,Other,mobile,new,education,2025-12-13,True
+U001325,50,Other,mobile,active,finance,2025-12-20,False
+U001326,62,Novosibirsk,mobile,new,retail,2026-08-24,True
+U001327,37,Saint Petersburg,mobile,loyal,food,2026-02-26,True
+U001328,67,Moscow,desktop,active,education,2026-10-01,True
+U001329,51,Novosibirsk,desktop,active,education,2026-02-28,False
+U001330,24,Novosibirsk,desktop,loyal,finance,2026-06-29,False
+U001331,66,Moscow,mobile,loyal,food,2026-05-21,True
+U001332,60,Saint Petersburg,desktop,active,food,2026-02-12,True
+U001333,33,Saint Petersburg,mobile,active,food,2026-05-30,True
+U001334,46,Other,mobile,loyal,food,2026-01-11,True
+U001335,38,Kazan,desktop,active,education,2026-04-20,True
+U001336,46,Kazan,mobile,new,travel,2025-11-02,True
+U001337,69,Kazan,mobile,price_sensitive,retail,2026-03-13,False
+U001338,65,Moscow,mobile,active,finance,2026-07-16,True
+U001339,29,Saint Petersburg,mobile,active,education,2026-01-22,True
+U001340,69,Moscow,desktop,new,education,2026-06-05,True
+U001341,41,Novosibirsk,mobile,active,retail,2026-04-20,True
+U001342,55,Saint Petersburg,mobile,active,travel,2026-09-12,True
+U001343,58,Saint Petersburg,mobile,active,finance,2026-09-18,True
+U001344,43,Moscow,mobile,active,finance,2026-04-05,False
+U001345,42,Moscow,desktop,active,electronics,2026-08-25,True
+U001346,42,Yekaterinburg,desktop,price_sensitive,electronics,2025-11-02,True
+U001347,63,Moscow,desktop,price_sensitive,travel,2025-12-24,True
+U001348,38,Moscow,desktop,new,travel,2026-02-18,True
+U001349,32,Novosibirsk,mobile,new,electronics,2026-02-06,True
+U001350,37,Saint Petersburg,desktop,loyal,food,2026-03-29,False
+U001351,28,Saint Petersburg,mobile,price_sensitive,retail,2026-10-10,True
+U001352,38,Saint Petersburg,mobile,price_sensitive,retail,2026-06-11,True
+U001353,24,Novosibirsk,mobile,new,travel,2026-05-04,True
+U001354,22,Saint Petersburg,mobile,active,travel,2025-12-02,True
+U001355,56,Novosibirsk,desktop,new,education,2026-08-13,True
+U001356,22,Other,mobile,loyal,education,2026-05-04,True
+U001357,48,Kazan,tablet,active,electronics,2026-06-28,True
+U001358,59,Saint Petersburg,mobile,active,retail,2026-09-13,True
+U001359,56,Novosibirsk,mobile,active,retail,2026-09-24,True
+U001360,41,Saint Petersburg,desktop,active,travel,2026-06-21,True
+U001361,28,Saint Petersburg,mobile,active,electronics,2026-10-01,True
+U001362,67,Yekaterinburg,mobile,new,electronics,2026-10-07,True
+U001363,62,Saint Petersburg,mobile,loyal,retail,2026-06-26,False
+U001364,50,Moscow,tablet,loyal,education,2026-08-19,True
+U001365,22,Saint Petersburg,desktop,loyal,travel,2026-04-13,True
+U001366,19,Moscow,mobile,active,electronics,2026-10-25,False
+U001367,34,Saint Petersburg,mobile,loyal,retail,2026-07-14,True
+U001368,26,Yekaterinburg,mobile,loyal,food,2026-05-20,True
+U001369,63,Other,mobile,new,electronics,2025-11-15,True
+U001370,28,Moscow,mobile,new,finance,2026-03-15,True
+U001371,32,Kazan,mobile,loyal,finance,2025-12-15,True
+U001372,69,Saint Petersburg,mobile,active,travel,2026-06-29,True
+U001373,61,Moscow,mobile,new,retail,2026-05-21,True
+U001374,29,Moscow,mobile,new,education,2026-05-31,True
+U001375,38,Moscow,mobile,new,food,2025-12-12,False
+U001376,45,Moscow,mobile,active,education,2025-11-16,True
+U001377,53,Moscow,desktop,active,travel,2025-11-15,True
+U001378,67,Saint Petersburg,mobile,new,electronics,2026-01-31,True
+U001379,64,Yekaterinburg,desktop,loyal,travel,2026-05-01,True
+U001380,69,Moscow,mobile,active,travel,2026-04-18,True
+U001381,20,Moscow,mobile,active,electronics,2025-11-09,True
+U001382,30,Moscow,mobile,active,travel,2026-07-20,True
+U001383,47,Yekaterinburg,mobile,loyal,food,2026-06-27,True
+U001384,20,Saint Petersburg,mobile,price_sensitive,retail,2025-12-09,True
+U001385,36,Yekaterinburg,desktop,active,finance,2026-06-13,True
+U001386,26,Moscow,desktop,new,education,2026-08-07,True
+U001387,67,Moscow,mobile,active,education,2026-04-10,True
+U001388,21,Other,mobile,new,food,2026-07-05,True
+U001389,25,Moscow,desktop,loyal,travel,2025-12-11,True
+U001390,28,Moscow,mobile,new,travel,2025-12-05,True
+U001391,25,Moscow,mobile,price_sensitive,retail,2026-07-12,True
+U001392,48,Other,desktop,active,finance,2026-04-22,True
+U001393,37,Kazan,mobile,active,food,2025-11-07,True
+U001394,66,Kazan,mobile,loyal,travel,2026-02-03,True
+U001395,31,Other,mobile,new,travel,2026-08-14,True
+U001396,46,Moscow,mobile,loyal,retail,2026-03-30,True
+U001397,52,Other,mobile,new,travel,2026-03-20,True
+U001398,51,Moscow,desktop,loyal,food,2026-03-08,True
+U001399,60,Kazan,mobile,active,electronics,2026-10-22,True
+U001400,28,Saint Petersburg,desktop,new,electronics,2026-07-15,True
+U001401,44,Saint Petersburg,desktop,loyal,education,2025-12-24,True
+U001402,60,Other,desktop,new,finance,2026-08-05,True
+U001403,63,Moscow,mobile,new,finance,2026-07-14,True
+U001404,50,Other,mobile,loyal,electronics,2026-07-06,True
+U001405,52,Saint Petersburg,mobile,active,travel,2026-08-28,True
+U001406,63,Kazan,mobile,price_sensitive,education,2026-09-05,False
+U001407,51,Other,desktop,loyal,retail,2026-06-27,True
+U001408,68,Moscow,mobile,loyal,retail,2025-12-17,True
+U001409,24,Other,desktop,active,travel,2026-10-31,True
+U001410,36,Yekaterinburg,mobile,new,travel,2026-07-20,True
+U001411,23,Kazan,mobile,price_sensitive,education,2026-10-09,True
+U001412,22,Moscow,mobile,new,travel,2026-04-10,True
+U001413,43,Yekaterinburg,desktop,active,travel,2026-08-01,True
+U001414,29,Kazan,mobile,active,finance,2026-01-16,True
+U001415,39,Saint Petersburg,mobile,active,travel,2026-04-02,True
+U001416,41,Moscow,desktop,active,electronics,2026-01-19,True
+U001417,50,Moscow,mobile,loyal,electronics,2026-03-14,True
+U001418,68,Other,mobile,loyal,electronics,2026-05-25,False
+U001419,63,Moscow,mobile,price_sensitive,travel,2025-12-22,True
+U001420,38,Kazan,mobile,active,retail,2026-05-11,True
+U001421,35,Other,mobile,active,retail,2025-11-20,False
+U001422,58,Moscow,mobile,new,retail,2025-11-03,True
+U001423,24,Moscow,mobile,loyal,electronics,2026-03-31,True
+U001424,46,Kazan,mobile,active,education,2026-02-28,True
+U001425,40,Moscow,mobile,active,education,2026-07-30,True
+U001426,27,Yekaterinburg,mobile,new,finance,2026-01-08,True
+U001427,50,Kazan,mobile,loyal,retail,2026-03-01,True
+U001428,34,Yekaterinburg,mobile,loyal,electronics,2025-12-07,True
+U001429,27,Saint Petersburg,mobile,price_sensitive,retail,2026-07-26,True
+U001430,52,Kazan,mobile,new,electronics,2026-01-18,True
+U001431,27,Yekaterinburg,mobile,price_sensitive,travel,2026-05-13,True
+U001432,53,Moscow,desktop,active,education,2026-08-25,True
+U001433,26,Yekaterinburg,desktop,active,electronics,2026-08-30,True
+U001434,41,Other,mobile,active,food,2026-04-10,True
+U001435,60,Kazan,mobile,active,travel,2026-07-07,True
+U001436,30,Saint Petersburg,mobile,active,education,2026-09-24,False
+U001437,58,Saint Petersburg,desktop,active,electronics,2026-05-29,True
+U001438,56,Moscow,mobile,active,electronics,2026-03-08,True
+U001439,65,Moscow,mobile,loyal,travel,2026-07-07,True
+U001440,26,Moscow,mobile,loyal,travel,2025-11-18,True
+U001441,55,Other,mobile,loyal,education,2026-01-21,True
+U001442,67,Moscow,mobile,active,travel,2026-04-28,True
+U001443,58,Novosibirsk,desktop,new,retail,2025-11-25,True
+U001444,27,Moscow,desktop,loyal,travel,2026-05-27,False
+U001445,61,Moscow,mobile,new,travel,2026-09-11,True
+U001446,23,Saint Petersburg,mobile,active,travel,2026-10-18,True
+U001447,49,Saint Petersburg,mobile,new,retail,2025-11-24,True
+U001448,44,Novosibirsk,mobile,loyal,retail,2025-11-16,True
+U001449,46,Other,mobile,active,finance,2026-02-04,True
+U001450,45,Other,mobile,loyal,travel,2026-09-24,True
+U001451,19,Moscow,desktop,active,retail,2026-07-17,True
+U001452,44,Novosibirsk,tablet,active,travel,2026-10-17,False
+U001453,67,Moscow,mobile,active,finance,2026-10-13,True
+U001454,41,Other,mobile,new,retail,2026-08-03,True
+U001455,32,Yekaterinburg,mobile,active,finance,2026-04-06,True
+U001456,70,Saint Petersburg,mobile,loyal,finance,2026-10-08,True
+U001457,23,Moscow,mobile,active,retail,2025-11-07,True
+U001458,43,Moscow,mobile,new,food,2026-05-19,True
+U001459,45,Moscow,mobile,loyal,retail,2026-07-27,True
+U001460,43,Other,desktop,active,electronics,2026-04-27,False
+U001461,66,Novosibirsk,mobile,new,electronics,2026-01-17,True
+U001462,40,Other,mobile,new,food,2026-07-10,False
+U001463,69,Moscow,mobile,active,electronics,2026-10-14,True
+U001464,21,Yekaterinburg,tablet,active,electronics,2026-10-13,True
+U001465,56,Moscow,mobile,loyal,food,2025-12-25,True
+U001466,49,Yekaterinburg,mobile,active,education,2026-09-21,True
+U001467,30,Saint Petersburg,mobile,loyal,finance,2026-03-14,True
+U001468,30,Moscow,mobile,active,food,2026-06-14,True
+U001469,56,Yekaterinburg,tablet,loyal,travel,2026-01-21,True
+U001470,51,Moscow,mobile,loyal,retail,2026-10-09,True
+U001471,50,Saint Petersburg,desktop,active,electronics,2025-12-09,True
+U001472,20,Kazan,mobile,new,education,2026-02-19,True
+U001473,49,Moscow,mobile,active,retail,2026-05-21,True
+U001474,70,Other,mobile,price_sensitive,retail,2026-08-17,False
+U001475,18,Yekaterinburg,mobile,price_sensitive,education,2025-11-10,True
+U001476,42,Novosibirsk,mobile,active,electronics,2026-07-14,True
+U001477,44,Kazan,mobile,loyal,finance,2026-05-06,True
+U001478,65,Kazan,mobile,active,food,2026-06-10,True
+U001479,32,Kazan,desktop,new,travel,2026-08-09,False
+U001480,43,Other,tablet,loyal,finance,2026-06-02,True
+U001481,56,Kazan,mobile,active,finance,2026-09-06,True
+U001482,21,Moscow,mobile,active,electronics,2026-10-31,True
+U001483,60,Moscow,desktop,loyal,retail,2026-07-18,False
+U001484,61,Kazan,mobile,active,travel,2026-09-21,True
+U001485,56,Moscow,desktop,loyal,finance,2026-06-03,True
+U001486,52,Moscow,mobile,active,retail,2025-12-21,True
+U001487,57,Moscow,desktop,new,food,2026-09-02,False
+U001488,59,Yekaterinburg,mobile,active,retail,2026-10-31,True
+U001489,65,Moscow,mobile,price_sensitive,education,2026-09-21,True
+U001490,40,Kazan,mobile,active,retail,2026-04-30,True
+U001491,42,Novosibirsk,mobile,new,travel,2026-07-23,True
+U001492,51,Other,desktop,loyal,retail,2026-05-06,False
+U001493,28,Saint Petersburg,tablet,price_sensitive,travel,2026-10-21,False
+U001494,63,Yekaterinburg,mobile,price_sensitive,electronics,2026-07-02,True
+U001495,58,Yekaterinburg,mobile,active,retail,2026-06-04,False
+U001496,51,Saint Petersburg,mobile,active,electronics,2026-05-27,True
+U001497,33,Kazan,mobile,active,food,2026-04-14,True
+U001498,36,Moscow,mobile,loyal,travel,2026-01-20,True
+U001499,41,Other,desktop,price_sensitive,retail,2026-05-14,True
+U001500,53,Moscow,desktop,loyal,food,2025-12-29,True
