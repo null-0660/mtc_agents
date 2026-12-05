@@ -1,0 +1,19 @@
+# Секреты — никогда не коммитим
+.env
+
+# Окружение и служебные файлы
+venv/
+.venv/
+__pycache__/
+*.pyc
+.idea/
+.vscode/
+.pytest_cache/
+
+# Результаты прогонов агентов (создаются заново при каждом запуске)
+logs/
+sandbox/repo/analytics/
+sandbox/repo/etl/
+sandbox/repo/reports/
+sandbox/repo/data/*
+!sandbox/repo/data/impressions.csv

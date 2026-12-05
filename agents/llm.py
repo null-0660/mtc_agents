@@ -1,0 +1,47 @@
+"""Подключение к языковой модели (LLM).
+
+Всё, что касается конкретной нейросети, живёт только здесь.
+Когда команда выберет модель, меняем настройки в файле .env, а не код.
+
+Работает с любой моделью, у которой OpenAI-совместимый API
+(OpenAI, YandexGPT, DeepSeek, Qwen, локальные модели через vLLM/Ollama и т.д.).
+"""
+import os
+
+from dotenv import load_dotenv
+from openai import OpenAI
+
+load_dotenv()
+
+BASE_URL = os.getenv("LLM_BASE_URL")  # адрес API; пусто = официальный OpenAI
+API_KEY = os.getenv("LLM_API_KEY")
+MODEL = os.getenv("LLM_MODEL", "gpt-4o-mini")
+
+_client = None
+
+
+def _get_client():
+    global _client
+    if _client is None:
+        if not API_KEY:
+            raise RuntimeError("Нет ключа: впиши LLM_API_KEY в файл .env")
+        _client = OpenAI(base_url=BASE_URL or None, api_key=API_KEY, max_retries=6, timeout=120)
+    return _client
+
+
+def chat(messages, tools):
+    """Отправляет переписку модели и возвращает её ответ.
+
+    messages — история диалога (список словарей).
+    tools    — описание инструментов, которые модель может вызвать.
+    Возвращает словарь: {"content": текст или None, "tool_calls": [...]}.
+    """
+    params = {"model": MODEL, "messages": messages, "temperature": 0.2}
+    if tools:  # без инструментов (например, для определения типа задачи) параметр не передаём
+        params["tools"] = tools
+    resp = _get_client().chat.completions.create(**params)
+    msg = resp.choices[0].message
+    calls = []
+    for c in msg.tool_calls or []:
+        calls.append({"id": c.id, "name": c.function.name, "arguments": c.function.arguments})
+    return {"content": msg.content, "tool_calls": calls, "raw": msg.model_dump(exclude_none=True)}
