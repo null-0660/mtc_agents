@@ -17,8 +17,9 @@ from prompts import system_prompt
 MAX_STEPS = 25        # сколько раз агент может обратиться к модели
 MAX_TEST_FAILS = 3    # сколько раз тесты могут упасть, прежде чем агент сдастся
 LOG_DIR = Path(__file__).parent / "logs"
-READY_STATUS = "ready-for-review"   # статус «Готово к проверке»
-FAILED_STATUS = "needs-human"       # агент не справился, нужен человек
+# Статусы задач — как на сайте: new -> in_progress -> review -> accepted / rework
+IN_PROGRESS_STATUS = "in_progress"  # агент взял задачу
+REVIEW_STATUS = "review"            # готово к проверке человеком (и при успехе, и если агент не справился)
 
 
 def _fn(name, description, props=None, required=None):
@@ -48,41 +49,103 @@ TOOLS = [
 
 
 class StepLog:
-    """Пишет каждый шаг агента в файл logs/<задача>.jsonl — по нему потом видно, что делал агент.
-    Этот же файл будет показывать сайт (формат согласовать с дизайнером и разработчиком)."""
+    """Пишет шаги агента в logs/<задача>.jsonl в формате сайта TRINITY (AgentStep из frontend).
 
-    def __init__(self, task_id, role):
+    Одна строка — состояние одного шага: {task_id, id, kind, agent, title, detail, state,
+    startedAt, finishedAt, log}. Шаг сначала пишется со state="running", потом той же id
+    со state="done" или "error" — сайт показывает последнюю строку для каждого id.
+    kind: route, read_task, read_kb, plan, code, test, commit, report, ready.
+    """
+
+    def __init__(self, task_id):
         LOG_DIR.mkdir(exist_ok=True)
         self.path = LOG_DIR / f"{task_id}.jsonl"
         self.path.write_text("", encoding="utf-8")
-        self.task_id, self.role, self.n = task_id, role, 0
+        self.task_id, self.n, self.steps = task_id, 0, {}
 
-    def write(self, kind, data):
-        self.n += 1
-        rec = {"task_id": self.task_id, "agent": self.role, "step": self.n,
-               "time": time.strftime("%Y-%m-%dT%H:%M:%S"), "type": kind, "data": data}
+    @staticmethod
+    def _now():
+        return time.strftime("%Y-%m-%dT%H:%M:%S")
+
+    def _write(self, rec):
         with self.path.open("a", encoding="utf-8") as f:
             f.write(json.dumps(rec, ensure_ascii=False) + "\n")
-        print(f"[{self.n:02}] {kind}: {str(data)[:150]}")
+        print(f"[{rec['id']}] {rec['kind']} {rec['state']}: {rec['title']} — {str(rec['detail'])[:120]}")
+
+    def start(self, kind, agent, title, detail="", log=None):
+        self.n += 1
+        rec = {"task_id": self.task_id, "id": f"{kind}-{self.n}", "kind": kind, "agent": agent,
+               "title": title, "detail": detail, "state": "running", "startedAt": self._now()}
+        if log:
+            rec["log"] = log
+        self.steps[rec["id"]] = rec
+        self._write(rec)
+        return rec["id"]
+
+    def finish(self, step_id, state="done", detail=None, log=None, **extra):
+        rec = dict(self.steps[step_id], state=state, finishedAt=self._now(), **extra)
+        if detail is not None:
+            rec["detail"] = detail
+        if log:
+            rec["log"] = (rec.get("log", "") + "\n" + log).strip()[:4000]
+        self.steps[step_id] = rec
+        self._write(rec)
+
+    def step(self, kind, agent, title, detail="", state="done", log=None, **extra):
+        """Короткий шаг, который начинается и заканчивается сразу."""
+        sid = self.start(kind, agent, title, detail)
+        self.finish(sid, state, log=log, **extra)
+
+
+# Какой шаг сайта соответствует какому инструменту
+TOOL_STEP = {
+    "search_kb": ("read_kb", "Читаю базу знаний"),
+    "list_files": ("read_kb", "Изучаю файлы проекта"),
+    "read_file": ("read_kb", "Читаю файл"),
+    "submit_plan": ("plan", "Пишу план"),
+    "write_file": ("code", "Пишу код"),
+    "run_code": ("code", "Запускаю код"),
+    "run_tests": ("test", "Гоняю тесты"),
+    "finish": ("report", "Пишу отчёт"),
+}
+
+
+def _detail(name, args):
+    """Короткое описание шага для сайта."""
+    if name == "search_kb":
+        return f"Запрос: {args.get('query', '')}"
+    if name in ("list_files", "read_file"):
+        return args.get("path") or "."
+    if name == "submit_plan":
+        return str(args.get("plan", ""))[:300]
+    if name == "write_file":
+        return f"{args.get('path', '')} — {len(str(args.get('content', '')).splitlines())} строк"
+    if name == "run_code":
+        return args.get("command", "")
+    return ""
 
 
 def run_agent(task, role):
     """Решает одну задачу. Возвращает словарь с итогом."""
-    log = StepLog(task["id"], role)
+    log = StepLog(task["id"])
     started = time.time()
-    state = {"plan": None, "tests_passed": False, "test_fails": 0}
+    state = {"plan": None, "tests_passed": False, "test_fails": 0, "thought": None}
+
+    route = task.get("route") or {}
+    log.step("route", "orchestrator", "Принимаю задачу",
+             f"Передаю задачу агенту {role} (тип '{route.get('type', '?')}', {route.get('how', '')})".strip())
+    tools.update_task(task["id"], f"Агент {role} взял задачу в работу", IN_PROGRESS_STATUS)
+    log.step("read_task", role, "Читаю задачу", task["title"], log=task.get("description", ""))
 
     messages = [
         {"role": "system", "content": system_prompt(role)},
         {"role": "user", "content": f"Задача {task['id']}: {task['title']}\n\n{task['description']}"},
     ]
-    log.write("task", {"title": task["title"], "route": task.get("route")})
 
     report = None
     for _ in range(MAX_STEPS):
         answer = llm.chat(messages, TOOLS)
-        if answer["content"]:
-            log.write("thought", answer["content"])
+        state["thought"] = answer["content"]
 
         if not answer["tool_calls"]:
             # Модель ответила текстом и ничего не вызвала — напоминаем порядок работы.
@@ -93,7 +156,7 @@ def run_agent(task, role):
         messages.append(answer["raw"])
 
         for call in answer["tool_calls"]:
-            result = _execute(call, state, log)
+            result = _execute(call, state, log, role)
             messages.append({"role": "tool", "tool_call_id": call["id"], "content": result})
             if call["name"] == "finish" and state.get("report"):
                 report = state["report"]
@@ -104,48 +167,56 @@ def run_agent(task, role):
     return _wrap_up(task, role, report, state, log, time.time() - started)
 
 
-def _execute(call, state, log):
+def _execute(call, state, log, role):
     """Выполняет один вызов инструмента с проверкой правил. Возвращает текст для модели."""
     name = call["name"]
     try:
         args = json.loads(call["arguments"] or "{}")
     except json.JSONDecodeError:
         return "Ошибка: аргументы не в формате JSON. Повтори вызов."
-    log.write("tool_call", {"tool": name, "args": args})
+
+    kind, title = TOOL_STEP.get(name, ("code", name))
+    thought = state.pop("thought", None)
+    sid = log.start(kind, role, title, _detail(name, args), log=thought)
+    step_state, detail = "done", None
 
     try:
         if name == "submit_plan":
             state["plan"] = args
             result = "План принят. Можно приступать к работе."
         elif name in ("write_file", "run_code") and not state["plan"]:
-            result = "Сначала отправь план через submit_plan."
+            result, step_state = "Сначала отправь план через submit_plan.", "error"
         elif name == "write_file" and args.get("path", "").startswith("tests/"):
-            result = "Тесты в tests/ менять нельзя."
+            result, step_state = "Тесты в tests/ менять нельзя.", "error"
         elif name == "run_tests":
             r = tools.run_tests()
             state["tests_passed"] = r["passed"]
             if not r["passed"]:
                 state["test_fails"] += 1
             left = MAX_TEST_FAILS - state["test_fails"]
+            detail = "Тесты прошли" if r["passed"] else f"Тесты упали, осталось попыток: {left}"
+            step_state = "done" if r["passed"] else "error"
             result = ("ТЕСТЫ ПРОШЛИ" if r["passed"] else f"ТЕСТЫ УПАЛИ (осталось попыток: {left})") \
                 + "\n" + r["output"]
         elif name == "finish":
             if not state["tests_passed"]:
-                result = "Нельзя сдать работу: тесты не пройдены. Запусти run_tests."
+                result, step_state = "Нельзя сдать работу: тесты не пройдены. Запусти run_tests.", "error"
             else:
                 state["report"] = args["report"]
-                result = "Работа принята."
+                result, detail = "Работа принята.", "Отчёт с выводами готов"
         elif name == "write_file":
             state["tests_passed"] = False  # код изменился — тесты нужно прогнать заново
             result = tools.write_file(**args)
         elif name in ("search_kb", "list_files", "read_file", "run_code"):
             result = getattr(tools, name)(**args)
         else:
-            result = f"Нет такого инструмента: {name}"
+            result, step_state = f"Нет такого инструмента: {name}", "error"
     except Exception as e:  # ошибка инструмента не должна ронять агента — пусть модель разберётся
-        result = f"Ошибка: {e}"
+        result, step_state = f"Ошибка: {e}", "error"
 
-    log.write("tool_result", {"tool": name, "result": str(result)[:2000]})
+    if step_state == "error" and detail is None:
+        detail = str(result)[:200]
+    log.finish(sid, step_state, detail=detail, log=str(result)[:2000])
     return str(result)
 
 
@@ -155,15 +226,17 @@ def _wrap_up(task, role, report, state, log, seconds):
     if ok:
         path = f"reports/{task['id']}.md"
         tools.write_file(path, report)
-        log.write("commit", tools.commit(f"agent/{task['id']}", f"{task['id']}: {task['title']}"))
+        branch = f"agent/{task['id']}"
+        log.step("commit", role, "Сохраняю код в GitHub",
+                 f"Коммит в ветку {branch}", log=tools.commit(branch, f"{task['id']}: {task['title']}"))
         comment = f"Агент {role}: задача выполнена, тесты пройдены. Отчёт: {path}\n\n{report[:1500]}"
-        status = READY_STATUS
+        title, detail = "Готово к проверке", "Жду Human Review"
     else:
         reason = "тесты так и не прошли" if state["test_fails"] >= MAX_TEST_FAILS else "закончился лимит шагов"
         comment = f"Агент {role} не справился: {reason}. Нужна помощь человека. Лог: logs/{task['id']}.jsonl"
-        status = FAILED_STATUS
-    log.write("update_task", tools.update_task(task["id"], comment, status))
+        title, detail = "Нужна помощь человека", f"Агент не справился: {reason}"
+    tools.update_task(task["id"], comment, REVIEW_STATUS)
     result = {"task_id": task["id"], "agent": role, "success": ok,
-              "seconds": round(seconds), "steps": log.n, "status": status}
-    log.write("done", result)
+              "seconds": round(seconds), "steps": log.n + 1, "status": REVIEW_STATUS}
+    log.step("ready", "orchestrator", title, detail, state="done" if ok else "error", result=result)
     return result

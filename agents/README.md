@@ -16,7 +16,7 @@
 - сдать работу (`finish`) можно только после успешного `run_tests`;
 - менять файлы в `tests/` нельзя;
 - после изменения кода тесты нужно прогнать заново;
-- лимиты: 25 обращений к модели и 3 упавших прогона тестов, после этого — статус `needs-human`.
+- лимиты: 25 обращений к модели и 3 упавших прогона тестов, после этого задача уходит на проверку с пометкой, что нужна помощь человека.
 
 В конце программа сама сохраняет отчёт, коммитит и обновляет задачу на доске.
 
@@ -63,7 +63,7 @@ GigaChat — через переходник `gpt2giga`.
 | Метка | Агент |
 |---|---|
 | `quality` | `analyst` — Data Analyst |
-| `etl` | `data_engineer` — Data Engineer |
+| `de` | `data_engineer` — Data Engineer |
 | `ml` | `ml_engineer` — ML Engineer |
 
 Если метки нет или она незнакомая, тип определяется через LLM по заголовку и описанию задачи.
@@ -75,22 +75,36 @@ GigaChat — через переходник `gpt2giga`.
 | Функция | Что делает | Сейчас | Должно стать |
 |---|---|---|---|
 | `get_task(task_id)` | Получить задачу | `tasks.json` | GitHub Issues |
-| `update_task(task_id, comment, status)` | Комментарий и статус | `tasks.json` | GitHub Issues (статус — метка) |
+| `update_task(task_id, comment, status)` | Комментарий и статус (`in_progress`, `review`) | `tasks.json` | GitHub Issues (статус — метка) |
 | `search_kb(query)` | Поиск в базе знаний | поиск по словам в `sandbox/kb/` | `knowledge_base/` из ветки `docs` |
 | `list_files(path)`, `read_file(path)`, `write_file(path, content)` | Работа с файлами проекта | локальная папка | рабочая копия репозитория задачи |
 | `run_code(command)` | Запуск скрипта | на компьютере | в Docker |
 | `run_tests()` | `pytest`, возвращает `{passed, output}` | на компьютере | в Docker |
 | `commit(branch, message)` | Сохранить код | заглушка | коммит в ветку `agent/<задача>` |
 
-Статусы задач: `open` → `ready-for-review` или `needs-human`.
+Статусы задач — как на сайте: `new` → `in_progress` (агент взял задачу) → `review` (готово к проверке; при неудаче — с комментарием, что нужна помощь) → `accepted` или `rework` (решает человек).
 
 ## Формат лога шагов
 
-`logs/<задача>.jsonl`, одна строка — один шаг:
+`logs/<задача>.jsonl` — шаги в формате сайта TRINITY (`AgentStep` из ветки `frontend`).
+Одна строка — состояние одного шага. Шаг сначала пишется со `state: "running"`, затем с тем же `id` — со `state: "done"` или `"error"`: сайт показывает последнюю строку для каждого `id`.
 
 ```json
-{"task_id": "DQ-1", "agent": "analyst", "step": 4, "time": "2026-12-03T17:05:12", "type": "tool_call", "data": {"tool": "write_file", "args": {}}}
+{"task_id": "DQ-1", "id": "test-7", "kind": "test", "agent": "analyst", "title": "Гоняю тесты",
+ "detail": "Тесты упали, осталось попыток: 2", "state": "error",
+ "startedAt": "2026-12-05T12:10:03", "finishedAt": "2026-12-05T12:10:05", "log": "вывод pytest"}
 ```
 
-Типы шагов: `task` (в `data.route` — как определён тип и какой агент выбран), `thought`, `tool_call`, `tool_result`, `commit`, `update_task`, `done`.
-В строке `done` — итог: `success`, `seconds`, `steps`, `status`.
+| `kind` | Кто | Когда |
+|---|---|---|
+| `route` | orchestrator | выбрал агента (в `detail` — тип задачи и как определён) |
+| `read_task` | агент | прочитал задачу |
+| `read_kb` | агент | база знаний и файлы проекта |
+| `plan` | агент | план, спецификация, критерии готовности |
+| `code` | агент | пишет или запускает код |
+| `test` | агент | тесты (`error` — упали) |
+| `report` | агент | сдал отчёт |
+| `commit` | агент | сохранил код в ветку `agent/<задача>` |
+| `ready` | orchestrator | готово к проверке; в поле `result` — `success`, `seconds`, `steps`, `status` |
+
+Нарушение правил (например, код до плана) пишется как шаг со `state: "error"` и причиной в `detail`.

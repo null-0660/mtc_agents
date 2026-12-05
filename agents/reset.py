@@ -1,6 +1,6 @@
 """Сброс песочницы перед новым прогоном: python reset.py
 
-- всем задачам в tasks.json возвращает статус "open" и очищает комментарии;
+- всем задачам в tasks.json возвращает статус "new" и очищает комментарии;
 - удаляет из sandbox/repo всё, что создали агенты (оставляет только data/impressions.csv, tests/ и conftest.py);
 - очищает папку logs/.
 """
@@ -16,7 +16,7 @@ KEEP_DATA = {"impressions.csv"}
 tasks_file = ROOT / "sandbox" / "tasks.json"
 tasks = json.loads(tasks_file.read_text(encoding="utf-8"))
 for t in tasks:
-    t["status"], t["comments"] = "open", []
+    t["status"], t["comments"] = "new", []
 tasks_file.write_text(json.dumps(tasks, ensure_ascii=False, indent=2), encoding="utf-8")
 
 for p in REPO.iterdir():

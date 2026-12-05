@@ -7,6 +7,7 @@
   2. определяет её тип: по метке, а если метки нет или она незнакомая — через LLM по тексту задачи;
   3. отдаёт задачу нужному агенту.
 """
+import re
 import sys
 
 import llm
@@ -14,11 +15,11 @@ import tools
 from agent import run_agent
 
 # Тип задачи -> агент
-AGENT_BY_TYPE = {"quality": "analyst", "etl": "data_engineer", "ml": "ml_engineer"}
+AGENT_BY_TYPE = {"quality": "analyst", "de": "data_engineer", "ml": "ml_engineer"}
 
 CLASSIFY_PROMPT = """Определи тип задачи для ML-команды. Ответь ОДНИМ словом:
 quality — проверка качества данных (пропуски, дубли, аномалии, распределения);
-etl — подключение нового источника данных, ETL-пайплайн, витрина, загрузка и преобразование данных;
+de — подключение нового источника данных, ETL-пайплайн, витрина, загрузка и преобразование данных;
 ml — улучшение ML-модели (признаки, алгоритмы, метрики, сравнение с базовой моделью).
 
 Задача: {title}
@@ -34,8 +35,9 @@ def detect_type(task):
     # Метки нет — спрашиваем модель
     answer = llm.chat([{"role": "user", "content": CLASSIFY_PROMPT.format(**task)}], tools=None)
     text = (answer["content"] or "").strip().lower()
+    words = re.findall(r"[a-z]+", text)
     for t in AGENT_BY_TYPE:
-        if t in text:
+        if t in words:
             return t, "через LLM по тексту задачи"
     return None, f"LLM не смогла определить тип (ответ: {text!r})"
 
