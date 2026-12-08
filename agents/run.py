@@ -1,6 +1,10 @@
-"""Запуск агента на задаче с доски.
+"""Запуск агента на задаче.
 
-Пример:  python run.py DQ-1
+Примеры:
+  python run.py 11     — задача #11 с доски GitHub Issues
+  python run.py DQ-1   — локальная тестовая задача из sandbox/tasks.json
+
+Перед задачами с доски один раз запусти python sync_team.py (скачает базу знаний и ML-проект).
 
 Оркестратор (временная версия, настоящий доделывает разработчик):
   1. берёт задачу с доски;
@@ -11,6 +15,7 @@ import re
 import sys
 
 import llm
+import team
 import tools
 from agent import run_agent
 
@@ -44,16 +49,19 @@ def detect_type(task):
 
 def main():
     if len(sys.argv) < 2:
-        print("Укажи id задачи, например: python run.py DQ-1")
+        print("Укажи задачу, например: python run.py 11 (с доски) или python run.py DQ-1")
         return
     task = tools.get_task(sys.argv[1])
+    task["workspace"] = team.prepare_workspace(task)
     task_type, how = detect_type(task)
     if not task_type:
         print(f"Не удалось определить тип задачи: {how}")
         return
     role = AGENT_BY_TYPE[task_type]
     task["route"] = {"type": task_type, "how": how, "agent": role}
-    print(f"Задача {task['id']}: тип '{task_type}' ({how}) -> агент {role}\n")
+    print(f"Задача {task['id']}: {task['title']}")
+    print(f"Тип '{task_type}' ({how}) -> агент {role}")
+    print(f"Рабочая папка: {task['workspace']}\n")
     result = run_agent(task, role)
     print("\nИтог:", result)
 

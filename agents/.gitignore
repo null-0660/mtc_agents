@@ -17,3 +17,6 @@ sandbox/repo/etl/
 sandbox/repo/reports/
 sandbox/repo/data/*
 !sandbox/repo/data/impressions.csv
+sandbox/team/
+sandbox/work/
+sandbox/board_state.json

@@ -137,13 +137,21 @@ def run_agent(task, role):
     tools.update_task(task["id"], f"Агент {role} взял задачу в работу", IN_PROGRESS_STATUS)
     log.step("read_task", role, "Читаю задачу", task["title"], log=task.get("description", ""))
 
+    ws = tools.workspace()
+    tests = ", ".join(ws["tests"]) if ws["tests"] else "все тесты из папки tests/"
     messages = [
         {"role": "system", "content": system_prompt(role)},
-        {"role": "user", "content": f"Задача {task['id']}: {task['title']}\n\n{task['description']}"},
+        {"role": "user", "content": f"Задача {task['id']}: {task['title']}\n\n{task['description']}\n\n"
+                                    f"Автотесты задачи: {tests}."},
     ]
 
     report = None
-    for _ in range(MAX_STEPS):
+    if not tools.has_tests():
+        # Без автотестов агент не может доказать, что задача решена, — сразу отдаём человеку.
+        state["stop_reason"] = "для задачи нет автотестов, проверить результат нечем"
+        log.step("test", role, "Ищу автотесты задачи", "Автотестов нет — сдать работу нельзя", state="error")
+
+    for _ in range(0 if state.get("stop_reason") else MAX_STEPS):
         answer = llm.chat(messages, TOOLS)
         state["thought"] = answer["content"]
 
@@ -232,7 +240,8 @@ def _wrap_up(task, role, report, state, log, seconds):
         comment = f"Агент {role}: задача выполнена, тесты пройдены. Отчёт: {path}\n\n{report[:1500]}"
         title, detail = "Готово к проверке", "Жду Human Review"
     else:
-        reason = "тесты так и не прошли" if state["test_fails"] >= MAX_TEST_FAILS else "закончился лимит шагов"
+        reason = state.get("stop_reason") or (
+            "тесты так и не прошли" if state["test_fails"] >= MAX_TEST_FAILS else "закончился лимит шагов")
         comment = f"Агент {role} не справился: {reason}. Нужна помощь человека. Лог: logs/{task['id']}.jsonl"
         title, detail = "Нужна помощь человека", f"Агент не справился: {reason}"
     tools.update_task(task["id"], comment, REVIEW_STATUS)

@@ -1,28 +1,71 @@
-"""Инструменты агента — ЗАГЛУШКИ.
+"""Инструменты агента.
 
-Это временные версии, которые работают с локальными папками:
-  sandbox/tasks.json  — вместо доски задач (GitHub Issues)
-  sandbox/kb/         — база знаний (markdown-файлы)
-  sandbox/repo/       — репозиторий с проектами
+Что откуда берётся:
+  задачи    — с доски GitHub Issues (python run.py 11) или из sandbox/tasks.json (python run.py DQ-1);
+  статусы   — пока в sandbox/board_state.json (менять статус на доске GitHub будет бэкенд);
+  база знаний — sandbox/kb/ + база знаний команды sandbox/team/kb/ (её скачивает sync_team.py);
+  файлы и тесты — рабочая папка задачи (её готовит team.py, см. set_workspace).
 
 Когда разработчик сделает настоящие инструменты (GitHub, Docker),
 он заменит тело функций, а НАЗВАНИЯ и ПАРАМЕТРЫ останутся такими же.
 Поэтому агенту ничего менять не придётся.
 """
 import json
+import os
+import re
 import subprocess
+import sys
+import urllib.request
 from pathlib import Path
+
+from dotenv import load_dotenv
+
+load_dotenv()
 
 SANDBOX = Path(__file__).parent / "sandbox"
 TASKS_FILE = SANDBOX / "tasks.json"
-KB_DIR = SANDBOX / "kb"
-REPO_DIR = SANDBOX / "repo"
+BOARD_STATE = SANDBOX / "board_state.json"
+KB_DIRS = [SANDBOX / "kb", SANDBOX / "team" / "kb"]
+GITHUB_REPO = os.getenv("GITHUB_REPO", "null-0660/mtc_agents")
+AGENT_LABELS = ("quality", "de", "ml")
+
+# Рабочая папка текущей задачи: в ней агент читает/пишет файлы и запускает тесты.
+_ws = {"repo": SANDBOX / "repo", "tests": None, "pythonpath": None}
+
+
+def set_workspace(repo, tests=None, pythonpath=None):
+    """Задать рабочую папку задачи, список файлов тестов задачи и PYTHONPATH (например, 'src')."""
+    _ws.update(repo=Path(repo).resolve(), tests=tests or None, pythonpath=pythonpath)
+
+
+def workspace():
+    return dict(_ws)
+
+
+def _test_files():
+    if _ws["tests"]:
+        return [t for t in _ws["tests"] if (_ws["repo"] / t).is_file()]
+    return [str(p.relative_to(_ws["repo"])).replace("\\", "/")
+            for p in (_ws["repo"] / "tests").glob("test_*.py")] if (_ws["repo"] / "tests").is_dir() else []
+
+
+def has_tests():
+    """Есть ли у задачи автотесты. Без них агент не может сдать работу."""
+    return bool(_test_files())
+
+
+def _env():
+    env = dict(os.environ)
+    if _ws["pythonpath"]:
+        env["PYTHONPATH"] = str(_ws["repo"] / _ws["pythonpath"])
+    return env
 
 
 def _safe_path(path):
-    """Не даём агенту выйти за пределы репозитория (например, '../../')."""
-    full = (REPO_DIR / path).resolve()
-    if not str(full).startswith(str(REPO_DIR.resolve())):
+    """Не даём агенту выйти за пределы рабочей папки (например, '../../')."""
+    root = _ws["repo"].resolve()
+    full = (root / path).resolve()
+    if full != root and root not in full.parents:
         raise ValueError(f"Путь вне репозитория: {path}")
     return full
 
@@ -33,7 +76,49 @@ def _load_tasks():
     return json.loads(TASKS_FILE.read_text(encoding="utf-8"))
 
 
+def _github(url):
+    """GET-запрос к GitHub API. Доска публичная, ключ не нужен; GITHUB_TOKEN из .env — по желанию."""
+    req = urllib.request.Request(url, headers={"Accept": "application/vnd.github+json",
+                                               "User-Agent": "trinity-agents"})
+    if os.getenv("GITHUB_TOKEN"):
+        req.add_header("Authorization", f"Bearer {os.getenv('GITHUB_TOKEN')}")
+    with urllib.request.urlopen(req, timeout=30) as r:
+        return json.loads(r.read().decode("utf-8"))
+
+
+def _github_task(number):
+    """Задача с доски GitHub Issues по номеру."""
+    api = f"https://api.github.com/repos/{GITHUB_REPO}/issues/{number}"
+    issue = _github(api)
+    body = (issue.get("body") or "").strip()
+    if not body and issue.get("comments"):
+        # Если описание пустое, а текст задачи написан первым комментарием автора — берём его.
+        for c in _github(api + "/comments"):
+            if c["user"]["login"] == issue["user"]["login"] and c.get("body"):
+                body = c["body"].strip()
+                break
+    labels = [l["name"] for l in issue.get("labels", [])]
+    task_id = f"GH-{number}"
+    saved = _load_board_state().get(task_id, {})
+    return {
+        "id": task_id, "number": number, "source": "github", "url": issue.get("html_url"),
+        "label": next((l for l in labels if l in AGENT_LABELS), None),
+        "title": issue["title"], "description": body,
+        "status": saved.get("status", "new"), "comments": saved.get("comments", []),
+    }
+
+
+def _load_board_state():
+    return json.loads(BOARD_STATE.read_text(encoding="utf-8")) if BOARD_STATE.exists() else {}
+
+
 def get_task(task_id):
+    """'11' или '#11' — задача с доски GitHub; 'DQ-1' — локальная задача из tasks.json."""
+    s = str(task_id).strip().lstrip("#")
+    if s.upper().startswith("GH-"):
+        s = s[3:]
+    if s.isdigit():
+        return _github_task(int(s))
     for t in _load_tasks():
         if t["id"] == task_id:
             return t
@@ -41,6 +126,14 @@ def get_task(task_id):
 
 
 def update_task(task_id, comment, status):
+    if str(task_id).startswith("GH-"):
+        # Писать на доску GitHub будет бэкенд; пока статус и комментарии хранятся локально.
+        state = _load_board_state()
+        entry = state.setdefault(task_id, {"status": "new", "comments": []})
+        entry["status"] = status
+        entry["comments"].append(comment)
+        BOARD_STATE.write_text(json.dumps(state, ensure_ascii=False, indent=2), encoding="utf-8")
+        return f"Задача {task_id}: статус '{status}', комментарий сохранён локально (sandbox/board_state.json)"
     tasks = _load_tasks()
     for t in tasks:
         if t["id"] == task_id:
@@ -52,26 +145,50 @@ def update_task(task_id, comment, status):
 
 # ---------- База знаний ----------
 
+def _kb_sections():
+    """Разбивает статьи базы знаний на разделы по заголовкам markdown."""
+    for d in KB_DIRS:
+        for f in sorted(d.glob("*.md")) if d.is_dir() else []:
+            title, lines = f.stem, []
+            for line in f.read_text(encoding="utf-8").splitlines():
+                if line.startswith("#") and lines:
+                    yield f.name, title, "\n".join(lines)
+                    lines = []
+                if line.startswith("#"):
+                    title = line.lstrip("# ").strip()
+                lines.append(line)
+            if lines:
+                yield f.name, title, "\n".join(lines)
+
+
 def search_kb(query):
-    """Простой поиск по словам: возвращает куски статей, где есть слова из запроса."""
-    words = [w.lower() for w in query.split() if len(w) > 2]
+    """Поиск по словам: возвращает самые подходящие разделы статей базы знаний."""
+    # Берём начало слова (до 6 букв), чтобы «таблицы» находило «таблица», «таблиц» и т.д.
+    stems = {w[:6] for w in re.findall(r"[\w]+", query.lower()) if len(w) > 2}
     hits = []
-    for f in sorted(KB_DIR.glob("*.md")):
-        text = f.read_text(encoding="utf-8")
-        score = sum(text.lower().count(w) for w in words)
+    for fname, title, text in _kb_sections():
+        low = text.lower()
+        score = sum(low.count(s) for s in stems) + 3 * sum(s in fname.lower() for s in stems)
         if score:
-            hits.append((score, f.name, text[:3000]))
-    hits.sort(reverse=True)
+            hits.append((score, fname, title, text))
+    hits.sort(key=lambda h: -h[0])
     if not hits:
         return "Ничего не найдено. Попробуй другие слова."
-    return "\n\n".join(f"=== {name} ===\n{text}" for _, name, text in hits[:3])
+    out, size = [], 0
+    for _, fname, title, text in hits[:5]:
+        chunk = f"=== {fname} › {title} ===\n{text[:3000]}"
+        if size + len(chunk) > 9000:
+            break
+        out.append(chunk)
+        size += len(chunk)
+    return "\n\n".join(out)
 
 
 # ---------- Файлы репозитория ----------
 
 def list_files(path="."):
     root = _safe_path(path)
-    files = [str(p.relative_to(REPO_DIR)) for p in root.rglob("*")
+    files = [str(p.relative_to(_ws["repo"])).replace("\\", "/") for p in root.rglob("*")
              if p.is_file() and "__pycache__" not in p.parts and ".pytest_cache" not in p.parts]
     return "\n".join(sorted(files)) or "(пусто)"
 
@@ -90,17 +207,22 @@ def write_file(path, content):
 # ---------- Запуск кода и тестов (потом — в Docker) ----------
 
 def run_code(command):
-    """Запускает python-скрипт в папке репозитория. Пример: 'python analytics/report.py'."""
+    """Запускает python-скрипт в рабочей папке. Пример: 'python analytics/report.py'."""
     if not command.startswith("python "):
         return "Можно запускать только команды вида 'python <файл>'"
-    r = subprocess.run(command.split(), cwd=REPO_DIR, capture_output=True, text=True, timeout=120)
+    r = subprocess.run([sys.executable] + command.split()[1:], cwd=_ws["repo"], env=_env(),
+                       capture_output=True, text=True, encoding="utf-8", errors="replace", timeout=120)
     return (r.stdout + r.stderr)[-4000:] or "(нет вывода)"
 
 
 def run_tests():
-    """Прогоняет все тесты pytest. Возвращает {'passed': bool, 'output': str}."""
-    r = subprocess.run(["python", "-m", "pytest", "-q", "--no-header", "-p", "no:cacheprovider"],
-                       cwd=REPO_DIR, capture_output=True, text=True, timeout=300)
+    """Прогоняет автотесты задачи (pytest). Возвращает {'passed': bool, 'output': str}."""
+    files = _test_files()
+    if not files:
+        return {"passed": False, "output": "Для этой задачи нет автотестов — сдать работу нельзя."}
+    r = subprocess.run([sys.executable, "-m", "pytest", "-q", "--no-header", "-p", "no:cacheprovider", *files],
+                       cwd=_ws["repo"], env=_env(), capture_output=True, text=True,
+                       encoding="utf-8", errors="replace", timeout=600)
     return {"passed": r.returncode == 0, "output": (r.stdout + r.stderr)[-4000:]}
 
 

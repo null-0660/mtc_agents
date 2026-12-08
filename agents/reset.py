@@ -2,7 +2,8 @@
 
 - всем задачам в tasks.json возвращает статус "new" и очищает комментарии;
 - удаляет из sandbox/repo всё, что создали агенты (оставляет только data/impressions.csv, tests/ и conftest.py);
-- очищает папку logs/.
+- очищает папку logs/, рабочие папки задач с доски (sandbox/work/) и их статусы (sandbox/board_state.json).
+Скачанные материалы команды (sandbox/team/) не трогает.
 """
 import json
 import shutil
@@ -27,4 +28,6 @@ for p in (REPO / "data").iterdir():
         shutil.rmtree(p) if p.is_dir() else p.unlink()
 
 shutil.rmtree(ROOT / "logs", ignore_errors=True)
+shutil.rmtree(ROOT / "sandbox" / "work", ignore_errors=True)
+(ROOT / "sandbox" / "board_state.json").unlink(missing_ok=True)
 print("Песочница сброшена: задачи открыты, файлы агентов и логи удалены.")

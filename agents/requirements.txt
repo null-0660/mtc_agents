@@ -2,3 +2,6 @@ openai>=1.40
 python-dotenv
 pandas
 pytest
+numpy
+scikit-learn
+joblib
