@@ -15,6 +15,7 @@ import os
 import re
 import subprocess
 import sys
+import urllib.error
 import urllib.request
 from pathlib import Path
 
@@ -28,6 +29,9 @@ BOARD_STATE = SANDBOX / "board_state.json"
 KB_DIRS = [SANDBOX / "kb", SANDBOX / "team" / "kb"]
 GITHUB_REPO = os.getenv("GITHUB_REPO", "null-0660/mtc_agents")
 AGENT_LABELS = ("quality", "de", "ml")
+
+RATE_LIMIT_MSG = ("GitHub не отвечает: исчерпан лимит запросов (60 в час без токена). "
+                  "Подожди до часа или впиши GITHUB_TOKEN в .env (токен только на чтение).")
 
 # Рабочая папка текущей задачи: в ней агент читает/пишет файлы и запускает тесты.
 _ws = {"repo": SANDBOX / "repo", "tests": None, "pythonpath": None}
@@ -82,8 +86,15 @@ def _github(url):
                                                "User-Agent": "trinity-agents"})
     if os.getenv("GITHUB_TOKEN"):
         req.add_header("Authorization", f"Bearer {os.getenv('GITHUB_TOKEN')}")
-    with urllib.request.urlopen(req, timeout=30) as r:
-        return json.loads(r.read().decode("utf-8"))
+    try:
+        with urllib.request.urlopen(req, timeout=30) as r:
+            return json.loads(r.read().decode("utf-8"))
+    except urllib.error.HTTPError as e:
+        if e.code in (403, 429) and e.headers.get("x-ratelimit-remaining") == "0":
+            raise RuntimeError(RATE_LIMIT_MSG) from None
+        if e.code == 404:
+            raise ValueError(f"На доске нет задачи: {url.rsplit('/', 1)[-1]}") from None
+        raise
 
 
 def _github_task(number):

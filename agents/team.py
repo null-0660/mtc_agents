@@ -18,6 +18,7 @@ import json
 import os
 import re
 import shutil
+import urllib.error
 import urllib.parse
 import urllib.request
 from pathlib import Path
@@ -50,8 +51,13 @@ def _get(url, raw=False):
     req = urllib.request.Request(url, headers={"User-Agent": "trinity-agents"})
     if os.getenv("GITHUB_TOKEN") and "api.github.com" in url:
         req.add_header("Authorization", f"Bearer {os.getenv('GITHUB_TOKEN')}")
-    with urllib.request.urlopen(req, timeout=60) as r:
-        data = r.read()
+    try:
+        with urllib.request.urlopen(req, timeout=60) as r:
+            data = r.read()
+    except urllib.error.HTTPError as e:
+        if e.code in (403, 429) and e.headers.get("x-ratelimit-remaining") == "0":
+            raise RuntimeError(tools.RATE_LIMIT_MSG) from None
+        raise
     return data if raw else json.loads(data.decode("utf-8"))
 
 
