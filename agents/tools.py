@@ -210,6 +210,8 @@ def run_code(command):
     """Запускает python-скрипт в рабочей папке. Пример: 'python analytics/report.py'."""
     if not command.startswith("python "):
         return "Можно запускать только команды вида 'python <файл>'"
+    if "pytest" in command:
+        return "Тесты запускаются только инструментом run_tests."
     r = subprocess.run([sys.executable] + command.split()[1:], cwd=_ws["repo"], env=_env(),
                        capture_output=True, text=True, encoding="utf-8", errors="replace", timeout=120)
     return (r.stdout + r.stderr)[-4000:] or "(нет вывода)"

@@ -25,7 +25,8 @@ def _get_client():
     if _client is None:
         if not API_KEY:
             raise RuntimeError("Нет ключа: впиши LLM_API_KEY в файл .env")
-        _client = OpenAI(base_url=BASE_URL or None, api_key=API_KEY, max_retries=6, timeout=120)
+        # При перегрузке модели — до 3 повторов по 60 с, чтобы не висеть минутами
+        _client = OpenAI(base_url=BASE_URL or None, api_key=API_KEY, max_retries=3, timeout=60)
     return _client
 
 
