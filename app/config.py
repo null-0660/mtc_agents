@@ -25,6 +25,8 @@ class Settings(BaseSettings):
     llm_base_url: str = ""
     llm_api_key: str = ""
     llm_model: str = "gpt-4o-mini"
+    # Разрешить пользователям адреса LLM во внутренней сети (локальный Ollama/vLLM). На сервере — false.
+    allow_private_llm_urls: bool = False
 
     # Материалы команды на GitHub
     team_repo: str = "null-0660/mtc_agents"

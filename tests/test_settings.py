@@ -98,3 +98,10 @@ def test_llm_test_without_key(client, settings):
     r = client.post(f"{API}/settings/llm/test")
     assert r.status_code == 200
     assert r.json()["ok"] is False
+
+
+def test_own_llm_rejects_internal_addresses(client):
+    register(client)
+    for url in ("http://127.0.0.1:11434/v1", "http://169.254.169.254/latest", "http://10.0.0.5/v1", "ftp://llm.example.com"):
+        r = client.put(f"{API}/settings/llm", json={"mode": "own", "baseUrl": url, "model": "m", "apiKey": "k"})
+        assert r.status_code == 422, url

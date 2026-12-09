@@ -1,5 +1,3 @@
-from urllib.parse import urlparse
-
 import httpx
 from fastapi import APIRouter, Depends, HTTPException, status
 from sqlalchemy.orm import Session
@@ -19,6 +17,7 @@ from app.schemas import (
 )
 from app.security import decrypt, encrypt
 from app.services import github, quota
+from app.services.net import UnsafeUrl, check_public_url
 
 router = APIRouter(prefix="/settings", tags=["settings"])
 
@@ -47,9 +46,10 @@ def put_llm(body: LlmSettingsIn, user: User = Depends(current_user), db: Session
         user.llm_mode = "server"
     else:
         if body.base_url:
-            url = urlparse(body.base_url)
-            if url.scheme not in ("http", "https") or not url.netloc:
-                raise HTTPException(422, "Адрес API должен начинаться с http:// или https://")
+            try:
+                check_public_url(body.base_url)
+            except UnsafeUrl as e:
+                raise HTTPException(422, str(e)) from None
         if not body.api_key and not user.llm_key_enc:
             raise HTTPException(422, "Укажите ключ API")
         if not (body.model or user.llm_model):
@@ -74,6 +74,11 @@ def test_llm(user: User = Depends(current_user)) -> LlmTestOut:
     if not key:
         return LlmTestOut(ok=False, model=model, message="Ключ API не задан")
     url = (base or "https://api.openai.com/v1").rstrip("/") + "/chat/completions"
+    if user.llm_mode == "own":
+        try:
+            check_public_url(url)
+        except UnsafeUrl as e:
+            return LlmTestOut(ok=False, model=model, message=str(e))
     try:
         r = httpx.post(url, headers={"Authorization": f"Bearer {key}"}, timeout=30,
                        json={"model": model, "messages": [{"role": "user", "content": "Ответь одним словом: готов"}],

@@ -29,6 +29,20 @@ def settings(tmp_path, monkeypatch):
     }.items():
         monkeypatch.setenv(key, value)
     get_settings.cache_clear()
+
+    # DNS в тестах не нужен: вымышленные хосты считаем публичными, IP-адреса проверяются как есть.
+    import socket
+
+    from app.services import net
+
+    real = socket.getaddrinfo
+
+    def fake_getaddrinfo(host, port, *args, **kwargs):
+        if host.endswith("example.com"):
+            return [(socket.AF_INET, socket.SOCK_STREAM, 6, "", ("93.184.216.34", port))]
+        return real(host, port, *args, **kwargs)
+
+    monkeypatch.setattr(net.socket, "getaddrinfo", fake_getaddrinfo)
     yield get_settings()
     get_settings.cache_clear()
 
