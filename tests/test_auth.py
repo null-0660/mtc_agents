@@ -76,3 +76,9 @@ def test_register_works_without_github(settings):
     with TestClient(create_app()) as c:
         register(c)
         assert c.get(f"{API}/tasks").json() == []
+
+
+def test_invalid_json_message(client):
+    r = client.post(f"{API}/auth/login", content=b"{bad", headers={"Content-Type": "application/json"})
+    assert r.status_code == 422
+    assert r.json()["detail"] == "Некорректный JSON в теле запроса"

@@ -401,7 +401,8 @@ class Runner:
             if started.tzinfo is None:
                 started = started.replace(tzinfo=timezone.utc)
             task.agent_duration_min = max(1, round((now - started).total_seconds() / 60))
-            fixes = sum(1 for s in steps if s.get("kind") == "test" and s.get("state") == "error")
+            # Упавшие прогоны тестов (у шага «нет автотестов» вывода pytest нет)
+            fixes = sum(1 for s in steps if s.get("kind") == "test" and s.get("state") == "error" and s.get("log"))
             success = reason is None and ready is not None and ready.get("state") == "done"
             task.run = {"model": run.model, "fixAttempts": fixes, "logUrl": f"/api/v1/tasks/{task.code}/log",
                         "success": success, "exitCode": exit_code}

@@ -37,6 +37,8 @@ def _validation_detail(exc: RequestValidationError) -> str:
     field = next((str(x) for x in reversed(err.get("loc", ())) if isinstance(x, str) and x != "body"), "")
     name = _FIELD_NAMES.get(field, field)
     kind = err.get("type", "")
+    if kind == "json_invalid":
+        return "Некорректный JSON в теле запроса"
     if kind == "string_too_short" and field == "password":
         return "Пароль должен быть не короче 8 символов"
     if kind in ("string_too_short", "missing"):
@@ -65,6 +67,8 @@ def create_app() -> FastAPI:
         detail = exc.detail
         if exc.status_code == 404 and detail == "Not Found":
             detail = "Не найдено"
+        elif exc.status_code == 400 and detail == "There was an error parsing the body":
+            detail = "Некорректный JSON в теле запроса"
         elif exc.status_code == 405:
             detail = "Метод не поддерживается"
         return JSONResponse({"detail": detail}, status_code=exc.status_code, headers=exc.headers)

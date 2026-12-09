@@ -48,7 +48,7 @@ def to_body(markdown: str) -> tuple[str, list[str], list[str]]:
             else:
                 code.append(line)
             continue
-        stripped = line.strip()
+        stripped = re.sub(r"^>\s?", "", line.strip())
         if stripped.startswith("```"):
             flush()
             code = []
