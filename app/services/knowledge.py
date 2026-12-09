@@ -93,8 +93,9 @@ def parse_article(path: Path, updated: str) -> dict:
         summary = summary[:217].rsplit(" ", 1)[0] + "…"
     low = text.lower()
     tags = [t for t in _TABLES if t in low] + [h for h in headings[:3] if len(h) <= 40]
+    # body — исходный markdown статьи; разбор нужен только для заголовка, описания и тегов
     return {"slug": slugify(path.stem), "title": title or path.stem, "category": category,
-            "summary": summary, "body": body, "tags": tags[:8], "usedBy": used_by, "updatedAt": updated}
+            "summary": summary, "body": text, "tags": tags[:8], "usedBy": used_by, "updatedAt": updated}
 
 
 def articles() -> list[dict]:

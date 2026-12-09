@@ -92,16 +92,22 @@ def test_llm(user: User = Depends(current_user)) -> LlmTestOut:
 @router.put("/github", response_model=SettingsOut, response_model_by_alias=True)
 def put_github(body: GithubSettingsIn, user: User = Depends(current_user),
                db: Session = Depends(get_db)) -> SettingsOut:
-    token = body.token.strip()
+    """Первое подключение — с токеном; потом можно менять только репозиторий (проверяется сохранённым токеном)."""
+    new_token = (body.token or "").strip()
+    token = new_token or decrypt(user.gh_token_enc)
+    if not token:
+        raise HTTPException(status.HTTP_400_BAD_REQUEST, "Укажите токен GitHub: аккаунт ещё не подключён")
     if body.repo and not github.valid_repo(body.repo):
         raise HTTPException(422, "Репозиторий указывается как owner/name")
     try:
-        login = github.get_user(token)
+        login = github.get_user(token) if new_token else user.gh_login
         if body.repo:
             github.get_repo(token, body.repo)
     except github.GitHubError as e:
         raise HTTPException(e.status if e.status < 500 else status.HTTP_502_BAD_GATEWAY, e.message) from None
-    user.gh_token_enc, user.gh_login, user.gh_repo = encrypt(token), login, body.repo or None
+    if new_token:
+        user.gh_token_enc, user.gh_login = encrypt(new_token), login
+    user.gh_repo = body.repo or (None if new_token else user.gh_repo)
     db.commit()
     return settings_out(db, user)
 

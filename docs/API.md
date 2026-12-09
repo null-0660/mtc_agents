@@ -22,7 +22,7 @@
 | GET | `/settings` | — | `Settings` |
 | PUT | `/settings/llm` | `{ mode: "server" \| "own", baseUrl?, model?, apiKey? }` | `Settings` |
 | POST | `/settings/llm/test` | — | `{ ok, model, message }` |
-| PUT | `/settings/github` | `{ token, repo? }` | `Settings` (токен проверяется через GitHub `/user`) |
+| PUT | `/settings/github` | `{ token?, repo? }` | `Settings` (токен проверяется через GitHub `/user`, репозиторий — на доступ) |
 | DELETE | `/settings/github` | — | `Settings` |
 
 ```
@@ -33,6 +33,8 @@ Settings = {
 }
 ```
 
+- `token` обязателен только при первом подключении (иначе `400`). Если GitHub уже подключён, `{ repo }` без токена
+  меняет выбранный репозиторий; доступ проверяется сохранённым токеном.
 - Ключи и токены хранятся зашифрованными (Fernet), в ответах не возвращаются никогда.
 - Тариф `free` — запуски агентов на ключе сервера, лимит `FREE_RUNS_PER_DAY` в сутки.
   `own_key` — пользователь подключил свой OpenAI-совместимый ключ, лимита нет.
@@ -53,6 +55,22 @@ Settings = {
   `POST /tasks/:id/rework`, `POST /tasks/:id/comments` — только задачи текущего пользователя;
 - SSE `GET /tasks/stream` — события `task.updated | task.deleted | step.started | step.finished | test.result | task.status`;
 - `GET /agents`, `GET /metrics`, `GET /knowledge`, `GET /knowledge/:slug`.
+
+Уточнения бэкенда:
+
+- `KnowledgeArticle.body` — исходный markdown статьи (строка) из ветки `docs`, `knowledge_base/*.md`;
+  `slug` — имя файла без номера (`03_quality_rules.md` → `quality-rules`), `title` — первый заголовок.
+- `Task.source` — `{ repo, number, url } | null`: Issue, из которого создана задача.
+- `Report.markdown` — полный текст отчёта агента; `summary`, `findings`, `metrics`, `artifacts` извлекаются из него.
+- `POST /tasks` не запускает агента: запуск — `POST /tasks/:id/run`. `POST /tasks/:id/rework` перезапускает агента
+  сам (попытка `attempt + 1`, комментарий проверяющего передаётся агенту), если позволяет лимит.
+- `POST /tasks/:id/run`: `409` — агент уже работает или задача принята; `429` — исчерпан дневной лимит тарифа `free`;
+  `503` — на сервере не задан ключ LLM.
+
+| Метод | Путь | Ответ |
+|---|---|---|
+| GET | `/tasks/:id/log` | строки `logs/<задача>.jsonl` последнего запуска (`Task.run.logUrl`) |
+| GET | `/tasks/:id/archive` | zip с файлами, изменёнными агентом, если код не отправлен в GitHub (`Task.commit.url`) |
 
 При регистрации пользователю импортируются контрольные задачи — открытые Issues командного репозитория
 с метками `quality`, `de`, `ml`.

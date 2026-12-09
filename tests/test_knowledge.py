@@ -1,4 +1,4 @@
-from app.services.knowledge import parse_article, slugify
+from app.services.knowledge import parse_article, slugify, to_body
 from tests.conftest import register
 
 MD = """# Правила качества данных
@@ -28,10 +28,13 @@ def test_parse_article(tmp_path):
     assert a["title"] == "Правила качества данных"
     assert a["category"] == "process"
     assert a["summary"].startswith("Эти правила используются агентом-аналитиком")
-    assert "## 1. Полнота" in a["body"]
-    assert "- Порог для атрибутов — < 1%." in a["body"]
-    assert "- user_id — STRING" in a["body"]
-    assert a["body"][-1] == "```python\ndf.isna().mean()```" or a["body"][-1].startswith("```")
+    assert a["body"] == MD  # исходный markdown статьи
+    _, body, headings = to_body(MD)
+    assert "## 1. Полнота" in body
+    assert "- Порог для атрибутов — < 1%." in body
+    assert "- user_id — STRING" in body
+    assert body[-1] == "```df.isna().mean()```"
+    assert headings == ["1. Полнота"]
     assert "impressions" in a["tags"]
     assert "analyst" in a["usedBy"]
 

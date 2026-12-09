@@ -63,7 +63,7 @@ class LlmSettingsIn(Camel):
 
 
 class GithubSettingsIn(Camel):
-    token: str = Field(min_length=1, max_length=500)
+    token: str | None = Field(default=None, max_length=500)  # не нужен, если GitHub уже подключён
     repo: str | None = Field(default=None, max_length=200)
 
 

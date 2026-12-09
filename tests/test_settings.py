@@ -73,8 +73,23 @@ def test_github_token_verified_and_encrypted(client, settings, monkeypatch):
     assert GH_TOKEN not in r.text
     assert GH_TOKEN not in _raw_db(settings)
 
+    # Смена репозитория без токена: доступ проверяется сохранённым токеном
+    seen = []
+    monkeypatch.setattr(github, "get_repo", lambda token, repo: seen.append((token, repo)) or {"full_name": repo})
+    r = client.put(f"{API}/settings/github", json={"repo": "octocat/other"})
+    assert r.status_code == 200
+    assert r.json()["github"] == {"connected": True, "login": "octocat", "repo": "octocat/other"}
+    assert seen == [(GH_TOKEN, "octocat/other")]
+
     r = client.delete(f"{API}/settings/github")
     assert r.json()["github"] == {"connected": False, "login": None, "repo": None}
+
+
+def test_github_repo_without_token_requires_connection(client):
+    register(client)
+    r = client.put(f"{API}/settings/github", json={"repo": "octocat/data"})
+    assert r.status_code == 400
+    assert r.json()["detail"] == "Укажите токен GitHub: аккаунт ещё не подключён"
 
 
 def test_llm_test_without_key(client, settings):
