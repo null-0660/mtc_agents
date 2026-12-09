@@ -6,6 +6,12 @@ import { NewTaskInput, Task } from '../models';
  * Реализации: LocalTaskApi (в браузере) и HttpTaskApi (REST + SSE),
  * выбираются по config.json, см. docs/INTEGRATION.md.
  */
+/** Какой Issue импортировать: без repo — репозиторий из настроек. */
+export interface GithubIssueRef {
+  repo?: string;
+  number: number;
+}
+
 export abstract class TaskApi {
   /** Живой список задач (эмитит при каждом изменении). */
   abstract list(): Observable<Task[]>;
@@ -17,4 +23,6 @@ export abstract class TaskApi {
   abstract accept(id: string, comment?: string): Observable<Task>;
   abstract requestRework(id: string, comment: string): Observable<Task>;
   abstract addComment(id: string, text: string): Observable<Task>;
+  /** Создать задачу из GitHub Issue (только с бэкендом). */
+  abstract importFromGithub(ref: GithubIssueRef): Observable<Task>;
 }

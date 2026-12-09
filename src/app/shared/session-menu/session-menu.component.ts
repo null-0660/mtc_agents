@@ -1,13 +1,15 @@
 import { ChangeDetectionStrategy, Component, ElementRef, inject, input, signal, viewChild } from '@angular/core';
 import { NgTemplateOutlet } from '@angular/common';
+import { Router } from '@angular/router';
 import { APP_CONFIG } from '../../core/config/app-config';
+import { AuthService } from '../../core/services/auth.service';
 import { SessionService } from '../../core/services/session.service';
 import { ToastService } from '../../core/services/toast.service';
 import { plural } from '../../core/utils/format';
 
 type FileMode = 'load' | 'merge';
 
-/** «Поделиться»: сохранить / загрузить / объединить сессию, пригласить по ссылке. */
+/** «Поделиться»: local — файлы сессии; http — пригласить по ссылке и выйти из аккаунта. */
 @Component({
   selector: 'app-session-menu',
   imports: [NgTemplateOutlet],
@@ -26,6 +28,8 @@ export class SessionMenuComponent {
 
   private readonly session = inject(SessionService);
   private readonly toast = inject(ToastService);
+  private readonly auth = inject(AuthService);
+  private readonly router = inject(Router);
   private readonly host = inject<ElementRef<HTMLElement>>(ElementRef);
   private readonly fileInput = viewChild.required<ElementRef<HTMLInputElement>>('file');
 
@@ -73,6 +77,14 @@ export class SessionMenuComponent {
     } catch {
       this.toast.show(link);
     }
+  }
+
+  protected logout(): void {
+    this.open.set(false);
+    this.auth.logout().subscribe({
+      next: () => void this.router.navigateByUrl('/'),
+      error: () => void this.router.navigateByUrl('/'),
+    });
   }
 
   protected onDocClick(e: MouseEvent): void {

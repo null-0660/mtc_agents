@@ -1,9 +1,9 @@
 import { ChangeDetectionStrategy, Component, inject, input } from '@angular/core';
 import { Router } from '@angular/router';
-import { SessionService } from '../../core/services/session.service';
+import { AuthService } from '../../core/services/auth.service';
 import { StartService } from '../../core/services/start.service';
 
-/** «Попробовать»: есть сессия — сразу в workspace, нет — модалка «Как вас зовут?». */
+/** «Попробовать»: вошли — сразу в workspace, нет — «Как вас зовут?» (local) или регистрация (http). */
 @Component({
   selector: 'app-try-button',
   template: `
@@ -17,12 +17,12 @@ export class TryButtonComponent {
   readonly size = input<'md' | 'lg'>('lg');
   readonly label = input('Попробовать →');
 
-  private readonly session = inject(SessionService);
+  private readonly auth = inject(AuthService);
   private readonly start = inject(StartService);
   private readonly router = inject(Router);
 
   protected go(): void {
-    if (this.session.hasSession()) this.router.navigateByUrl('/workspace/chat');
+    if (this.auth.signedIn()) this.router.navigateByUrl('/workspace/chat');
     else this.start.open();
   }
 }

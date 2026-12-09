@@ -14,8 +14,10 @@
   </nav>
 
   <div class="actions">
-    @if (session.user(); as user) {
+    @if (auth.author(); as user) {
       <a routerLink="/workspace/chat" class="btn btn--secondary actions__continue">Продолжить как {{ user.name }}</a>
+    } @else if (auth.isHttp) {
+      <button type="button" class="btn btn--ghost actions__continue" (click)="signIn()">Войти</button>
     }
     <app-try-button size="md" />
   </div>

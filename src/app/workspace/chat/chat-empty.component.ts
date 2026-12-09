@@ -2,6 +2,7 @@ import { ChangeDetectionStrategy, Component, inject, viewChild } from '@angular/
 import { Router } from '@angular/router';
 import { TaskApi } from '../../core/api';
 import { TASK_SUGGESTIONS } from '../../core/data/seed-tasks';
+import { HttpErrorResponse } from '@angular/common/http';
 import { ToastService } from '../../core/services/toast.service';
 import { ComposerComponent, ComposerSubmit } from './composer.component';
 
@@ -68,7 +69,10 @@ export class ChatEmptyComponent {
       .create({ title: e.text, requestedAgent: e.agent, attachment: e.attachment ?? undefined })
       .subscribe({
         next: (task) => this.router.navigate(['/workspace/chat', task.id]),
-        error: (err: Error) => this.toast.show(err.message, 'error'),
+        // HTTP-ошибки (лимит запусков и др.) уже показал apiErrorInterceptor.
+        error: (err: Error) => {
+          if (!(err instanceof HttpErrorResponse)) this.toast.show(err.message, 'error');
+        },
       });
   }
 }

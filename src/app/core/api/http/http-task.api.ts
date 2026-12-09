@@ -2,7 +2,7 @@ import { HttpClient } from '@angular/common/http';
 import { inject, Injectable } from '@angular/core';
 import { distinctUntilChanged, map, merge, Observable, scan, shareReplay, Subject, tap } from 'rxjs';
 import { NewTaskInput, Task } from '../../models';
-import { TaskApi } from '../task.api';
+import { GithubIssueRef, TaskApi } from '../task.api';
 import { ApiUrl } from './api-url';
 import { eventStream } from './event-stream';
 import { applyTaskEvent, TaskStreamEvent, upsert } from './task-events';
@@ -61,6 +61,10 @@ export class HttpTaskApi extends TaskApi {
 
   addComment(id: string, text: string): Observable<Task> {
     return this.post(`/tasks/${id}/comments`, { text });
+  }
+
+  importFromGithub(ref: GithubIssueRef): Observable<Task> {
+    return this.post('/tasks/import', ref);
   }
 
   private post(path: string, body: unknown): Observable<Task> {

@@ -1,22 +1,27 @@
 <input #file type="file" accept="application/json,.json" hidden (change)="onFile($event)" />
 
 <ng-template #items>
-  <button type="button" class="item" role="menuitem" (click)="save()">
-    <span class="item__icon" aria-hidden="true">↓</span>
-    <span><b>Сохранить сессию</b><small>Скачать JSON со всеми задачами</small></span>
-  </button>
-  <button type="button" class="item" role="menuitem" (click)="pick('load')">
-    <span class="item__icon" aria-hidden="true">↑</span>
-    <span><b>Загрузить сессию</b><small>Заменить задачи задачами из файла</small></span>
-  </button>
-  <button type="button" class="item" role="menuitem" (click)="pick('merge')">
-    <span class="item__icon" aria-hidden="true">⇄</span>
-    <span><b>Объединить с файлом</b><small>Слить по ID, остаётся более свежая версия</small></span>
-  </button>
-  @if (shared) {
+  @if (!shared) {
+    <button type="button" class="item" role="menuitem" (click)="save()">
+      <span class="item__icon" aria-hidden="true">↓</span>
+      <span><b>Сохранить сессию</b><small>Скачать JSON со всеми задачами</small></span>
+    </button>
+    <button type="button" class="item" role="menuitem" (click)="pick('load')">
+      <span class="item__icon" aria-hidden="true">↑</span>
+      <span><b>Загрузить сессию</b><small>Заменить задачи задачами из файла</small></span>
+    </button>
+    <button type="button" class="item" role="menuitem" (click)="pick('merge')">
+      <span class="item__icon" aria-hidden="true">⇄</span>
+      <span><b>Объединить с файлом</b><small>Слить по ID, остаётся более свежая версия</small></span>
+    </button>
+  } @else {
     <button type="button" class="item" role="menuitem" (click)="invite()">
       <span class="item__icon" aria-hidden="true">🔗</span>
       <span><b>Пригласить по ссылке</b><small>Скопировать ссылку на рабочее пространство</small></span>
+    </button>
+    <button type="button" class="item" role="menuitem" (click)="logout()">
+      <span class="item__icon" aria-hidden="true">⎋</span>
+      <span><b>Выйти</b><small>Завершить сеанс в этом браузере</small></span>
     </button>
   }
 </ng-template>

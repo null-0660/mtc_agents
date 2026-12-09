@@ -115,6 +115,7 @@ export class ChatThreadComponent {
   }
 
   protected run(): void {
-    this.api.run(this.id()).subscribe();
+    // Ошибки (в т.ч. лимит запусков 402/429) показывает apiErrorInterceptor.
+    this.api.run(this.id()).subscribe({ error: () => undefined });
   }
 }

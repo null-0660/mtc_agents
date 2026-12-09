@@ -52,6 +52,7 @@ export class BoardPage {
   });
 
   protected run(id: string): void {
-    this.api.run(id).subscribe();
+    // Ошибки (в т.ч. лимит запусков 402/429) показывает apiErrorInterceptor.
+    this.api.run(id).subscribe({ error: () => undefined });
   }
 }

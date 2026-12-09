@@ -102,6 +102,10 @@ export class LocalTaskApi extends TaskApi {
     return this.result(id);
   }
 
+  importFromGithub(): Observable<Task> {
+    return throwError(() => new Error('Импорт из GitHub доступен только при работе с бэкендом.'));
+  }
+
   private decide(id: string, kind: CommentKind, text: string): void {
     const user = this.session.user();
     if (!user) return;
