@@ -10,10 +10,13 @@ type WireArticle = Omit<KnowledgeArticle, 'body'> & { body: string | string[] };
 
 const LINE_BREAK = /\r?\n/;
 
-const toArticle = (a: WireArticle): KnowledgeArticle => ({
-  ...a,
-  body: typeof a.body === 'string' ? a.body.split(LINE_BREAK) : a.body,
-});
+/** Заголовок статьи показывается отдельно — из текста убираем первый `# …`, как в локальном режиме. */
+const toArticle = (a: WireArticle): KnowledgeArticle => {
+  const lines = typeof a.body === 'string' ? a.body.split(LINE_BREAK) : a.body;
+  const titleAt = lines.findIndex((l) => /^#\s+/.test(l));
+  const body = titleAt >= 0 ? [...lines.slice(0, titleAt), ...lines.slice(titleAt + 1)] : lines;
+  return { ...a, body };
+};
 
 @Injectable()
 export class HttpKnowledgeApi extends KnowledgeApi {
