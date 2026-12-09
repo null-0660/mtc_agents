@@ -1,8 +1,11 @@
 """Клиент GitHub REST API: пользователь, репозитории, Issues, загрузка файлов ветки."""
 import json
 import logging
+import os
 import re
 import shutil
+import subprocess
+import tempfile
 import threading
 import time
 from pathlib import Path
@@ -146,7 +149,43 @@ def team_issues() -> list[dict]:
 
 
 def download_tree(repo: str, branch: str, prefix: str, target: Path, token: str | None = None) -> int:
-    """Скачать файлы ветки из папки prefix в target (через API дерева и raw-файлы)."""
+    """Скачать файлы ветки из папки prefix в target: git clone, а если git недоступен — API дерева и raw-файлы."""
+    if shutil.which("git"):
+        try:
+            return _clone_tree(repo, branch, prefix, target)
+        except GitHubError as e:
+            log.warning("git clone %s@%s: %s — пробую GitHub API", repo, branch, e.message)
+    return _api_tree(repo, branch, prefix, target, token)
+
+
+def _clone_tree(repo: str, branch: str, prefix: str, target: Path) -> int:
+    url = f"{get_settings().github_git_url.rstrip('/')}/{repo}.git"
+    with tempfile.TemporaryDirectory(prefix="trinity-clone-") as tmpdir:
+        checkout = Path(tmpdir) / "repo"
+        try:
+            subprocess.run(["git", "clone", "--depth", "1", "--single-branch", "--branch", branch, url, str(checkout)],
+                           check=True, capture_output=True, timeout=180,
+                           env={**os.environ, "GIT_TERMINAL_PROMPT": "0"})
+        except (subprocess.CalledProcessError, subprocess.TimeoutExpired, OSError) as e:
+            raise GitHubError(f"Не удалось клонировать ветку {branch}") from e
+        source = checkout / prefix.rstrip("/") if prefix else checkout
+        if not source.is_dir():
+            raise GitHubError(f"В ветке {branch} нет папки {prefix}")
+        shutil.rmtree(source / ".git", ignore_errors=True)
+        files = sum(1 for f in source.rglob("*") if f.is_file())
+        if not files:
+            raise GitHubError(f"В ветке {branch} нет файлов в {prefix or 'корне'}")
+        tmp = target.with_name(target.name + ".tmp")
+        if tmp.exists():
+            shutil.rmtree(tmp)
+        shutil.copytree(source, tmp)
+    if target.exists():
+        shutil.rmtree(target)
+    tmp.rename(target)
+    return files
+
+
+def _api_tree(repo: str, branch: str, prefix: str, target: Path, token: str | None = None) -> int:
     s = get_settings()
     r = request("GET", f"/repos/{repo}/git/trees/{quote(branch, safe='')}", token, params={"recursive": "1"})
     tree = _json(r, f"Ветка {branch} не найдена в {repo}")

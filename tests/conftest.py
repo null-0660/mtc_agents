@@ -24,6 +24,7 @@ def settings(tmp_path, monkeypatch):
         # Сеть в тестах не используется: GitHub недоступен
         "GITHUB_API_URL": "http://127.0.0.1:9",
         "GITHUB_RAW_URL": "http://127.0.0.1:9",
+        "GITHUB_GIT_URL": "http://127.0.0.1:9",
         "FREE_RUNS_PER_DAY": "5",
         "RUN_TIMEOUT_MIN": "2",
     }.items():

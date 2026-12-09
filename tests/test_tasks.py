@@ -84,3 +84,15 @@ def test_import_duplicate(client, monkeypatch):
     assert task["source"] == {"repo": "acme/data", "number": 7, "url": "https://github.com/acme/data/issues/7"}
     assert task["humanEstimateMin"] == 300
     assert client.post(f"{API}/tasks/import", json={"repo": "acme/data", "number": 7}).status_code == 409
+
+
+def test_control_tasks_load_later_if_github_was_down(client, monkeypatch, team_issues):
+    from app.services import github
+
+    monkeypatch.setattr(github, "team_issues", lambda: [])
+    register(client, email="late@example.com")
+    assert client.get("/api/v1/tasks").json() == []
+    monkeypatch.setattr(github, "team_issues", lambda: team_issues)
+    titles = [t["title"] for t in client.get("/api/v1/tasks").json()]
+    assert len(titles) == len(team_issues)
+    assert len(client.get("/api/v1/tasks").json()) == len(team_issues)  # повторно не импортируются

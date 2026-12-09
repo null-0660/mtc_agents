@@ -42,6 +42,8 @@ class Settings(BaseSettings):
     github_project_number: int = 0
     github_api_url: str = "https://api.github.com"
     github_raw_url: str = "https://raw.githubusercontent.com"
+    # Ветки команды скачиваются через git clone (без лимита GitHub API), API — запасной путь
+    github_git_url: str = "https://github.com"
     issues_cache_min: int = 30
 
     # Локальная папка с агентами вместо скачивания ветки LLM (разработка, тесты)

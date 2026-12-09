@@ -23,6 +23,9 @@ ENV PYTHONDONTWRITEBYTECODE=1 \
     COOKIE_SECURE=true \
     PORT=8000
 
+# git — ветки команды скачиваются через git clone, без лимита запросов GitHub API
+RUN apt-get update && apt-get install -y --no-install-recommends git ca-certificates  && rm -rf /var/lib/apt/lists/*
+
 WORKDIR /srv
 COPY requirements.txt .
 RUN pip install -r requirements.txt
@@ -31,6 +34,11 @@ COPY --from=web /web/dist/trinity/browser ./web
 
 RUN useradd --create-home --uid 1000 trinity && mkdir -p /data && chown trinity:trinity /data
 USER trinity
+
+# Агенты (ветка LLM), база знаний (docs), ML-проект (ML) и задачи команды попадают в образ при сборке:
+# сайт работает сразу, даже если GitHub недоступен. Обновить — пересобрать без кэша (Clear build cache & deploy).
+ARG TEAM_SNAPSHOT=1
+RUN python -m app.services.runtime --refresh || echo "Материалы команды будут скачаны при первом запуске"
 
 EXPOSE 8000
 HEALTHCHECK --interval=30s --timeout=5s CMD python -c "import os, urllib.request; urllib.request.urlopen(f'http://127.0.0.1:{os.environ[\"PORT\"]}/api/v1/health')"

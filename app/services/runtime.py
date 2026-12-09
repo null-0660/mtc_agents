@@ -106,6 +106,8 @@ def main() -> None:
     logging.basicConfig(level=logging.INFO)
     for fn in (agents_dir, kb_dir, ml_dir):
         print(fn(force=args.refresh))
+    # Снимок контрольных задач команды: если позже GitHub API будет недоступен, используется он
+    print("Контрольных задач команды:", len(github.team_issues()))
 
 
 if __name__ == "__main__":

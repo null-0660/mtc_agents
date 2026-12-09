@@ -21,6 +21,7 @@ from app.services.tasks import (
     add_event,
     author,
     find_task,
+    import_control_tasks,
     list_tasks,
     new_task,
     publish_task,
@@ -48,7 +49,16 @@ def _done(db: Session, user: User, task: Task) -> dict:
 
 @router.get("")
 def get_tasks(user: User = Depends(current_user), db: Session = Depends(get_db)) -> list[dict]:
-    return [task_out(t, user) for t in list_tasks(db, user)]
+    tasks = list_tasks(db, user)
+    team_repo = get_settings().team_repo
+    # Контрольные задачи не загрузились при регистрации (GitHub был недоступен) — догружаем
+    if not any(t.source_repo == team_repo for t in tasks):
+        issues = github.team_issues()
+        if issues:
+            import_control_tasks(db, user, issues, team_repo)
+            db.commit()
+            tasks = list_tasks(db, user)
+    return [task_out(t, user) for t in tasks]
 
 
 @router.post("", status_code=status.HTTP_201_CREATED)
