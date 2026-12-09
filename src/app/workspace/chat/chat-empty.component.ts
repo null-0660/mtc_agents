@@ -1,15 +1,16 @@
-import { ChangeDetectionStrategy, Component, inject, viewChild } from '@angular/core';
+import { ChangeDetectionStrategy, Component, inject, signal, viewChild } from '@angular/core';
 import { Router } from '@angular/router';
 import { TaskApi } from '../../core/api';
 import { TASK_SUGGESTIONS } from '../../core/data/seed-tasks';
 import { HttpErrorResponse } from '@angular/common/http';
 import { ToastService } from '../../core/services/toast.service';
+import { GithubImportModalComponent } from '../github-import/github-import-modal.component';
 import { ComposerComponent, ComposerSubmit } from './composer.component';
 
 /** Пустой чат: «С чего начнём?» + подсказки + поле ввода. */
 @Component({
   selector: 'app-chat-empty',
-  imports: [ComposerComponent],
+  imports: [ComposerComponent, GithubImportModalComponent],
   template: `
     <div class="intro">
       <h2 class="title">С чего начнём?</h2>
@@ -18,9 +19,11 @@ import { ComposerComponent, ComposerSubmit } from './composer.component';
         @for (s of suggestions; track s.title) {
           <button type="button" class="chip chip--button" (click)="composer().fill(s.title)">{{ s.title }}</button>
         }
+        <button type="button" class="chip chip--button chip--outline" (click)="importOpen.set(true)">↓ Импорт из GitHub Issues</button>
       </div>
     </div>
     <app-composer (submitted)="create($event)" />
+    <app-github-import-modal [open]="importOpen()" (closed)="importOpen.set(false)" />
   `,
   styles: `
     :host {
@@ -63,6 +66,7 @@ export class ChatEmptyComponent {
   private readonly toast = inject(ToastService);
   protected readonly composer = viewChild.required(ComposerComponent);
   protected readonly suggestions = TASK_SUGGESTIONS;
+  protected readonly importOpen = signal(false);
 
   protected create(e: ComposerSubmit): void {
     this.api

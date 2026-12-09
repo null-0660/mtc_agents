@@ -4,6 +4,7 @@ import { RouterLink } from '@angular/router';
 import { TaskApi } from '../../core/api';
 import { AGENT_TYPES, AgentType, Task, TaskStatus } from '../../core/models';
 import { AGENT_PROFILES } from '../../core/data/agents.data';
+import { GithubImportModalComponent } from '../github-import/github-import-modal.component';
 import { TaskCardComponent } from './task-card.component';
 
 interface Column {
@@ -22,7 +23,7 @@ const COLUMNS: Column[] = [
 
 @Component({
   selector: 'app-board-page',
-  imports: [RouterLink, TaskCardComponent],
+  imports: [RouterLink, TaskCardComponent, GithubImportModalComponent],
   templateUrl: './board.page.html',
   styleUrl: './board.page.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,
@@ -34,6 +35,7 @@ export class BoardPage {
   protected readonly agents = AGENT_TYPES.map((a) => ({ ...AGENT_PROFILES[a], id: a }));
   protected readonly filter = signal<AgentType | null>(null);
   protected readonly query = signal('');
+  protected readonly importOpen = signal(false);
 
   protected readonly columns = computed(() => {
     const f = this.filter();

@@ -22,8 +22,11 @@
     [value]="query()"
     (input)="query.set($any($event.target).value)"
   />
+  <button type="button" class="btn btn--outline btn--sm" (click)="importOpen.set(true)">Импорт из GitHub</button>
   <a routerLink="/workspace/chat" class="btn btn--primary btn--sm">+ Новая задача</a>
 </header>
+
+<app-github-import-modal [open]="importOpen()" (closed)="importOpen.set(false)" />
 
 <div class="board">
   @for (col of columns(); track col.id) {
