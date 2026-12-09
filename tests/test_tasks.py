@@ -1,0 +1,86 @@
+from tests.conftest import register
+
+API = "/api/v1"
+
+
+def _create(client, **kw):
+    body = {"title": "Проверь качество таблицы кликов", "requestedAgent": None, **kw}
+    r = client.post(f"{API}/tasks", json=body)
+    assert r.status_code == 201, r.text
+    return r.json()
+
+
+def test_create_and_get(client):
+    register(client)
+    task = _create(client, description="Пропуски и дубли", requestedAgent="analyst", attachment="clicks.csv")
+    assert task["id"] == "TRI-003"  # после двух контрольных задач
+    assert task["status"] == "new"
+    assert task["requestedAgent"] == "analyst"
+    assert task["agent"] is None
+    assert task["description"] == "Пропуски и дубли\nВложение: clicks.csv"
+    assert task["dataset"] == "impressions"
+    assert task["created"]["by"]["initials"] == "АП"
+    assert task["events"][0]["type"] == "created"
+    for key in ("plan", "steps", "tests", "comments"):
+        assert task[key] == []
+    assert task["commit"] is None and task["report"] is None
+
+    assert client.get(f"{API}/tasks/TRI-003").json()["title"] == task["title"]
+    assert client.get(f"{API}/tasks/TRI-999").status_code == 404
+
+
+def test_tasks_are_private(client):
+    register(client)
+    task = _create(client)
+    client.post(f"{API}/auth/logout")
+    register(client, email="other@example.com")
+    assert client.get(f"{API}/tasks/{task['id']}").status_code == 404
+    ids = [t["id"] for t in client.get(f"{API}/tasks").json()]
+    assert ids == ["TRI-002", "TRI-001"]  # у второго пользователя — только свои контрольные задачи
+
+
+def test_comment_accept_rework_flow(client):
+    register(client)
+    task = _create(client)
+    r = client.post(f"{API}/tasks/{task['id']}/comments", json={"text": "Смотреть только за ноябрь"})
+    assert r.json()["comments"][-1]["kind"] == "comment"
+
+    # Принять можно только задачу на проверке
+    assert client.post(f"{API}/tasks/{task['id']}/accept", json={}).status_code == 409
+    assert client.post(f"{API}/tasks/{task['id']}/rework", json={"comment": "x"}).status_code == 409
+
+
+def test_create_validation(client):
+    register(client)
+    r = client.post(f"{API}/tasks", json={"title": "", "requestedAgent": None})
+    assert r.status_code == 422
+    r = client.post(f"{API}/tasks", json={"title": "x", "requestedAgent": "designer"})
+    assert r.status_code == 422
+
+
+def test_agents_and_metrics_shape(client):
+    register(client)
+    agents = client.get(f"{API}/agents").json()
+    assert [a["id"] for a in agents] == ["orchestrator", "analyst", "data_engineer", "ml_engineer"]
+    assert {"state", "currentTaskId", "tasksTotal", "tasksAccepted", "successRate", "avgDurationMin",
+            "name", "role", "description", "skills", "colorVar"} <= set(agents[0])
+    m = client.get(f"{API}/metrics").json()
+    assert m["total"] == 2 and m["successTarget"] == 0.8
+    assert set(m["perAgent"]) == {"analyst", "data_engineer", "ml_engineer"}
+    assert m["perAgent"]["ml_engineer"]["total"] == 1
+    assert len(m["daily"]) == 7 and m["daily"][-1] == {"label": "Сегодня", "value": 2}
+
+
+def test_import_duplicate(client, monkeypatch):
+    from app.services import github
+
+    register(client)
+    monkeypatch.setattr(github, "get_issue", lambda repo, number, token=None: {
+        "number": number, "title": "DE-1 Подключить витрину покупок", "labels": ["de"], "label": "de",
+        "url": f"https://github.com/{repo}/issues/{number}", "state": "open", "body": "Описание"})
+    r = client.post(f"{API}/tasks/import", json={"repo": "acme/data", "number": 7})
+    assert r.status_code == 201
+    task = r.json()
+    assert task["source"] == {"repo": "acme/data", "number": 7, "url": "https://github.com/acme/data/issues/7"}
+    assert task["humanEstimateMin"] == 300
+    assert client.post(f"{API}/tasks/import", json={"repo": "acme/data", "number": 7}).status_code == 409
