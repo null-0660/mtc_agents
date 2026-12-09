@@ -4,7 +4,7 @@ import { NewTaskInput, Task } from '../models';
 /**
  * Контракт работы с задачами. Компоненты знают только его.
  * Реализации: LocalTaskApi (в браузере) и HttpTaskApi (REST + SSE),
- * выбираются по config.json, см. docs/API.md.
+ * выбираются по config.json, см. docs/INTEGRATION.md.
  */
 export abstract class TaskApi {
   /** Живой список задач (эмитит при каждом изменении). */
