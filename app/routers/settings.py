@@ -1,0 +1,113 @@
+from urllib.parse import urlparse
+
+import httpx
+from fastapi import APIRouter, Depends, HTTPException, status
+from sqlalchemy.orm import Session
+
+from app.config import get_settings
+from app.db import get_db
+from app.deps import current_user
+from app.models import User
+from app.schemas import (
+    GithubSettingsIn,
+    GithubSettingsOut,
+    LlmSettingsIn,
+    LlmSettingsOut,
+    LlmTestOut,
+    PlanOut,
+    SettingsOut,
+)
+from app.security import decrypt, encrypt
+from app.services import github, quota
+
+router = APIRouter(prefix="/settings", tags=["settings"])
+
+
+def settings_out(db: Session, user: User) -> SettingsOut:
+    s = get_settings()
+    own = user.llm_mode == "own"
+    return SettingsOut(
+        llm=LlmSettingsOut(mode=user.llm_mode, base_url=user.llm_base_url if own else None,
+                           model=(user.llm_model or s.llm_model) if own else s.llm_model,
+                           has_key=bool(user.llm_key_enc) if own else bool(s.llm_api_key)),
+        github=GithubSettingsOut(connected=bool(user.gh_token_enc), login=user.gh_login, repo=user.gh_repo),
+        plan=PlanOut(name=user.plan, runs_used_today=quota.runs_used_today(db, user),
+                     runs_limit=quota.runs_limit(user)),
+    )
+
+
+@router.get("", response_model=SettingsOut, response_model_by_alias=True)
+def get_user_settings(user: User = Depends(current_user), db: Session = Depends(get_db)) -> SettingsOut:
+    return settings_out(db, user)
+
+
+@router.put("/llm", response_model=SettingsOut, response_model_by_alias=True)
+def put_llm(body: LlmSettingsIn, user: User = Depends(current_user), db: Session = Depends(get_db)) -> SettingsOut:
+    if body.mode == "server":
+        user.llm_mode = "server"
+    else:
+        if body.base_url:
+            url = urlparse(body.base_url)
+            if url.scheme not in ("http", "https") or not url.netloc:
+                raise HTTPException(422, "Адрес API должен начинаться с http:// или https://")
+        if not body.api_key and not user.llm_key_enc:
+            raise HTTPException(422, "Укажите ключ API")
+        if not (body.model or user.llm_model):
+            raise HTTPException(422, "Укажите модель")
+        user.llm_mode = "own"
+        user.llm_base_url = body.base_url or None
+        user.llm_model = body.model or user.llm_model
+        if body.api_key:
+            user.llm_key_enc = encrypt(body.api_key.strip())
+    db.commit()
+    return settings_out(db, user)
+
+
+@router.post("/llm/test", response_model=LlmTestOut, response_model_by_alias=True)
+def test_llm(user: User = Depends(current_user)) -> LlmTestOut:
+    """Короткий запрос chat/completions к выбранной модели."""
+    s = get_settings()
+    if user.llm_mode == "own":
+        base, key, model = user.llm_base_url, decrypt(user.llm_key_enc), user.llm_model or s.llm_model
+    else:
+        base, key, model = s.llm_base_url, s.llm_api_key, s.llm_model
+    if not key:
+        return LlmTestOut(ok=False, model=model, message="Ключ API не задан")
+    url = (base or "https://api.openai.com/v1").rstrip("/") + "/chat/completions"
+    try:
+        r = httpx.post(url, headers={"Authorization": f"Bearer {key}"}, timeout=30,
+                       json={"model": model, "messages": [{"role": "user", "content": "Ответь одним словом: готов"}],
+                             "max_tokens": 5})
+    except httpx.HTTPError:
+        return LlmTestOut(ok=False, model=model, message="Не удалось подключиться к API модели")
+    if r.status_code != 200:
+        return LlmTestOut(ok=False, model=model, message=f"API модели вернул ошибку {r.status_code}")
+    try:
+        answer = r.json()["choices"][0]["message"]["content"] or ""
+    except (ValueError, KeyError, IndexError):
+        return LlmTestOut(ok=False, model=model, message="API модели вернул ответ в неожиданном формате")
+    return LlmTestOut(ok=True, model=model, message=f"Модель отвечает: {answer.strip()[:100]}")
+
+
+@router.put("/github", response_model=SettingsOut, response_model_by_alias=True)
+def put_github(body: GithubSettingsIn, user: User = Depends(current_user),
+               db: Session = Depends(get_db)) -> SettingsOut:
+    token = body.token.strip()
+    if body.repo and not github.valid_repo(body.repo):
+        raise HTTPException(422, "Репозиторий указывается как owner/name")
+    try:
+        login = github.get_user(token)
+        if body.repo:
+            github.get_repo(token, body.repo)
+    except github.GitHubError as e:
+        raise HTTPException(e.status if e.status < 500 else status.HTTP_502_BAD_GATEWAY, e.message) from None
+    user.gh_token_enc, user.gh_login, user.gh_repo = encrypt(token), login, body.repo or None
+    db.commit()
+    return settings_out(db, user)
+
+
+@router.delete("/github", response_model=SettingsOut, response_model_by_alias=True)
+def delete_github(user: User = Depends(current_user), db: Session = Depends(get_db)) -> SettingsOut:
+    user.gh_token_enc = user.gh_login = user.gh_repo = None
+    db.commit()
+    return settings_out(db, user)
