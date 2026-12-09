@@ -51,12 +51,27 @@ API_UPSTREAM=http://backend:8000
 
 4. `docker compose up --build`. Фронтенд пересобирать не нужно — меняются только переменные.
 
-Для локальной разработки: `public/config.json` → `{ "api": "http", "apiUrl": "http://localhost:8000/api/v1" }`.
+Для локальной разработки скопируйте `public/config.dev-http.example.json` в `public/config.json`
+(`{ "api": "http", "apiUrl": "http://localhost:8000/api/v1" }`). В репозитории `config.json` остаётся `local` —
+GitHub Pages работает без бэкенда. Бэкенд на другом порту должен разрешить CORS с `credentials` для `http://localhost:4200`.
 
 ## Контракт API
 
-JSON, даты — ISO 8601. Модели — `src/app/core/models/`.
+JSON, даты — ISO 8601. Модели — `src/app/core/models/`. Ошибки — `{ "detail": "…" }`, сайт показывает `detail`.
 Заголовки каждого запроса: `X-Trinity-Author-Id`, `X-Trinity-Author-Name` (в `encodeURIComponent`).
+Аккаунты, настройки и GitHub — в `docs/API.md` ветки `backend`.
+
+### Аккаунты и настройки (режим http)
+
+- Сессия — httpOnly-cookie: все запросы идут с `withCredentials`, SSE — `EventSource(url, { withCredentials: true })`.
+- `/workspace` пускает только после `GET /auth/me` (один раз за вкладку). Любой `401` → `/login?returnUrl=…`.
+- `/login` — вход и регистрация (`?mode=register`): `POST /auth/login`, `POST /auth/register`; выход — `POST /auth/logout`.
+- `/workspace/settings` — тариф (`plan`), модель ИИ (`PUT /settings/llm`, `POST /settings/llm/test`),
+  GitHub (`PUT/DELETE /settings/github`, `GET /github/repos`).
+- Импорт: доска и пустой чат → `GET /github/issues?repo=` → `POST /tasks/import { repo?, number }`.
+- `402` / `429` при запуске задачи — лимит запусков, сайт показывает `detail`.
+
+В режиме `local` всё это заменяют `LocalAuthApi` (вход по имени), `LocalSettingsApi` (localStorage) и `LocalGithubApi` (пусто).
 
 ### Задачи
 
@@ -105,6 +120,7 @@ SSE `GET /tasks/stream`, в `data` — JSON одного события:
 
 ## Безопасность
 
-- Ключи LLM и токены GitHub — только в `.env` бэкенда, не в браузере и не в образе фронтенда.
+- Ключи LLM и токены GitHub — в `.env` бэкенда или в настройках пользователя: браузер отправляет их один раз,
+  бэкенд хранит зашифрованными и обратно не отдаёт. В образе фронтенда секретов нет.
 - Браузер ходит только на свой домен (`/api/` через nginx) — без CORS и открытых адресов бэкенда.
 - Изменения кода агентом — в отдельной ветке `agent/<задача>`, в `main` только после приёмки человеком.
