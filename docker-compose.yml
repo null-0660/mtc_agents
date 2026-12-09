@@ -1,0 +1,31 @@
+# Бэкенд + фронтенд. Фронтенд собирается из ветки frontend и проксирует /api/ на бэкенд,
+# поэтому браузер ходит на один адрес, без CORS.
+services:
+  backend:
+    build: .
+    image: trinity-backend
+    env_file: .env
+    environment:
+      DATA_DIR: /data
+      CORS_ORIGINS: ${CORS_ORIGINS:-http://localhost:8080}
+    volumes:
+      - trinity-data:/data
+    expose:
+      - "8000"
+    restart: unless-stopped
+
+  web:
+    build: https://github.com/null-0660/mtc_agents.git#frontend
+    image: trinity-web
+    ports:
+      - "${WEB_PORT:-8080}:80"
+    environment:
+      TRINITY_API: http
+      TRINITY_API_URL: /api/v1
+      API_UPSTREAM: http://backend:8000
+    depends_on:
+      - backend
+    restart: unless-stopped
+
+volumes:
+  trinity-data:
