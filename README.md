@@ -1,2 +1,118 @@
-# mtc_agents
-N
+# TRINITY — бэкенд
+
+API рабочего места ML-команды: пользователь ставит задачу, Orchestrator передаёт её одному из агентов
+(Data Analyst, Data Engineer, ML Engineer), агент планирует, пишет код, гоняет тесты и сдаёт отчёт,
+человек принимает работу или возвращает на доработку.
+
+Бэкенд хранит пользователей и задачи, запускает агентов из ветки `LLM`, транслирует их шаги на сайт
+через SSE и считает метрики. Контракт — [docs/API.md](docs/API.md).
+
+## Стек
+
+Python 3.12, FastAPI, SQLAlchemy 2 (SQLite по умолчанию, PostgreSQL через `DATABASE_URL`),
+pydantic-settings, bcrypt, PyJWT, Fernet (`cryptography`), httpx, pytest.
+
+## Как устроено
+
+```
+app/
+  main.py, config.py, db.py, models.py, schemas.py, security.py, deps.py
+  routers/          auth, settings, github, tasks, stream (SSE), agents (+ metrics), knowledge, health
+  services/
+    runner.py       очередь запусков: процесс агента, чтение лога шагов, итог задачи
+    runtime.py      кэш агентов (ветка LLM), базы знаний (docs) и ML-проекта (ML), папка запуска
+    events.py       шина событий для SSE
+    github.py       GitHub API: токен, репозитории, Issues, загрузка веток
+    tasks.py, metrics.py, knowledge.py, quota.py
+  agent_overlay/
+    tools.py        инструменты агентов в реализации бэкенда (контракт ветки LLM)
+tests/              pytest; агент заменён скриптом tests/fake_agents/run.py — тесты не требуют LLM и сети
+```
+
+Запуск агента (`POST /tasks/:id/run`):
+
+1. Проверяется лимит тарифа, задача переходит в `in_progress`, запуск ставится в очередь
+   (`MAX_CONCURRENT_RUNS` рабочих потоков).
+2. Собирается папка запуска `DATA_DIR/runs/<пользователь>/<задача>-<попытка>/`: копия агентов из ветки `LLM`,
+   поверх неё — `app/agent_overlay/tools.py`, материалы команды (база знаний и ML-проект).
+3. Запускается `python run.py TRI-…` тем же интерпретатором, что и бэкенд. Ключ LLM — пользователя (тариф `own_key`)
+   или сервера (тариф `free`), токен GitHub — пользователя, если он подключён.
+4. Строки `logs/<задача>.jsonl` (формат `AgentStep` сайта) сохраняются в задаче и уходят в SSE:
+   `running` → `step.started`, `done`/`error` → `step.finished`; результаты тестов — `test.result`.
+5. По завершении задача получает статус `review`, отчёт, тесты, коммит и данные запуска (`Task.run`).
+   Если агент упал или превысил `RUN_TIMEOUT_MIN`, добавляется шаг с ошибкой и комментарий «нужна помощь человека».
+
+Код агента сохраняется в ветку `agent/<задача>` репозитория пользователя (GitHub Git Data API).
+Если GitHub не подключён, изменённые файлы доступны архивом: `GET /tasks/:id/archive`.
+
+При регистрации пользователю импортируются контрольные задачи — открытые Issues `TEAM_REPO` с метками
+`quality`, `de`, `ml` (`TRI-001`…`TRI-015`). Если GitHub недоступен, регистрация проходит без них.
+
+## Локальный запуск
+
+```bash
+python -m venv .venv
+.venv\Scripts\activate            # Linux/macOS: source .venv/bin/activate
+pip install -r requirements.txt
+copy .env.example .env            # Linux/macOS: cp; впишите LLM_API_KEY и SECRET_KEY
+uvicorn app.main:app --reload --port 8000
+```
+
+Проверка: `http://localhost:8000/api/v1/health`, документация OpenAPI — `http://localhost:8000/api/v1/docs`.
+
+Тесты: `python -m pytest -q`.
+
+Обновить кэш агентов, базы знаний и ML-проекта после изменений в ветках команды:
+`python -m app.services.runtime --refresh`.
+
+## Переменные окружения
+
+| Переменная | По умолчанию | Назначение |
+|---|---|---|
+| `SECRET_KEY` | создаётся в `DATA_DIR/secret.key` | подпись JWT и ключ шифрования секретов |
+| `FERNET_KEY` | из `SECRET_KEY` | отдельный ключ Fernet для токенов и ключей пользователей |
+| `DATABASE_URL` | `sqlite:///DATA_DIR/trinity.db` | например `postgresql+psycopg://user:pass@host/db` |
+| `DATA_DIR` | `data` | база SQLite, кэш материалов команды, папки запусков |
+| `COOKIE_SECURE` | `false` | `true` при работе по HTTPS |
+| `CORS_ORIGINS` | `http://localhost:4200` | адреса фронтенда через запятую |
+| `LLM_BASE_URL`, `LLM_API_KEY`, `LLM_MODEL` | — , — , `gpt-4o-mini` | LLM сервера (OpenAI-совместимый API) для тарифа `free` |
+| `TEAM_REPO` | `null-0660/mtc_agents` | репозиторий с ветками `LLM`, `docs`, `ML` и контрольными задачами |
+| `GITHUB_TOKEN` | — | токен сервера только на чтение: снимает лимит 60 запросов в час |
+| `AGENTS_SRC` | — | локальная папка агентов вместо скачивания ветки `LLM` |
+| `FREE_RUNS_PER_DAY` | `5` | запусков в сутки на ключе сервера |
+| `MAX_CONCURRENT_RUNS` | `1` | одновременных запусков агентов |
+| `RUN_TIMEOUT_MIN` | `15` | предельное время запуска |
+| `CODE_TIMEOUT_SEC` | `120` | предельное время одного скрипта агента |
+
+## Подключение фронтенда
+
+Локально: в ветке `frontend` в `public/config.json` указать
+
+```json
+{ "api": "http", "apiUrl": "http://localhost:8000/api/v1" }
+```
+
+и запустить `npm start` (адрес фронтенда должен быть в `CORS_ORIGINS`). Сессия — httpOnly-cookie
+`trinity_session`, поэтому запросы фронтенда должны отправляться с `withCredentials`.
+
+## Docker
+
+```bash
+cp .env.example .env              # впишите SECRET_KEY и LLM_API_KEY
+docker compose up --build
+```
+
+Поднимаются `backend` и `web` — фронтенд, собранный из `https://github.com/null-0660/mtc_agents.git#frontend`
+с `TRINITY_API=http` и `API_UPSTREAM=http://backend:8000`. Сайт — `http://localhost:8080`, запросы `/api/`
+nginx проксирует на бэкенд (SSE работает: бэкенд отдаёт `X-Accel-Buffering: no`). Данные — в томе `trinity-data`.
+
+## Безопасность
+
+- Пароли — bcrypt; сессия — JWT в httpOnly-cookie (`SameSite=Lax`, `Secure` при `COOKIE_SECURE=true`).
+- Ключи LLM и токены GitHub пользователей хранятся зашифрованными (Fernet) и не возвращаются в ответах API.
+- Каждый пользователь видит только свои задачи, метрики и поток событий.
+- Код, написанный агентом, запускается в рабочей папке задачи с ограничением времени и очищенным окружением:
+  без ключа LLM, токена GitHub и секретов сервера. Пути файлов агента проверяются на выход за пределы рабочей папки.
+- Это не изоляция уровня ОС: сгенерированный код выполняется с правами процесса бэкенда.
+  Для эксплуатации запускайте бэкенд в Docker (отдельный пользователь, только том `/data`) и не храните `.env`
+  внутри `DATA_DIR`.
