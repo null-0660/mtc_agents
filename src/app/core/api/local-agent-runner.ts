@@ -43,7 +43,7 @@ export class LocalAgentRunner {
         attempt,
         dataset,
         plan: [],
-        steps: buildSteps(agent, dataset, attempt),
+        steps: buildSteps(agent, dataset, attempt, t.id),
         tests: [],
         commit: null,
         report: null,
@@ -98,7 +98,7 @@ export class LocalAgentRunner {
     // running
     if (step.kind === 'test') {
       const agent = task.agent ?? routeAgent(task.title);
-      const all = buildTests(agent, task.dataset);
+      const all = buildTests(agent, task.dataset, task.id);
       if (task.tests.length < all.length) {
         this.session.updateTask(taskId, (t) => ({ ...t, tests: all.slice(0, t.tests.length + 1) }));
         this.schedule(taskId, TEST_TICK_MS);
@@ -130,7 +130,7 @@ export class LocalAgentRunner {
           break;
         }
         case 'plan':
-          next.plan = buildPlan(agent, t.dataset);
+          next.plan = buildPlan(agent, t.dataset, t.id);
           break;
         case 'commit':
           next.commit = buildCommit(t.id, agent, t.title, t.dataset, t.attempt);
@@ -139,7 +139,7 @@ export class LocalAgentRunner {
           );
           break;
         case 'report':
-          next.report = buildReport(agent, t.dataset);
+          next.report = buildReport(agent, t.dataset, t.id);
           break;
         case 'ready': {
           const started = t.steps[0]?.startedAt ?? t.created.at;

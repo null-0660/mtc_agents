@@ -1,101 +1,123 @@
 import { AgentStep, AgentType, Commit, Report, StepKind, TestResult } from '../models';
 import { fakeSha } from '../utils/id';
+import { controlTask, ControlTask, TEAM_REPO_URL } from './control-tasks';
+import { kbFilesFor } from './knowledge.data';
 
 /**
- * «Сценарии» агентов для локального режима: из заголовка задачи собирают
- * правдоподобный план, шаги, тесты, отчёт и коммит.
- * На бэкенде всё это будет приходить от настоящих агентов.
+ * «Сценарии» агентов для локального режима (без бэкенда).
+ * Контрольные задачи берут план, файл результата и тесты из Issue / карточки задачи;
+ * для задач, поставленных в чате, — из базы знаний (03_quality_rules, 05_data_marts, 06_ml_models)
+ * и тестов ML-проекта (ветка ML, tests/). Цифр результата сценарии не придумывают:
+ * их даёт только настоящий агент через бэкенд.
+ * Цикл и правила — как в agents/README.md ветки LLM.
  */
 
-export const DATASETS = ['clicks', 'impressions', 'users', 'rtb_requests', 'purchases_mart'] as const;
+/** Таблицы из docs/data_dictionary.md ветки ML + витрины из 05_data_marts.md. */
+export const DATASETS = ['users', 'ads', 'rtb_requests', 'impressions', 'mart_ad_performance', 'mart_user_features'] as const;
 
-export const REPO_URL = 'https://github.com/null-0660/mtc_agents';
+export const REPO_URL = TEAM_REPO_URL;
 
-const ROUTES: { agent: AgentType; re: RegExp }[] = [
-  { agent: 'ml_engineer', re: /модел|признак|ctr|предсказ|обуч|калибр|lightgbm|baseline|roc|auc|logloss/i },
-  { agent: 'data_engineer', re: /подключ|витрин|источник|загруз|etl|пайплайн|справочник|s3|kafka|инкремент/i },
-  { agent: 'analyst', re: /качеств|дубл|пропуск|аномал|провер|свер|выброс/i },
+/** Правила цикла агента (agents/README.md, ветка LLM). */
+export const AGENT_LIMITS = { llmCalls: 25, failedTestRuns: 3 } as const;
+
+export const AGENT_RULES: string[] = [
+  'Сначала план (план, спецификация, критерии готовности) — только потом файлы и запуск кода.',
+  'Сдать работу можно только после успешного прогона тестов; после правки кода тесты прогоняются заново.',
+  'Файлы в tests/ менять нельзя.',
+  'Нет автотестов в задаче — агент не начинает работу и сразу отдаёт задачу человеку.',
+  `Лимиты: ${AGENT_LIMITS.llmCalls} обращений к модели и ${AGENT_LIMITS.failedTestRuns} упавших прогона тестов — дальше задача уходит на проверку с пометкой, что нужна помощь человека.`,
 ];
 
-/** Как Orchestrator выбирает агента в локальном режиме — по ключевым словам. */
+const ROUTES: { agent: AgentType; re: RegExp }[] = [
+  { agent: 'ml_engineer', re: /модел|признак|ctr|предсказ|обуч|порог|дрейф|сдвиг|psi|сегмент|baseline|roc|auc|\bml\b/i },
+  { agent: 'data_engineer', re: /подключ|витрин|mart_|источник|загруз|etl|пайплайн|батч|kafka|инкремент|идемпотент|\bde\b/i },
+  { agent: 'analyst', re: /качеств|дубл|пропуск|аномал|провер|свер|выброс|целостност|quality/i },
+];
+
+/** Как Orchestrator выбирает агента в локальном режиме — по ключевым словам (на бэкенде — метка Issue или LLM). */
 export function routeAgent(title: string): AgentType {
   return ROUTES.find((r) => r.re.test(title))?.agent ?? 'analyst';
 }
 
 export function guessDataset(title: string, agent: AgentType): string {
   const t = title.toLowerCase();
-  if (/покуп/.test(t)) return 'purchases_mart';
-  if (/rtb/.test(t)) return 'rtb_requests';
-  if (/показ/.test(t)) return 'impressions';
+  const named = DATASETS.find((d) => t.includes(d));
+  if (named) return named;
   if (/пользоват|профил/.test(t)) return 'users';
-  if (/клик|ctr/.test(t)) return 'clicks';
-  return agent === 'data_engineer' ? 'new_source' : 'clicks';
+  if (/объявлен|реклам|кампани/.test(t)) return agent === 'data_engineer' ? 'mart_ad_performance' : 'ads';
+  if (/rtb|аукцион|запрос/.test(t)) return 'rtb_requests';
+  if (/показ|клик|ctr|конверс/.test(t)) return 'impressions';
+  return agent === 'data_engineer' ? 'new_source' : 'impressions';
 }
 
-export function buildPlan(agent: AgentType, dataset: string): string[] {
+export function buildPlan(agent: AgentType, dataset: string, taskId?: string): string[] {
+  const c = controlTask(taskId);
+  if (c) return c.plan;
   switch (agent) {
     case 'analyst':
       return [
-        `Загрузить таблицу ${dataset} и описать схему`,
-        'Посчитать пропуски по каждой колонке',
-        'Найти полные и частичные дубли по ключу события',
-        'Проверить аномалии: выбросы, всплески по дням, невалидные значения',
-        'Собрать отчёт: что критично, что можно оставить',
+        `Найти схему ${dataset} в 02_tables.md и правила в 03_quality_rules.md`,
+        'Проверить полноту и уникальность ключей',
+        'Проверить валидность значений, диапазонов и категорий',
+        'Проверить согласованность и ссылочную целостность',
+        'Зафиксировать проблемные строки: количество, доля, примеры ID; прогнать автотесты',
       ];
     case 'data_engineer':
       return [
-        `Изучить источник ${dataset} и описать контракт данных`,
-        'Создать DDL таблицы и партиционирование по дате',
-        'Написать загрузку (инкрементально по event_date)',
-        'Добавить проверки: схема, количество строк, ключи',
-        'Обновить статью в базе знаний',
+        `Extract: прочитать ${dataset} с обработкой пустых и битых записей`,
+        'Transform: привести типы и названия колонок к 02_tables.md, дедуплицировать по ключу',
+        'Load: сохранить результат идемпотентно — повторный запуск не создаёт дублей',
+        'Прогнать автотесты',
       ];
     case 'ml_engineer':
       return [
-        'Зафиксировать baseline: текущая модель CTR и её ROC-AUC',
-        'Собрать новые признаки из clicks + impressions + users',
-        'Обучить модель на тех же сплитах',
-        'Сравнить с baseline на отложенной выборке',
-        'Описать результат и риски',
+        'Зафиксировать baseline-метрику модели CTR (target — impressions.clicked)',
+        'Изменить признаки или модель без утечки: без clicked, converted и идентификаторов',
+        'Обучить с тем же seed и тем же разбиением train / validation / test',
+        'Сравнить «было → стало» и прогнать автотесты, не меняя tests/',
       ];
   }
 }
 
 const CODE_FILE: Record<AgentType, (ds: string) => string> = {
-  analyst: (ds) => `checks/${ds}_quality.py`,
-  data_engineer: (ds) => `pipelines/${ds}/load.sql`,
-  ml_engineer: () => 'models/ctr/features.py',
+  analyst: (ds) => `analytics/dq_${ds}.py`,
+  data_engineer: (ds) => `de/${ds}.py`,
+  ml_engineer: () => 'src/mts_ml/features.py',
 };
 
-const TESTS: Record<AgentType, (ds: string) => string[]> = {
-  analyst: (ds) => [
-    `${ds}: схема совпадает с контрактом`,
-    'пропуски посчитаны по всем колонкам',
-    'дубли по event_id найдены',
-    'аномалии по дням размечены',
-    'отчёт воспроизводится на срезе',
-    'нет обращений к проду на запись',
+/** Тесты ML-проекта (ветка ML, tests/) — для задач, поставленных в чате. */
+const PROJECT_TESTS: Record<AgentType, string[]> = {
+  analyst: [
+    'test_validation.py::test_validator_detects_invalid_age_bid_and_foreign_key',
+    'test_validation.py::test_validator_detects_duplicate_primary_key',
+    'test_validation.py::test_validator_detects_invalid_category',
+    'test_validation.py::test_validator_detects_null_required_value',
+    'test_validation.py::test_validator_detects_inconsistent_campaign_dates',
+    'test_validation.py::test_validator_detects_request_impression_mismatch',
   ],
-  data_engineer: (ds) => [
-    `DDL ${ds} применяется без ошибок`,
-    'загрузка идемпотентна',
-    'число строк совпадает с источником',
-    'первичный ключ уникален',
-    'партиции по event_date созданы',
-    'статья в базе знаний обновлена',
+  data_engineer: [
+    'test_synthetic_data.py::test_generator_is_deterministic',
+    'test_synthetic_data.py::test_generator_produces_expected_population_and_valid_links',
+    'test_synthetic_data.py::test_conversions_only_follow_clicks',
+    'test_validation.py::test_validator_returns_clear_errors_for_missing_table',
+    'test_validation.py::test_validator_detects_duplicate_primary_key',
   ],
-  ml_engineer: () => [
-    'признаки без утечки таргета',
-    'сплиты совпадают с baseline',
-    'модель обучается за < 10 мин',
-    'ROC-AUC не ниже baseline',
-    'logloss не выше baseline',
-    'инференс < 5 мс на запрос',
+  ml_engineer: [
+    'test_features.py::test_feature_engineering_is_leakage_safe',
+    'test_features.py::test_base_and_engineered_feature_sets_differ',
+    'test_features.py::test_engineered_features_do_not_reduce_auc_on_fixed_demo_seed',
+    'test_modeling.py::test_temporal_split_is_ordered',
+    'test_modeling.py::test_threshold_search_returns_valid_threshold',
+    'test_modeling.py::test_ctr_model_beats_random_ranker',
   ],
 };
 
-export function buildTests(agent: AgentType, dataset: string): TestResult[] {
-  return TESTS[agent](dataset).map((name, i) => ({
+function testNames(agent: AgentType, c?: ControlTask): string[] {
+  return c?.tests ?? PROJECT_TESTS[agent];
+}
+
+export function buildTests(agent: AgentType, _dataset: string, taskId?: string): TestResult[] {
+  return testNames(agent, controlTask(taskId)).map((name, i) => ({
     name,
     passed: true,
     durationMs: 120 + ((name.length * 37 + i * 91) % 900),
@@ -108,25 +130,22 @@ const AGENT_NAME: Record<AgentType, string> = {
   ml_engineer: 'ML Engineer',
 };
 
-const KB_READ: Record<AgentType, (ds: string) => string> = {
-  analyst: (ds) => `Схема таблицы ${ds}, «Правила качества данных»`,
-  data_engineer: () => '«Как подключать витрину», соглашения по именованию',
-  ml_engineer: () => '«Модель CTR: baseline и метрики», схема clicks и impressions',
-};
-
-/** Шаги в порядке выполнения. Детали заполняются, когда шаг завершён. */
-export function buildSteps(agent: AgentType, dataset: string, attempt: number): AgentStep[] {
-  const file = CODE_FILE[agent](dataset);
-  const tests = TESTS[agent](dataset).length;
+/** Шаги в порядке выполнения (StepKind — как в логе агента). Детали заполняются, когда шаг завершён. */
+export function buildSteps(agent: AgentType, dataset: string, attempt: number, taskId?: string): AgentStep[] {
+  const c = controlTask(taskId);
+  const file = c?.resultFile ?? CODE_FILE[agent](dataset);
+  const tests = testNames(agent, c).length;
+  const command = c?.testCommand ?? 'pytest';
+  const branch = taskId ? `agent/${taskId.toLowerCase()}` : `agent/${agent}`;
   const defs: [StepKind, AgentStep['agent'], string, string][] = [
-    ['route', 'orchestrator', 'Принимаю задачу', `Передаю задачу агенту ${AGENT_NAME[agent]}`],
-    ['read_task', agent, 'Читаю задачу', `Цель понятна, данные: ${dataset}`],
-    ['read_kb', agent, 'Читаю базу знаний', KB_READ[agent](dataset)],
-    ['plan', agent, 'Пишу план', `План из ${buildPlan(agent, dataset).length} пунктов готов`],
-    ['code', agent, 'Пишу код', `${file} — ${90 + dataset.length * 7} строк`],
-    ['test', agent, 'Гоняю тесты', `${tests}/${tests} тестов прошли`],
-    ['commit', agent, 'Сохраняю код в GitHub', `Коммит в ветку agent/${agent}-${dataset}`],
-    ['report', agent, 'Пишу отчёт', 'Отчёт с выводами и метриками готов'],
+    ['route', 'orchestrator', 'Принимаю задачу', `Передаю задачу агенту ${AGENT_NAME[agent]}${c ? ` (метка Issue #${c.issue})` : ''}`],
+    ['read_task', agent, 'Читаю задачу', c ? `Входные данные: ${c.inputs || dataset}` : `Цель понятна, данные: ${dataset}`],
+    ['read_kb', agent, 'Читаю базу знаний', kbFilesFor(agent).join(', ')],
+    ['plan', agent, 'Пишу план', `План из ${buildPlan(agent, dataset, taskId).length} пунктов и критерии готовности`],
+    ['code', agent, 'Пишу код', file],
+    ['test', agent, 'Гоняю тесты', `${command}: ${tests}/${tests} прошли`],
+    ['commit', agent, 'Сохраняю код в GitHub', `Ветка ${branch}`],
+    ['report', agent, 'Пишу отчёт', 'Отчёт для проверки человеком готов'],
     ['ready', 'orchestrator', 'Готово к проверке', attempt > 1 ? `Попытка ${attempt}: замечания учтены` : 'Жду Human Review'],
   ];
   return defs.map(([kind, who, title, detail], i) => ({
@@ -150,64 +169,51 @@ export function buildCommit(taskId: string, agent: AgentType, title: string, dat
   };
 }
 
-/** Отчёт по умолчанию для задач, созданных в сессии. */
-export function buildReport(agent: AgentType, dataset: string): Report {
-  switch (agent) {
-    case 'analyst':
-      return {
-        summary: `Таблица ${dataset} пригодна для работы после очистки: критичных проблем 1, некритичных 2.`,
-        findings: [
-          'Пропуски: 2,1% в user_agent, 0,4% в geo — некритично',
-          'Дубли: 3 812 строк (0,3%) с одинаковым event_id — критично, удалить',
-          'Аномалия: всплеск событий ×4 в 03:00–04:00 одного дня — похоже на бота',
-        ],
-        metrics: [
-          { name: 'Строк проверено', value: 1_284_330, better: 'higher' },
-          { name: 'Доля дублей', value: 0.3, unit: '%', better: 'lower' },
-          { name: 'Доля пропусков', value: 2.5, unit: '%', better: 'lower' },
-        ],
-        artifacts: [
-          { name: `${dataset}_quality.py`, kind: 'py' },
-          { name: `${dataset}_quality_report.md`, kind: 'md' },
-        ],
-      };
-    case 'data_engineer':
-      return {
-        summary: `Источник ${dataset} подключён: таблица создана, загрузка инкрементальная, проверки зелёные.`,
-        findings: [
-          'Партиционирование по event_date, хранение 180 дней',
-          'Ключ: (user_id, event_id), дублей нет',
-          'Добавлена статья в базу знаний со схемой и примерами запросов',
-        ],
-        metrics: [
-          { name: 'Строк загружено', value: 412_908, better: 'higher' },
-          { name: 'Время загрузки', value: 47, unit: 'с', better: 'lower' },
-        ],
-        artifacts: [
-          { name: 'ddl.sql', kind: 'sql' },
-          { name: 'load.sql', kind: 'sql' },
-          { name: 'contract.yaml', kind: 'yaml' },
-        ],
-      };
-    case 'ml_engineer':
-      return {
-        summary: 'Новая модель лучше baseline на отложенной выборке, можно выкатывать на A/B.',
-        findings: [
-          'Добавлено 6 признаков: частота показов, час суток, CTR пользователя за 7 дней',
-          'Наибольший вклад — CTR пользователя за 7 дней',
-          'Утечки таргета не найдено, сплиты как у baseline',
-        ],
-        metrics: [
-          { name: 'ROC-AUC', value: 0.781, baseline: 0.764, better: 'higher' },
-          { name: 'Logloss', value: 0.412, baseline: 0.428, better: 'lower' },
-        ],
-        artifacts: [
-          { name: 'features.py', kind: 'py' },
-          { name: 'train.py', kind: 'py' },
-          { name: 'comparison.ipynb', kind: 'ipynb' },
-        ],
-      };
+const fileName = (path: string) => path.split('/').pop() ?? path;
+
+/**
+ * Отчёт локальной симуляции: что сделано и по каким критериям, без выдуманных цифр.
+ * Контрольная задача — критерии из Issue / карточки; задача из чата — правила базы знаний.
+ */
+export function buildReport(agent: AgentType, dataset: string, taskId?: string): Report {
+  const c = controlTask(taskId);
+  const file = c?.resultFile ?? CODE_FILE[agent](dataset);
+  const artifacts: Report['artifacts'] = [
+    { name: fileName(file), kind: 'py' },
+    { name: 'report.md', kind: 'md' },
+  ];
+  if (c) {
+    return {
+      summary: `Код в ${file}, автотесты прошли (${c.testCommand}). Ниже — критерии приёмки из задачи.`,
+      findings: c.acceptance,
+      metrics: [],
+      artifacts,
+    };
   }
+  const findings: Record<AgentType, string[]> = {
+    analyst: [
+      'Полнота: ключи без NULL / NaN / пустых строк',
+      'Уникальность первичных ключей и событий',
+      'Валидность значений, диапазонов и категорий по 02_tables.md',
+      'Согласованность и ссылочная целостность между таблицами',
+    ],
+    data_engineer: [
+      'Extract: пустые и битые записи не роняют загрузку',
+      'Transform: типы и названия колонок по 02_tables.md, дедупликация по ключу',
+      'Load: повторный запуск не создаёт дублей',
+    ],
+    ml_engineer: [
+      'Нет утечки: clicked, converted и идентификаторы не используются как признаки',
+      'Тот же seed и то же хронологическое разбиение, что у baseline',
+      'Файлы tests/ не менялись',
+    ],
+  };
+  return {
+    summary: `${AGENT_NAME[agent]}: ${dataset} — код в ${file}, автотесты ML-проекта прошли.`,
+    findings: findings[agent],
+    metrics: [],
+    artifacts,
+  };
 }
 
 /** Время по шагам в локальной симуляции, мс. */
