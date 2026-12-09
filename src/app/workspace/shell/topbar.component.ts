@@ -2,7 +2,7 @@ import { ChangeDetectionStrategy, Component, computed, inject, output } from '@a
 import { takeUntilDestroyed, toSignal } from '@angular/core/rxjs-interop';
 import { NavigationEnd, Router, RouterLink, RouterLinkActive } from '@angular/router';
 import { filter, map, startWith } from 'rxjs';
-import { SessionService } from '../../core/services/session.service';
+import { TaskApi } from '../../core/api';
 import { SessionMenuComponent } from '../../shared/session-menu/session-menu.component';
 import { TOP_TABS } from './nav-items';
 
@@ -18,7 +18,7 @@ export class TopbarComponent {
   readonly toggleMenu = output<void>();
 
   private readonly router = inject(Router);
-  private readonly session = inject(SessionService);
+  private readonly tasks = toSignal(inject(TaskApi).list(), { initialValue: [] });
   protected readonly tabs = TOP_TABS;
 
   private readonly routeData = toSignal(
@@ -48,11 +48,11 @@ export class TopbarComponent {
     const { data, params } = this.routeData();
     const id = params['id'];
     if (id) {
-      const task = this.session.tasks().find((t) => t.id === id);
+      const task = this.tasks().find((t) => t.id === id);
       if (task) return task.title;
     }
     return String(data['title'] ?? '');
   });
 
-  protected readonly working = computed(() => this.session.tasks().filter((t) => t.status === 'in_progress').length);
+  protected readonly working = computed(() => this.tasks().filter((t) => t.status === 'in_progress').length);
 }

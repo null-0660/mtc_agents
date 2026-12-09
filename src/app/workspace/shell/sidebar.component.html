@@ -36,15 +36,14 @@
   <hr class="divider" />
 
   <a routerLink="/workspace/knowledge/human-review" class="plain">Помощь и поддержка</a>
-  <button type="button" class="plain" (click)="openSettings.emit()">Настройки сессии</button>
 </div>
 
 @if (user(); as u) {
-  <button type="button" class="user" (click)="openSettings.emit()">
+  <a routerLink="/workspace/settings" class="user">
     <app-avatar [initials]="u.initials" [name]="u.name" [size]="36" />
     <span class="user__text">
       <span class="user__name">{{ u.name }}</span>
       <span class="user__sub">Личный кабинет</span>
     </span>
-  </button>
+  </a>
 }

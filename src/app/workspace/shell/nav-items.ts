@@ -16,6 +16,7 @@ export const NAV_ITEMS: NavItem[] = [
   { path: '/workspace/agents', label: 'Запуски агентов', icon: '↗' },
   { path: '/workspace/knowledge', label: 'Документация', icon: '≡' },
   { path: '/workspace/history', label: 'История', icon: '↺' },
+  { path: '/workspace/settings', label: 'Настройки', icon: '⚙' },
 ];
 
 /** Вкладки топбара («Обзор команды · Доска задач · Артефакты · История»). */

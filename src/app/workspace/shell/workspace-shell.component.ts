@@ -4,15 +4,14 @@ import { NavigationEnd, Router, RouterOutlet } from '@angular/router';
 import { filter } from 'rxjs';
 import { gsap, MOTION, reducedMotion } from '../../shared/motion/motion';
 import { ToastsComponent } from '../../shared/toasts.component';
-import { SettingsModalComponent } from './settings-modal.component';
 import { SidebarComponent } from './sidebar.component';
 import { TopbarComponent } from './topbar.component';
 
 @Component({
   selector: 'app-workspace-shell',
-  imports: [RouterOutlet, SidebarComponent, TopbarComponent, ToastsComponent, SettingsModalComponent],
+  imports: [RouterOutlet, SidebarComponent, TopbarComponent, ToastsComponent],
   template: `
-    <app-sidebar [class.is-open]="menuOpen()" (openSettings)="settingsOpen.set(true)" />
+    <app-sidebar [class.is-open]="menuOpen()" />
     @if (menuOpen()) {
       <div class="scrim" (click)="menuOpen.set(false)"></div>
     }
@@ -20,7 +19,6 @@ import { TopbarComponent } from './topbar.component';
       <app-topbar (toggleMenu)="menuOpen.set(!menuOpen())" />
       <main class="content"><router-outlet /></main>
     </div>
-    <app-settings-modal [open]="settingsOpen()" (closed)="settingsOpen.set(false)" />
     <app-toasts />
   `,
   styleUrl: './workspace-shell.component.scss',
@@ -28,7 +26,6 @@ import { TopbarComponent } from './topbar.component';
 })
 export class WorkspaceShellComponent {
   protected readonly menuOpen = signal(false);
-  protected readonly settingsOpen = signal(false);
   private readonly host = inject<ElementRef<HTMLElement>>(ElementRef).nativeElement;
 
   constructor() {

@@ -1,0 +1,95 @@
+/* Общий вид секций страницы настроек. */
+:host {
+  display: block;
+}
+
+.section {
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-4);
+  padding: var(--sp-6);
+  border: 1px solid var(--color-border);
+  border-radius: var(--r-xl);
+  background: var(--color-surface);
+  box-shadow: var(--shadow-xs);
+}
+
+.head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--sp-3);
+}
+
+.title {
+  font-size: var(--fs-lg);
+}
+
+.desc,
+.note {
+  margin-top: var(--sp-1);
+  font-size: var(--fs-md);
+  color: var(--color-text-muted);
+  line-height: var(--lh-normal);
+}
+
+.note {
+  padding: var(--sp-3);
+  border-radius: var(--r-sm);
+  background: var(--color-surface-soft);
+}
+
+.row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--sp-3);
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--sp-4);
+}
+
+.hint {
+  font-size: var(--fs-xs);
+  color: var(--color-text-faint);
+}
+
+.status {
+  font-size: var(--fs-md);
+
+  &--ok {
+    color: var(--c-success);
+  }
+
+  &--error {
+    color: var(--c-danger);
+  }
+}
+
+.saved {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--sp-1);
+  padding: var(--sp-1) var(--sp-2);
+  border-radius: var(--r-xs);
+  background: var(--c-success-soft);
+  color: var(--c-success);
+  font-size: var(--fs-xs);
+}
+
+@media (max-width: 640px) {
+  .section {
+    padding: var(--sp-4);
+  }
+
+  .grid {
+    grid-template-columns: 1fr;
+  }
+
+  .row .btn {
+    flex: 1;
+  }
+}

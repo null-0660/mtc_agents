@@ -66,6 +66,12 @@ export const WORKSPACE_ROUTES: Routes = [
         data: { section: 'Рабочее пространство', title: 'История' },
         loadComponent: () => import('./history/history.page').then((m) => m.HistoryPage),
       },
+      {
+        path: 'settings',
+        title: 'Настройки · TRINITY',
+        data: { section: 'Аккаунт', title: 'Настройки' },
+        loadComponent: () => import('./settings/settings.page').then((m) => m.SettingsPage),
+      },
     ],
   },
 ];
