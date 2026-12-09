@@ -7,7 +7,7 @@ export interface KnowledgeArticle {
   title: string;
   category: KnowledgeCategory;
   summary: string;
-  /** Абзацы; строки, начинающиеся с «- », — пункты списка; с «## » — подзаголовки; с «`» — код. */
+  /** Строки Markdown (как в knowledge_base/ ветки docs): заголовки, списки, таблицы, блоки кода. */
   body: string[];
   tags: string[];
   /** Какие агенты читают статью перед задачей. */

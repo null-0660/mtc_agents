@@ -1,132 +1,58 @@
-import { KnowledgeArticle } from '../models';
+import { AgentId, KnowledgeArticle, KnowledgeCategory } from '../models';
+import { parseMarkdown, plainText } from '../utils/markdown';
+import sources from './knowledge_base/01_sources.md';
+import tables from './knowledge_base/02_tables.md';
+import qualityRules from './knowledge_base/03_quality_rules.md';
+import teamRules from './knowledge_base/04_team_rules.md';
+import dataMarts from './knowledge_base/05_data_marts.md';
+import mlModels from './knowledge_base/06_ml_models.md';
+import architecture from './knowledge_base/07_system_architecture.md';
 
-/** База знаний, которую агенты читают перед задачей. */
-export const KNOWLEDGE_ARTICLES: KnowledgeArticle[] = [
-  {
-    slug: 'datasets-overview',
-    title: 'Синтетические рекламные данные: обзор',
-    category: 'data',
-    summary: 'Какие таблицы есть, как они связаны и откуда берутся.',
-    tags: ['users', 'impressions', 'clicks', 'rtb_requests'],
-    usedBy: ['orchestrator', 'analyst', 'data_engineer', 'ml_engineer'],
-    updatedAt: '2026-11-28',
-    body: [
-      'Все данные синтетические и повторяют структуру рекламной платформы: пользователь → RTB-запрос → показ → клик → покупка.',
-      '## Таблицы',
-      '- users — профиль пользователя: user_id, age, gender, geo, device_type',
-      '- rtb_requests — запросы на аукцион: request_id, user_id, slot_id, bid, bid_floor, event_time',
-      '- impressions — показы: impression_id, request_id, campaign_id, user_id, event_time',
-      '- clicks — клики: event_id, impression_id, user_id, campaign_id, event_time',
-      '- purchases_mart — витрина покупок (подключена в TRI-006)',
-      '## Связи',
-      'impressions.request_id → rtb_requests.request_id; clicks.impression_id → impressions.impression_id. Ключ пользователя везде user_id.',
-    ],
-  },
-  {
-    slug: 'table-clicks',
-    title: 'Схема таблицы clicks',
-    category: 'data',
-    summary: 'Колонки, типы, ключи и известные особенности кликов.',
-    tags: ['clicks', 'схема'],
-    usedBy: ['analyst', 'ml_engineer'],
-    updatedAt: '2026-11-30',
-    body: [
-      '## Колонки',
-      '- event_id STRING — уникальный ID клика (ключ)',
-      '- impression_id STRING — показ, по которому кликнули',
-      '- user_id STRING, campaign_id STRING',
-      '- event_time TIMESTAMP (UTC), event_date DATE — партиция',
-      '- user_agent STRING — может быть пустым',
-      '## Особенности',
-      'Клик может прийти позже показа до 30 минут. Ботовый трафик помечается флагом is_bot только после ночной обработки.',
-    ],
-  },
-  {
-    slug: 'data-quality-rules',
-    title: 'Правила качества данных',
-    category: 'process',
-    summary: 'Что считаем пропуском, дублем и аномалией, и какие пороги критичны.',
-    tags: ['качество', 'дубли', 'пропуски', 'аномалии'],
-    usedBy: ['analyst'],
-    updatedAt: '2026-11-25',
-    body: [
-      '## Пропуски',
-      '- > 5% в ключевой колонке — критично',
-      '- > 30% в признаке — признак использовать только с флагом пропуска',
-      '## Дубли',
-      'Дубль — две строки с одинаковым ключом события. > 0,1% — критично для обучения.',
-      '## Аномалии',
-      'Всплеск или провал > 3σ от среднего за 14 дней по часу. Всегда указывать время и долю трафика.',
-      '## Отчёт',
-      'Каждая находка: что, сколько, критично ли, что сделать.',
-    ],
-  },
-  {
-    slug: 'connect-mart',
-    title: 'Как подключать новую витрину',
-    category: 'engineering',
-    summary: 'Чек-лист Data Engineer: контракт, DDL, загрузка, проверки, документация.',
-    tags: ['витрина', 'ETL', 'чек-лист'],
-    usedBy: ['data_engineer'],
-    updatedAt: '2026-11-27',
-    body: [
-      '- Описать контракт данных (contract.yaml): колонки, типы, ключ, частота',
-      '- DDL с партиционированием по event_date',
-      '- Загрузка только инкрементальная и идемпотентная (MERGE по ключу)',
-      '- Проверки: схема, число строк против источника, уникальность ключа',
-      '- Статья в базе знаний со схемой и примером запроса',
-      '## Именование',
-      'Таблицы — snake_case, витрины с суффиксом _mart, ветка agent/<task-id>.',
-    ],
-  },
-  {
-    slug: 'ctr-model',
-    title: 'Модель CTR: baseline и метрики',
-    category: 'ml',
-    summary: 'Текущая модель предсказания кликов, сплиты и как сравнивать улучшения.',
-    tags: ['CTR', 'ROC-AUC', 'logloss', 'baseline'],
-    usedBy: ['ml_engineer'],
-    updatedAt: '2026-12-01',
-    body: [
-      'Таргет — был ли клик по показу. Baseline — LightGBM на признаках TRI-011, ROC-AUC 0.764, logloss 0.428.',
-      '## Сплиты',
-      'Train — первые 21 день, valid — следующие 7, test — последние 7. Сплиты фиксированы, менять нельзя.',
-      '## Как сравнивать',
-      '- ROC-AUC выше baseline и logloss не хуже',
-      '- Проверка на утечку: признаки строятся только по событиям до показа',
-      '- Время инференса < 5 мс',
-    ],
-  },
-  {
-    slug: 'repo-conventions',
-    title: 'Репозиторий и код агентов',
-    category: 'engineering',
-    summary: 'Структура репозитория, тесты, коммиты.',
-    tags: ['GitHub', 'тесты', 'код-стайл'],
-    usedBy: ['analyst', 'data_engineer', 'ml_engineer'],
-    updatedAt: '2026-11-20',
-    body: [
-      '## Структура',
-      '- checks/ — проверки качества (Analyst)',
-      '- pipelines/ — загрузки и витрины (Data Engineer)',
-      '- models/ — признаки и обучение (ML Engineer)',
-      '## Правила',
-      'Каждая задача — своя ветка agent/<task-id>, коммит «<TASK-ID>: что сделано». Без зелёных тестов статус «Готово к проверке» не ставится.',
-    ],
-  },
-  {
-    slug: 'human-review',
-    title: 'Human Review: как принимать работу агента',
-    category: 'process',
-    summary: 'Что смотреть в отчёте, когда принимать и как возвращать на доработку.',
-    tags: ['review', 'процесс'],
-    usedBy: ['orchestrator'],
-    updatedAt: '2026-11-29',
-    body: [
-      '- Открыть отчёт: выводы понятны и подтверждены цифрами',
-      '- Тесты зелёные, коммит открывается',
-      '- Для ML: метрика лучше baseline',
-      'Если что-то не так — «Вернуть на доработку» с конкретным комментарием: что исправить и как проверить. Агент перезапустится и учтёт комментарий.',
-    ],
-  },
+/**
+ * База знаний команды — файлы knowledge_base/ из ветки docs, без изменений.
+ * Обновить: git show origin/docs:knowledge_base/<файл>.md > src/app/core/data/knowledge_base/<файл>.md
+ * Здесь только метаданные для списка: категория, кто читает, метки, дата последнего коммита файла.
+ */
+interface KbFile {
+  slug: string;
+  markdown: string;
+  category: KnowledgeCategory;
+  usedBy: AgentId[];
+  tags: string[];
+  updatedAt: string;
+}
+
+const ALL_AGENTS: AgentId[] = ['analyst', 'data_engineer', 'ml_engineer'];
+
+const FILES: KbFile[] = [
+  { slug: '01_sources', markdown: sources, category: 'data', usedBy: ALL_AGENTS, tags: ['users', 'ads', 'rtb_requests', 'impressions'], updatedAt: '2026-12-09' },
+  { slug: '02_tables', markdown: tables, category: 'data', usedBy: ALL_AGENTS, tags: ['users', 'ads', 'rtb_requests', 'impressions', 'схема'], updatedAt: '2026-12-08' },
+  { slug: '03_quality_rules', markdown: qualityRules, category: 'process', usedBy: ['analyst'], tags: ['quality', 'полнота', 'уникальность'], updatedAt: '2026-12-09' },
+  { slug: '04_team_rules', markdown: teamRules, category: 'process', usedBy: ['orchestrator', ...ALL_AGENTS], tags: ['статусы', 'метки', 'git'], updatedAt: '2026-12-09' },
+  { slug: '05_data_marts', markdown: dataMarts, category: 'engineering', usedBy: ['data_engineer'], tags: ['de', 'витрины', 'загрузка'], updatedAt: '2026-12-09' },
+  { slug: '06_ml_models', markdown: mlModels, category: 'ml', usedBy: ['ml_engineer'], tags: ['ml', 'ctr', 'признаки'], updatedAt: '2026-12-09' },
+  { slug: '07_system_architecture', markdown: architecture, category: 'engineering', usedBy: ['orchestrator'], tags: ['архитектура'], updatedAt: '2026-12-08' },
 ];
+
+/** Статья, на которую ведёт «Помощь и поддержка». */
+export const KB_HELP_SLUG = '04_team_rules';
+
+const SUMMARY_MAX = 220;
+
+function toArticle(f: KbFile): KnowledgeArticle {
+  const lines = f.markdown.replace(/\r\n?/g, '\n').split('\n');
+  const titleAt = lines.findIndex((l) => /^#\s+/.test(l));
+  const title = titleAt >= 0 ? lines[titleAt].replace(/^#\s+/, '').trim() : f.slug;
+  const body = titleAt >= 0 ? [...lines.slice(0, titleAt), ...lines.slice(titleAt + 1)] : lines;
+  const first = parseMarkdown(body.join('\n')).find((b) => b.kind === 'paragraph' || b.kind === 'quote');
+  const text = first && 'content' in first ? plainText(first.content) : '';
+  const summary = text.length > SUMMARY_MAX ? `${text.slice(0, SUMMARY_MAX).trimEnd()}…` : text;
+  return { slug: f.slug, title, category: f.category, summary, body, tags: f.tags, usedBy: f.usedBy, updatedAt: f.updatedAt };
+}
+
+export const KNOWLEDGE_ARTICLES: KnowledgeArticle[] = FILES.map(toArticle);
+
+/** Какие статьи читает агент перед задачей (для шага «Читаю базу знаний»). */
+export function kbFilesFor(agent: AgentId): string[] {
+  return FILES.filter((f) => f.usedBy.includes(agent)).map((f) => `${f.slug}.md`);
+}

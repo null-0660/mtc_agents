@@ -51,7 +51,12 @@
                 "input": "public"
               }
             ],
-            "styles": ["src/styles.scss"]
+            "styles": [
+              "src/styles.scss"
+            ],
+            "loader": {
+              ".md": "text"
+            }
           },
           "configurations": {
             "production": {

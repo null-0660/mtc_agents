@@ -1,17 +1,12 @@
 import { ChangeDetectionStrategy, Component, computed, input } from '@angular/core';
+import { MarkdownComponent } from '../../shared/markdown/markdown.component';
 import { KNOWLEDGE_CATEGORY_LABEL, KnowledgeArticle } from '../../core/models';
 import { AgentNamePipe, StampPipe } from '../../shared/pipes';
 
-type Block =
-  | { kind: 'h'; text: string }
-  | { kind: 'p'; text: string }
-  | { kind: 'code'; text: string }
-  | { kind: 'ul'; items: string[] };
-
-/** Статья: body — массив строк («## » — подзаголовок, «- » — пункт, «`» — код). */
+/** Статья базы знаний: метаданные + Markdown из knowledge_base/ как есть. */
 @Component({
   selector: 'app-article-view',
-  imports: [AgentNamePipe, StampPipe],
+  imports: [AgentNamePipe, StampPipe, MarkdownComponent],
   template: `
     <article class="card">
       <span class="eyebrow">{{ labels[article().category] }} · обновлено {{ article().updatedAt | stamp }}</span>
@@ -26,20 +21,7 @@ type Block =
           <span class="tag">#{{ t }}</span>
         }
       </div>
-      <div class="body">
-        @for (b of blocks(); track $index) {
-          @switch (b.kind) {
-            @case ('h') { <h3>{{ b.text }}</h3> }
-            @case ('code') { <pre><code>{{ b.text }}</code></pre> }
-            @case ('ul') {
-              <ul>
-                @for (i of b.items; track $index) { <li>{{ i }}</li> }
-              </ul>
-            }
-            @default { <p>{{ b.text }}</p> }
-          }
-        }
-      </div>
+      <app-markdown class="body" [source]="source()" />
     </article>
   `,
   styles: `
@@ -65,28 +47,6 @@ type Block =
       color: var(--color-text-faint);
       font-size: var(--fs-xs);
     }
-    .body {
-      line-height: var(--lh-relaxed);
-    }
-    .body h3 {
-      margin: var(--sp-5) 0 var(--sp-2);
-      font-size: var(--fs-lg);
-    }
-    .body p,
-    .body ul {
-      margin: 0 0 var(--sp-3);
-    }
-    .body ul {
-      padding-left: var(--sp-5);
-    }
-    pre {
-      margin: 0 0 var(--sp-3);
-      padding: var(--sp-3) var(--sp-4);
-      border-radius: var(--r-sm);
-      background: var(--color-surface-soft);
-      font-size: var(--fs-sm);
-      overflow-x: auto;
-    }
   `,
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
@@ -94,17 +54,5 @@ export class ArticleViewComponent {
   readonly article = input.required<KnowledgeArticle>();
   protected readonly labels = KNOWLEDGE_CATEGORY_LABEL;
 
-  protected readonly blocks = computed<Block[]>(() => {
-    const out: Block[] = [];
-    for (const line of this.article().body) {
-      if (line.startsWith('## ')) out.push({ kind: 'h', text: line.slice(3) });
-      else if (line.startsWith('`')) out.push({ kind: 'code', text: line.replace(/^`+|`+$/g, '') });
-      else if (line.startsWith('- ')) {
-        const last = out[out.length - 1];
-        if (last?.kind === 'ul') last.items.push(line.slice(2));
-        else out.push({ kind: 'ul', items: [line.slice(2)] });
-      } else out.push({ kind: 'p', text: line });
-    }
-    return out;
-  });
+  protected readonly source = computed(() => this.article().body.join('\n'));
 }
