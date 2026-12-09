@@ -3,11 +3,12 @@ import { toSignal } from '@angular/core/rxjs-interop';
 import { RouterLink } from '@angular/router';
 import { AgentApi } from '../../core/api';
 import { MinutesPipe, PercentPipe } from '../../shared/pipes';
+import { AgentRulesComponent } from './agent-rules.component';
 
 /** Orchestrator + 3 агента: статус (свободен / работает), задачи, успешность. */
 @Component({
   selector: 'app-agents-page',
-  imports: [RouterLink, PercentPipe, MinutesPipe],
+  imports: [RouterLink, PercentPipe, MinutesPipe, AgentRulesComponent],
   template: `
     <p class="lead">Orchestrator читает задачу и выбирает исполнителя. Успешность — доля задач, принятых с первой попытки (цель ≥ 80%).</p>
     <div class="grid">
@@ -46,6 +47,7 @@ import { MinutesPipe, PercentPipe } from '../../shared/pipes';
         </article>
       }
     </div>
+    <app-agent-rules />
   `,
   styles: `
     :host {

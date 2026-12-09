@@ -26,42 +26,42 @@ export const INFRA_H = 50;
 export const ARCH_NODES: ArchNode[] = [
   {
     id: 'orchestrator', title: 'Orchestrator', subtitle: 'Маршрутизация', kind: 'agent', x: 360, y: 128,
-    description: 'Читает задачу из трекера, выбирает агента, следит за шагами и отдаёт результат на Human Review.',
-    functions: ['Разбор задачи и выбор агента', 'Передача контекста из базы знаний', 'Контроль статуса и таймаутов', 'Отправка на Human Review'],
+    description: 'Берёт задачу с доски GitHub Issues, выбирает агента по метке (quality / de / ml), без метки — через LLM по тексту, и отдаёт результат на Human Review.',
+    functions: ['Выбор агента по метке или LLM', 'Передача контекста из базы знаний', 'Контроль статуса и таймаутов', 'Отправка на Human Review'],
     links: ['task_tracker', 'analyst', 'data_engineer', 'ml_engineer', 'human_review'],
   },
   {
     id: 'analyst', title: 'Analyst', subtitle: 'Качество данных', kind: 'agent', x: 282, y: 252,
-    description: 'Проверяет качество данных: пропуски, дубли, аномалии — и объясняет, что критично.',
-    functions: ['Профилирование таблиц', 'Поиск дублей и пропусков', 'Поиск аномалий по времени', 'Data quality-отчёт'],
+    description: 'Проверяет качество данных по 03_quality_rules.md: полнота, уникальность, валидность, согласованность, ссылочная целостность.',
+    functions: ['Пропуски и дубли', 'Диапазоны и категории', 'Логика RTB и воронки', 'Ссылочная целостность'],
     links: ['orchestrator', 'knowledge_base', 'database', 'execution', 'repository'],
   },
   {
     id: 'data_engineer', title: 'Data Engineer', subtitle: 'Новые источники', kind: 'agent', x: 438, y: 252,
-    description: 'Подключает новую витрину или таблицу: контракт, DDL, загрузка, проверки, статья в базе знаний.',
-    functions: ['Контракт и DDL', 'Инкрементальная загрузка', 'Проверки схемы и ключей', 'Документация в базе знаний'],
+    description: 'Подключает новый источник и собирает витрины: чтение, приведение к 02_tables.md, идемпотентная загрузка.',
+    functions: ['Новый источник (CSV / Parquet / батчи JSON)', 'Витрины mart_ad_performance, mart_user_features', 'Дедупликация и идемпотентность', 'Автотесты pytest'],
     links: ['orchestrator', 'knowledge_base', 'database', 'execution', 'repository'],
   },
   {
     id: 'ml_engineer', title: 'ML Engineer', subtitle: 'Улучшение модели', kind: 'agent', x: 360, y: 340,
-    description: 'Строит признаки, переобучает модель и сравнивает её с базовой метрикой.',
-    functions: ['Фиксация baseline', 'Новые признаки', 'Обучение и валидация', 'Сравнение с baseline'],
+    description: 'Улучшает модель CTR (target — impressions.clicked): признаки без утечки, тот же seed и разбиение, «было → стало».',
+    functions: ['Фиксация baseline', 'Признаки без утечки', 'Порог и мониторинг сдвига', 'Сравнение с baseline'],
     links: ['orchestrator', 'knowledge_base', 'database', 'execution', 'repository'],
   },
   {
     id: 'task_tracker', title: 'Task Tracker', subtitle: 'Приём и статус задач', kind: 'infra', x: 20, y: 40,
-    description: 'Задачи, статусы (Новые → В работе → Готово к проверке → Принято), авторы и история.',
+    description: 'GitHub Issues: задачи с метками quality / de / ml, статусы new → in_progress → review → accepted / rework.',
     functions: ['Создание задач', 'Статусы и доска', 'История и подписи'], links: ['orchestrator'],
   },
   {
     id: 'knowledge_base', title: 'Knowledge Base', subtitle: 'Контекст и знания', kind: 'infra', x: 20, y: 190,
-    description: 'Схемы таблиц, правила качества данных, соглашения — агент читает их перед работой.',
-    functions: ['Схемы таблиц', 'Правила и чек-листы', 'Прошлые решения'], links: ['analyst', 'data_engineer', 'ml_engineer'],
+    description: 'knowledge_base/ команды: источники, схемы таблиц, правила качества, витрины, ML-модели, правила команды — агент ищет в ней перед работой.',
+    functions: ['Источники и схемы таблиц', 'Правила качества данных', 'Витрины и ML-модели'], links: ['analyst', 'data_engineer', 'ml_engineer'],
   },
   {
     id: 'database', title: 'Database', subtitle: 'Источники данных', kind: 'infra', x: 20, y: 340,
-    description: 'Синтетические рекламные данные: пользователи, показы, клики, RTB-запросы, витрины.',
-    functions: ['users, impressions, clicks', 'rtb_requests', 'Новые витрины'], links: ['analyst', 'data_engineer', 'ml_engineer'],
+    description: 'Синтетические рекламные данные: пользователи, объявления, RTB-запросы и показы (с флагами clicked и converted).',
+    functions: ['users, ads', 'rtb_requests, impressions', 'Витрины mart_*'], links: ['analyst', 'data_engineer', 'ml_engineer'],
   },
   {
     id: 'human_review', title: 'Human Review', subtitle: 'Проверка человеком', kind: 'infra', x: 550, y: 40,
@@ -75,8 +75,8 @@ export const ARCH_NODES: ArchNode[] = [
   },
   {
     id: 'execution', title: 'Execution & Testing', subtitle: 'Среда выполнения', kind: 'infra', x: 550, y: 340,
-    description: 'Изолированный запуск кода агента и тестов. Без зелёных тестов задача не уходит на проверку.',
-    functions: ['Песочница', 'Автотесты', 'Логи запуска'], links: ['analyst', 'data_engineer', 'ml_engineer'],
+    description: 'Изолированный запуск кода агента и pytest. Сдать работу можно только после зелёных тестов; после 3 упавших прогонов задача уходит человеку с пометкой «нужна помощь».',
+    functions: ['Песочница (Docker)', 'pytest, tests/ не меняются', 'Лог шагов JSONL'], links: ['analyst', 'data_engineer', 'ml_engineer'],
   },
 ];
 
@@ -122,8 +122,8 @@ export const ARCH_ROUTES: ArchRoute[] = [
       ['orchestrator', 'human_review'],
     ],
   },
-  agentRoute('analyst', 'Data Analysis', 'Проверка качества таблицы: от запроса до отчёта о пропусках, дублях и аномалиях.'),
-  agentRoute('data_engineer', 'Data Engineering', 'Подключение нового источника: контракт, загрузка, проверки, документация.'),
+  agentRoute('analyst', 'Data Analysis', 'Проверка качества таблицы: от задачи до отчёта о нарушенных правилах и автотестов.'),
+  agentRoute('data_engineer', 'Data Engineering', 'Подключение нового источника или сборка витрины: загрузка, дедупликация, автотесты.'),
   agentRoute('ml_engineer', 'Machine Learning', 'Улучшение модели: признаки, обучение, сравнение с baseline и решение человека.'),
 ];
 
