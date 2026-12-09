@@ -41,8 +41,11 @@ import { TestResult } from '../../core/models';
     }
     .name {
       flex: 1;
+      min-width: 0;
+      overflow-wrap: anywhere;
     }
     .ms {
+      flex: none;
       color: var(--color-text-faint);
       font-size: var(--fs-2xs);
     }

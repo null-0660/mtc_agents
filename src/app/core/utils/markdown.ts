@@ -2,12 +2,13 @@
  * Небольшой разбор Markdown базы знаний (ветка docs) в блоки — без innerHTML.
  * Поддержано: заголовки, абзацы, списки (вложенные отступом), таблицы, цитаты,
  * блоки кода (```lang, в т.ч. mermaid — показывается как код), разделители;
- * в тексте — **жирный**, `код`, [ссылка](url) и голые https://-ссылки.
+ * в тексте — **жирный**, *курсив*, `код`, [ссылка](url) и голые https://-ссылки.
  */
 
 export interface Inline {
   text: string;
   bold?: boolean;
+  italic?: boolean;
   code?: boolean;
   href?: string;
 }
@@ -118,12 +119,13 @@ function parseTable(rows: string[]): MdBlock {
 export function parseInline(s: string): Inline[] {
   const out: Inline[] = [];
   let bold = false;
+  let italic = false;
   let buf = '';
   const push = (seg: Inline) => {
     if (seg.text) out.push(seg);
   };
   const flush = () => {
-    push({ text: buf, bold: bold || undefined });
+    push({ text: buf, bold: bold || undefined, italic: italic || undefined });
     buf = '';
   };
 
@@ -133,6 +135,12 @@ export function parseInline(s: string): Inline[] {
       flush();
       bold = !bold;
       i++;
+      continue;
+    }
+    // *курсив*: одиночная звёздочка, у которой есть пара дальше в строке
+    if (s[i] === '*' && (italic || s.indexOf('*', i + 1) > i + 1)) {
+      flush();
+      italic = !italic;
       continue;
     }
     if (s[i] === '`') {

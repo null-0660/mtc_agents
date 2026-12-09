@@ -146,7 +146,7 @@ export function createSeedTasks(): Task[] {
 
 /** Подсказки в пустом чате — примеры задач. */
 export const TASK_SUGGESTIONS: { label: string; title: string }[] = [
-  { label: 'Качество показов', title: 'Проверь качество таблицы impressions: пропуски, дубли, воронка clicked → converted' },
-  { label: 'Витрина рекламы', title: 'Собери витрину mart_ad_performance по дням и объявлениям' },
-  { label: 'Модель кликов', title: 'Улучши модель предсказания кликов (CTR) без утечки признаков' },
+  { label: 'Качество показов', title: 'Проверь качество таблицы impressions' },
+  { label: 'Витрина рекламы', title: 'Собери витрину mart_ad_performance' },
+  { label: 'Модель кликов', title: 'Улучши модель предсказания кликов' },
 ];

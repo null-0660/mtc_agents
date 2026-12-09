@@ -15,6 +15,8 @@ import { parseMarkdown } from '../../core/utils/markdown';
           <code [class.b]="s.bold">{{ s.text }}</code>
         } @else if (s.bold) {
           <b>{{ s.text }}</b>
+        } @else if (s.italic) {
+          <i>{{ s.text }}</i>
         } @else {
           {{ s.text }}
         }
