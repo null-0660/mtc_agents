@@ -80,6 +80,8 @@ uvicorn app.main:app --reload --port 8000
 | `GITHUB_TOKEN` | — | токен сервера только на чтение: снимает лимит 60 запросов в час |
 | `AGENTS_SRC` | — | локальная папка агентов вместо скачивания ветки `LLM` |
 | `WEB_DIR` | — | папка собранного фронтенда: сайт раздаётся тем же сервером |
+| `GITHUB_BOARD_TOKEN` | — | токен с правом Issues: write — статусы и комментарии пишутся в Issues команды |
+| `GITHUB_PROJECT_OWNER`, `GITHUB_PROJECT_NUMBER` | — | доска GitHub Projects, где меняется колонка Status |
 | `FREE_RUNS_PER_DAY` | `5` | запусков в сутки на ключе сервера |
 | `ALLOW_PRIVATE_LLM_URLS` | `false` | разрешить свой LLM во внутренней сети (только локально) |
 | `MAX_CONCURRENT_RUNS` | `1` | одновременных запусков агентов |
@@ -107,6 +109,23 @@ docker compose up --build
 Поднимаются `backend` и `web` — фронтенд, собранный из `https://github.com/null-0660/mtc_agents.git#frontend`
 с `TRINITY_API=http` и `API_UPSTREAM=http://backend:8000`. Сайт — `http://localhost:8080`, запросы `/api/`
 nginx проксирует на бэкенд (SSE работает: бэкенд отдаёт `X-Accel-Buffering: no`). Данные — в томе `trinity-data`.
+
+## Доска задач на GitHub
+
+Статусы и комментарии задачи записываются в Issue, из которого она создана (статусы — из `04_team_rules.md`
+ветки `docs`):
+
+| Статус | Что происходит в Issue |
+|---|---|
+| `in_progress` | метка `in_progress` — агент взял задачу |
+| `review` | метка `review` — «Готово к проверке» |
+| `rework` | метка `rework` и комментарий проверяющего |
+| `accepted` | Issue закрывается (completed), метка статуса снимается |
+
+Комментарии агента и человека дублируются в Issue с подписью автора. Если задан проект GitHub
+(`GITHUB_PROJECT_OWNER`, `GITHUB_PROJECT_NUMBER`), меняется и колонка Status: Todo / In Progress /
+In review (Готово к проверке) / Done / На доработку. Пишет токен пользователя, а если у него нет прав на
+репозиторий — `GITHUB_BOARD_TOKEN`. Без токена задачи работают как обычно, только без записи на GitHub.
 
 ## Хостинг (сайт и API по одной ссылке)
 

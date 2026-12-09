@@ -24,6 +24,8 @@ services:
         sync: false
       - key: GITHUB_TOKEN
         sync: false
+      - key: GITHUB_BOARD_TOKEN
+        sync: false
       - key: FREE_RUNS_PER_DAY
         value: "5"
 

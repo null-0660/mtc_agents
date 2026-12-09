@@ -25,6 +25,7 @@ from app.schemas import iso
 from app.security import decrypt
 from app.services import runtime
 from app.services.events import bus
+from app.services import board
 from app.services.tasks import add_comment, add_event, agent_author, publish_task, touch, uid
 
 log = logging.getLogger(__name__)
@@ -337,14 +338,19 @@ class Runner:
                 ctx.updates_read = len(lines)
                 with session_scope() as db:
                     task = db.get(Task, ctx.task_pk)
+                    user = db.get(User, ctx.user_id)
+                    agent = agent_author(task.agent or "orchestrator")
                     for line in new:
                         try:
                             u = json.loads(line)
                         except json.JSONDecodeError:
                             continue
-                        if u.get("comment"):
-                            add_comment(task, "comment", str(u["comment"])[:5000],
-                                        agent_author(task.agent or "orchestrator"))
+                        text = str(u.get("comment") or "")[:5000]
+                        if text:
+                            add_comment(task, "comment", text, agent)
+                        # Статус агента на доске: «В работе» или «Готово к проверке» (остальные ставит человек)
+                        status = u.get("status") if u.get("status") in ("in_progress", "review") else None
+                        board.sync(task, user, status=status, comment=text or None, by=agent["name"])
                     touch(task)
 
     # ----- завершение -----
@@ -380,6 +386,8 @@ class Runner:
                 steps = [*steps, step]
                 bus.publish(ctx.user_id, {"type": "step.finished", "taskId": task.code, "step": step})
                 add_comment(task, "comment", f"{reason}. Нужна помощь человека.", agent_author("orchestrator"))
+                board.sync(task, user, comment=f"{reason}. Нужна помощь человека.",
+                           by=agent_author("orchestrator")["name"])
             task.steps = steps
 
             ws = self._json(state / "workspace.json")
@@ -407,6 +415,7 @@ class Runner:
             task.run = {"model": run.model, "fixAttempts": fixes, "logUrl": f"/api/v1/tasks/{task.code}/log",
                         "success": success, "exitCode": exit_code}
             task.status = "review"
+            board.sync(task, user, status="review")
             if task.first_review_at is None:
                 task.first_review_at = now
             add_event(task, "review", "Готово к проверке" if success else "Нужна помощь человека",

@@ -12,7 +12,7 @@ from app.deps import current_user
 from app.models import Run, Task, User, utcnow
 from app.schemas import AcceptIn, CommentIn, ImportTaskIn, NewTaskIn, ReworkIn
 from app.security import decrypt
-from app.services import github, quota
+from app.services import board, github, quota
 from app.services.events import bus
 from app.services.runner import runner
 from app.services.tasks import (
@@ -132,6 +132,7 @@ def start_run(db: Session, user: User, task: Task) -> Run:
     touch(task)
     db.commit()
     runner.enqueue(run.id)
+    board.sync(task, user, status="in_progress")
     bus.publish(user.id, {"type": "task.status", "taskId": task.code, "status": "in_progress"})
     publish_task(task, user)
     return run
@@ -151,7 +152,10 @@ def accept(code: str, body: AcceptIn | None = None, user: User = Depends(current
     if task.status != "review":
         raise HTTPException(status.HTTP_409_CONFLICT, "Принять можно только задачу в статусе «Готово к проверке»")
     task.status, task.accepted_at = "accepted", utcnow()
-    add_comment(task, "accept", ((body.comment if body else None) or "").strip() or "Принято.", author(user))
+    text = ((body.comment if body else None) or "").strip() or "Принято."
+    add_comment(task, "accept", text, author(user))
+    board.sync(task, user, status="accepted", comment=f"Принято. {text}" if text != "Принято." else text,
+               by=user.name)
     add_event(task, "accepted", "Принял результат", user.name, "human")
     bus.publish(user.id, {"type": "task.status", "taskId": task.code, "status": "accepted"})
     return _done(db, user, task)
@@ -165,6 +169,7 @@ def rework(code: str, body: ReworkIn, user: User = Depends(current_user), db: Se
                             "Вернуть на доработку можно только задачу в статусе «Готово к проверке»")
     task.status = "rework"
     add_comment(task, "rework", body.comment.strip(), author(user))
+    board.sync(task, user, status="rework", comment=f"На доработку: {body.comment.strip()}", by=user.name)
     add_event(task, "rework", "Вернул на доработку", user.name, "human")
     touch(task)
     db.commit()
@@ -182,6 +187,7 @@ def comment(code: str, body: CommentIn, user: User = Depends(current_user), db: 
     task = _get(db, user, code)
     add_comment(task, "comment", body.text.strip(), author(user))
     add_event(task, "comment", "Оставил комментарий", user.name, "human")
+    board.sync(task, user, comment=body.text.strip(), by=user.name)
     return _done(db, user, task)
 
 

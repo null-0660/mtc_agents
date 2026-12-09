@@ -34,6 +34,12 @@ class Settings(BaseSettings):
     kb_branch: str = "docs"
     ml_branch: str = "ML"
     github_token: str = ""  # только чтение командного репозитория, необязателен
+    # Запись статусов и комментариев в Issues команды (нужно право Issues: write), необязателен.
+    # Пользователь с подключённым GitHub пишет своим токеном.
+    github_board_token: str = ""
+    # Доска GitHub Projects: владелец (пользователь или организация) и номер проекта, необязательно
+    github_project_owner: str = ""
+    github_project_number: int = 0
     github_api_url: str = "https://api.github.com"
     github_raw_url: str = "https://raw.githubusercontent.com"
     issues_cache_min: int = 30

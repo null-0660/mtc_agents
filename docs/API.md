@@ -72,6 +72,9 @@ Settings = {
 | GET | `/tasks/:id/log` | строки `logs/<задача>.jsonl` последнего запуска (`Task.run.logUrl`) |
 | GET | `/tasks/:id/archive` | zip с файлами, изменёнными агентом, если код не отправлен в GitHub (`Task.commit.url`) |
 
+Статусы и комментарии задачи, созданной из Issue, бэкенд записывает обратно в этот Issue
+(метки `in_progress` / `review` / `rework`, закрытие при `accepted`, колонка Status проекта GitHub) — см. README.
+
 При регистрации пользователю импортируются контрольные задачи — открытые Issues командного репозитория
 с метками `quality`, `de`, `ml`.
 
