@@ -79,6 +79,7 @@ uvicorn app.main:app --reload --port 8000
 | `TEAM_REPO` | `null-0660/mtc_agents` | репозиторий с ветками `LLM`, `docs`, `ML` и контрольными задачами |
 | `GITHUB_TOKEN` | — | токен сервера только на чтение: снимает лимит 60 запросов в час |
 | `AGENTS_SRC` | — | локальная папка агентов вместо скачивания ветки `LLM` |
+| `WEB_DIR` | — | папка собранного фронтенда: сайт раздаётся тем же сервером |
 | `FREE_RUNS_PER_DAY` | `5` | запусков в сутки на ключе сервера |
 | `ALLOW_PRIVATE_LLM_URLS` | `false` | разрешить свой LLM во внутренней сети (только локально) |
 | `MAX_CONCURRENT_RUNS` | `1` | одновременных запусков агентов |
@@ -106,6 +107,23 @@ docker compose up --build
 Поднимаются `backend` и `web` — фронтенд, собранный из `https://github.com/null-0660/mtc_agents.git#frontend`
 с `TRINITY_API=http` и `API_UPSTREAM=http://backend:8000`. Сайт — `http://localhost:8080`, запросы `/api/`
 nginx проксирует на бэкенд (SSE работает: бэкенд отдаёт `X-Accel-Buffering: no`). Данные — в томе `trinity-data`.
+
+## Хостинг (сайт и API по одной ссылке)
+
+`deploy/Dockerfile` собирает один образ: фронтенд из ветки `frontend` в режиме `http` и API.
+Сайт и `/api/v1` отдаются с одного адреса, поэтому cookie сессии работает без CORS.
+
+Render (бесплатный план):
+
+1. Войти на render.com через GitHub и дать доступ к репозиторию `null-0660/mtc_agents`.
+2. New → Blueprint → репозиторий, ветка `backend`. Render прочитает `render.yaml`:
+   веб-сервис `trinity` (Docker) и база PostgreSQL `trinity-db`.
+3. Вписать `LLM_API_KEY` (ключ сервера для тарифа free); `GITHUB_TOKEN` — по желанию. `SECRET_KEY` создаётся сам.
+4. После сборки сайт доступен по адресу вида `https://trinity-xxxx.onrender.com`.
+
+Ограничения бесплатного плана: сервис засыпает после 15 минут без запросов (первое открытие — до минуты),
+бесплатная база Render живёт 30 дней. Любой другой хостинг с Docker подходит так же:
+`docker build -f deploy/Dockerfile .`, переменные — как в таблице выше, `DATABASE_URL` — PostgreSQL.
 
 ## Безопасность
 

@@ -41,6 +41,9 @@ class Settings(BaseSettings):
     # Локальная папка с агентами вместо скачивания ветки LLM (разработка, тесты)
     agents_src: str = ""
 
+    # Папка собранного фронтенда: если задана, сайт раздаётся тем же сервером, что и API
+    web_dir: str = ""
+
     free_runs_per_day: int = 5
     max_concurrent_runs: int = 1
     run_timeout_min: int = 15
@@ -48,7 +51,14 @@ class Settings(BaseSettings):
 
     @property
     def db_url(self) -> str:
-        return self.database_url or f"sqlite:///{(self.data_dir / 'trinity.db').as_posix()}"
+        url = self.database_url
+        if not url:
+            return f"sqlite:///{(self.data_dir / 'trinity.db').as_posix()}"
+        # Хостинги выдают postgres:// или postgresql:// — драйвер psycopg 3 указывается явно
+        for prefix in ("postgres://", "postgresql://"):
+            if url.startswith(prefix):
+                return "postgresql+psycopg://" + url[len(prefix):]
+        return url
 
     @property
     def cors_list(self) -> list[str]:

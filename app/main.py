@@ -1,11 +1,13 @@
 """TRINITY API: задачи, запуск агентов, live-обновления, настройки пользователя."""
 import logging
+import re
 from contextlib import asynccontextmanager
+from pathlib import Path
 
 from fastapi import FastAPI, Request
 from fastapi.exceptions import RequestValidationError
 from fastapi.middleware.cors import CORSMiddleware
-from fastapi.responses import JSONResponse
+from fastapi.responses import FileResponse, JSONResponse, Response
 from starlette.exceptions import HTTPException as StarletteHTTPException
 
 from app import db
@@ -14,6 +16,7 @@ from app.routers import agents, auth, github, health, knowledge, settings, strea
 from app.services.runner import recover_interrupted, runner
 
 API_PREFIX = "/api/v1"
+_HASHED = re.compile(r"-[A-Z0-9]{8,}\.(js|css)$")
 log = logging.getLogger("trinity")
 
 _FIELD_NAMES = {"email": "почта", "password": "пароль", "name": "имя", "title": "название",
@@ -76,7 +79,28 @@ def create_app() -> FastAPI:
     # /tasks/stream подключается раньше /tasks/{id}
     for r in (health, auth, settings, github, stream, tasks, agents, knowledge):
         app.include_router(r.router, prefix=API_PREFIX)
+    if s.web_dir:
+        mount_web(app, Path(s.web_dir))
     return app
+
+
+def mount_web(app: FastAPI, root: Path) -> None:
+    """Раздаёт собранный фронтенд: файлы как есть, остальные пути — index.html (маршруты Angular)."""
+    root = root.resolve()
+    index = root / "index.html"
+
+    @app.api_route("/{path:path}", methods=["GET", "HEAD"], include_in_schema=False)
+    async def _web(path: str) -> Response:
+        if path.startswith(API_PREFIX.strip("/")):
+            raise StarletteHTTPException(404)
+        file = (root / path).resolve()
+        if path and file.is_file() and file.is_relative_to(root):
+            # Файлы с хешем в имени не меняются — кэшируем надолго; config.json и index.html — нет
+            cache = "public, max-age=31536000, immutable" if _HASHED.search(file.name) else "no-cache"
+            return FileResponse(file, headers={"Cache-Control": cache})
+        if "." in Path(path).name:
+            raise StarletteHTTPException(404)
+        return FileResponse(index, headers={"Cache-Control": "no-cache"})
 
 
 logging.basicConfig(level=logging.INFO, format="%(asctime)s %(levelname)s %(name)s: %(message)s")
