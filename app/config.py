@@ -1,0 +1,72 @@
+"""Настройки сервиса из переменных окружения (и файла .env)."""
+import secrets
+from functools import lru_cache
+from pathlib import Path
+
+from pydantic_settings import BaseSettings, SettingsConfigDict
+
+VERSION = "0.1.0"
+
+
+class Settings(BaseSettings):
+    model_config = SettingsConfigDict(env_file=".env", env_file_encoding="utf-8", extra="ignore")
+
+    data_dir: Path = Path("data")
+    database_url: str = ""
+
+    # Подпись JWT и (если не задан FERNET_KEY) шифрование секретов пользователей.
+    secret_key: str = ""
+    fernet_key: str = ""
+    jwt_ttl_days: int = 7
+    cookie_secure: bool = False
+    cors_origins: str = "http://localhost:4200"
+
+    # LLM сервера (тариф free)
+    llm_base_url: str = ""
+    llm_api_key: str = ""
+    llm_model: str = "gpt-4o-mini"
+
+    # Материалы команды на GitHub
+    team_repo: str = "null-0660/mtc_agents"
+    agents_branch: str = "LLM"
+    kb_branch: str = "docs"
+    ml_branch: str = "ML"
+    github_token: str = ""  # только чтение командного репозитория, необязателен
+    github_api_url: str = "https://api.github.com"
+    github_raw_url: str = "https://raw.githubusercontent.com"
+    issues_cache_min: int = 30
+
+    # Локальная папка с агентами вместо скачивания ветки LLM (разработка, тесты)
+    agents_src: str = ""
+
+    free_runs_per_day: int = 5
+    max_concurrent_runs: int = 1
+    run_timeout_min: int = 15
+    code_timeout_sec: int = 120
+
+    @property
+    def db_url(self) -> str:
+        return self.database_url or f"sqlite:///{(self.data_dir / 'trinity.db').as_posix()}"
+
+    @property
+    def cors_list(self) -> list[str]:
+        return [o.strip() for o in self.cors_origins.split(",") if o.strip()]
+
+    def resolved_secret(self) -> str:
+        """SECRET_KEY из окружения; если не задан — создаётся и хранится в DATA_DIR/secret.key."""
+        if self.secret_key:
+            return self.secret_key
+        path = self.data_dir / "secret.key"
+        if not path.exists():
+            self.data_dir.mkdir(parents=True, exist_ok=True)
+            path.write_text(secrets.token_urlsafe(48), encoding="utf-8")
+        self.secret_key = path.read_text(encoding="utf-8").strip()
+        return self.secret_key
+
+
+@lru_cache
+def get_settings() -> Settings:
+    s = Settings()
+    s.data_dir = s.data_dir.resolve()
+    s.data_dir.mkdir(parents=True, exist_ok=True)
+    return s
