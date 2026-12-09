@@ -1,14 +1,25 @@
 :host {
   display: grid;
-  grid-template-columns: var(--sidebar-w) minmax(0, 1fr);
+  grid-template-columns: var(--sidebar-current, var(--sidebar-w)) minmax(0, 1fr);
   min-height: 100dvh;
   background: var(--color-bg);
+  transition: grid-template-columns var(--dur-base) var(--ease-out);
 }
 
-app-sidebar {
+/* Во время перетаскивания ширина следует за мышью без задержки */
+:host(.is-resizing) {
+  transition: none;
+}
+
+.side {
   position: sticky;
   top: 0;
   height: 100dvh;
+  min-width: 0;
+}
+
+app-sidebar {
+  height: 100%;
 }
 
 .main {
@@ -27,16 +38,34 @@ app-sidebar {
   display: none;
 }
 
+@media (prefers-reduced-motion: reduce) {
+  :host {
+    transition: none;
+  }
+}
+
+/* Мобильные: выезжающее меню, всегда полное; сворачивание и перетаскивание не используются */
 @media (max-width: 960px) {
   :host {
     grid-template-columns: minmax(0, 1fr);
   }
 
+  .side {
+    position: static;
+    height: auto;
+  }
+
+  app-sidebar-resizer {
+    display: none;
+  }
+
   app-sidebar {
     position: fixed;
+    top: 0;
     left: 0;
     z-index: var(--z-modal);
     width: 260px;
+    height: 100dvh;
     transform: translateX(-100%);
     transition: transform var(--dur-base) var(--ease-out);
 

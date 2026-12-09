@@ -132,7 +132,8 @@
   /* ---------- Размеры раскладки ---------- */
   --landing-gutter: 64px;
   --landing-header-h: 72px;
-  --sidebar-w: 200px;
+  --sidebar-w: 200px; /* ширина по умолчанию; пользователь меняет её перетаскиванием (200–400px) */
+  --sidebar-w-collapsed: 72px; /* свёрнутый сайдбар: только иконки */
   --topbar-h: 56px;
   --content-max: 1200px;
 
