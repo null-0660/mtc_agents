@@ -50,6 +50,25 @@ tests/              pytest; агент заменён скриптом tests/fak
 
 ## Локальный запуск
 
+### Весь TRINITY одной командой (Windows) — в том числе с моделью на своём компьютере
+
+Нужны Python 3.12+, Node.js 24+ и Git. Из корня ветки `backend`:
+
+```powershell
+powershell -ExecutionPolicy Bypass -File scripts\start-local.ps1
+```
+
+Скрипт ставит зависимости, собирает сайт из ветки `frontend`, скачивает агентов и материалы команды
+и открывает `http://localhost:8000` — сайт и API по одному адресу. Повторный запуск без пересборки сайта:
+`... start-local.ps1 -SkipFrontend`.
+
+Модель на своём компьютере (LM Studio): Developer → загрузить модель → Start Server; на сайте
+Настройки → Модель ИИ → Свой ключ → кнопка «LM Studio» → Сохранить → Проверить подключение.
+Локально разрешены адреса `localhost` и локальной сети, агенту даётся до 10 минут на ответ модели
+и до часа на задачу. На онлайн-хостинге такие адреса запрещены: сервер не видит ваш компьютер.
+
+### Только API (для разработки)
+
 ```bash
 python -m venv .venv
 .venv\Scripts\activate            # Linux/macOS: source .venv/bin/activate
@@ -60,7 +79,7 @@ uvicorn app.main:app --reload --port 8000
 
 Проверка: `http://localhost:8000/api/v1/health`, документация OpenAPI — `http://localhost:8000/api/v1/docs`.
 
-Тесты: `python -m pytest -q`.
+Тесты: `python -m pytest -q tests`.
 
 Обновить кэш агентов, базы знаний и ML-проекта после изменений в ветках команды:
 `python -m app.services.runtime --refresh`.

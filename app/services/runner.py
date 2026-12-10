@@ -227,6 +227,11 @@ class Runner:
             env["LLM_API_KEY"] = decrypt(user.llm_key_enc) or ""
             env["LLM_BASE_URL"] = user.llm_base_url or ""
             env["LLM_MODEL"] = user.llm_model or s.llm_model
+            if _is_local_url(env["LLM_BASE_URL"]):
+                # Модель на этом компьютере (LM Studio, Ollama) отвечает медленно; у qwen3 отключаем «размышления»
+                env["LLM_TIMEOUT"] = "600"
+                if "qwen3" in env["LLM_MODEL"].lower():
+                    env["LLM_NO_THINK"] = "1"
         else:
             env["LLM_API_KEY"] = s.llm_api_key
             env["LLM_BASE_URL"] = s.llm_base_url
@@ -463,3 +468,17 @@ def recover_interrupted() -> int:
                 touch(task)
                 n += 1
     return n
+
+
+def _is_local_url(url: str) -> bool:
+    """Адрес модели на этом компьютере или в локальной сети (localhost, 127.x, 192.168.x и т. п.)."""
+    import ipaddress
+    from urllib.parse import urlparse
+
+    host = (urlparse(url).hostname or "").lower()
+    if host in ("localhost", "host.docker.internal") or host.endswith(".localhost"):
+        return True
+    try:
+        return not ipaddress.ip_address(host).is_global
+    except ValueError:
+        return False
