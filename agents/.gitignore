@@ -20,3 +20,6 @@ sandbox/repo/data/*
 sandbox/team/
 sandbox/work/
 sandbox/board_state.json
+
+# Итоги прогона 15 задач (run_all.py)
+results/

@@ -26,7 +26,7 @@ def _get_client():
         if not API_KEY:
             raise RuntimeError("Нет ключа: впиши LLM_API_KEY в файл .env")
         # При перегрузке модели — до 3 повторов по 60 с, чтобы не висеть минутами
-        _client = OpenAI(base_url=BASE_URL or None, api_key=API_KEY, max_retries=3, timeout=60)
+        _client = OpenAI(base_url=BASE_URL or None, api_key=API_KEY, max_retries=1, timeout=float(os.getenv("LLM_TIMEOUT", "60")))
     return _client
 
 
@@ -37,6 +37,9 @@ def chat(messages, tools):
     tools    — описание инструментов, которые модель может вызвать.
     Возвращает словарь: {"content": текст или None, "tool_calls": [...]}.
     """
+    first = messages[0] if messages else {}
+    if os.getenv("LLM_NO_THINK") and first.get("role") == "system" and not str(first.get("content")).endswith("/no_think"):
+        messages[0] = {**first, "content": str(first.get("content")) + "\n/no_think"}
     params = {"model": MODEL, "messages": messages, "temperature": 0.2}
     if tools:  # без инструментов (например, для определения типа задачи) параметр не передаём
         params["tools"] = tools
