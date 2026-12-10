@@ -5,6 +5,45 @@ import { apiErrorMessage } from '../../core/api/http/api-error';
 import { LlmMode, LlmSettings, LlmTestResult, Settings } from '../../core/models';
 import { ToastService } from '../../core/services/toast.service';
 
+interface LlmPreset {
+  name: string;
+  baseUrl: string;
+  model: string;
+  /** Ключ, который не секретен (для локальных серверов). */
+  key?: string;
+  hint: string;
+}
+
+/** Готовые настройки популярных OpenAI-совместимых API. */
+const PRESETS: LlmPreset[] = [
+  {
+    name: 'LM Studio',
+    baseUrl: 'http://localhost:1234/v1',
+    model: 'qwen/qwen3-8b',
+    key: 'lm-studio',
+    hint: 'Модель на вашем компьютере. Работает, когда TRINITY запущен у вас локально: в LM Studio включите Developer → Start Server и впишите ID загруженной модели.',
+  },
+  {
+    name: 'Ollama',
+    baseUrl: 'http://localhost:11434/v1',
+    model: 'qwen2.5:7b',
+    key: 'ollama',
+    hint: 'Модель на вашем компьютере через Ollama. Работает, когда TRINITY запущен у вас локально.',
+  },
+  {
+    name: 'Gemini',
+    baseUrl: 'https://generativelanguage.googleapis.com/v1beta/openai/',
+    model: 'gemini-3.5-flash-lite',
+    hint: 'Бесплатный ключ — в Google AI Studio (aistudio.google.com → Get API key).',
+  },
+  {
+    name: 'OpenAI',
+    baseUrl: 'https://api.openai.com/v1',
+    model: 'gpt-4o-mini',
+    hint: 'Ключ — на platform.openai.com → API keys.',
+  },
+];
+
 /** «Модель ИИ»: ключ TRINITY или свой OpenAI-совместимый ключ. Ключ никогда не показывается обратно. */
 @Component({
   selector: 'app-llm-section',
@@ -27,6 +66,15 @@ import { ToastService } from '../../core/services/toast.service';
       </div>
 
       @if (mode() === 'own') {
+        <div class="presets" role="group" aria-label="Готовые настройки">
+          <span class="presets__label">Заполнить:</span>
+          @for (p of presets; track p.name) {
+            <button type="button" class="chip" [title]="p.hint" (click)="applyPreset(p)">{{ p.name }}</button>
+          }
+        </div>
+        @if (presetHint(); as h) {
+          <p class="hint">{{ h }}</p>
+        }
         <div class="grid">
           <label class="field">
             <span class="field__label">Base URL</span>
@@ -106,6 +154,19 @@ import { ToastService } from '../../core/services/toast.service';
         color: var(--color-text-muted);
       }
     }
+    .presets {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--sp-2);
+      &__label {
+        font-size: var(--fs-sm);
+        color: var(--color-text-muted);
+      }
+      .chip {
+        cursor: pointer;
+      }
+    }
     .field__label {
       display: flex;
       align-items: center;
@@ -134,6 +195,8 @@ export class LlmSectionComponent {
   protected readonly busy = signal(false);
   protected readonly error = signal<string | null>(null);
   protected readonly test = signal<LlmTestResult | null>(null);
+  protected readonly presets = PRESETS;
+  protected readonly presetHint = signal<string | null>(null);
 
   protected readonly valid = computed(() => {
     if (this.mode() === 'server') return true;
@@ -149,6 +212,14 @@ export class LlmSectionComponent {
       this.model.set(l.model ?? '');
       this.apiKey.set('');
     });
+  }
+
+  protected applyPreset(p: LlmPreset): void {
+    this.baseUrl.set(p.baseUrl);
+    this.model.set(p.model);
+    this.apiKey.set(p.key ?? '');
+    this.presetHint.set(p.hint);
+    this.test.set(null);
   }
 
   protected save(): void {
