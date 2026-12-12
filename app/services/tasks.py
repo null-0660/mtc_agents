@@ -141,6 +141,7 @@ def task_out(task: Task, user: User | None = None) -> dict[str, Any]:
         "events": task.events or [],
         "agentDurationMin": task.agent_duration_min,
         "humanEstimateMin": task.human_estimate_min,
+        "label": task.label,
         "source": ({"repo": task.source_repo, "number": task.source_number, "url": task.source_url}
                    if task.source_repo else None),
     }
