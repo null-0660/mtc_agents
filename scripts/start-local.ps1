@@ -12,7 +12,8 @@ param(
     [switch]$NoBrowser
 )
 
-$ErrorActionPreference = "Stop"
+# Ошибки программ (git, npm, pip) проверяются по коду выхода: их сообщения в stderr — не повод останавливаться
+$ErrorActionPreference = "Continue"
 $Root = Split-Path -Parent $PSScriptRoot
 Set-Location $Root
 $Url = "http://localhost:$Port"
@@ -68,10 +69,12 @@ if (-not $SkipFrontend -or -not (Test-Path (Join-Path $Web "index.html"))) {
     if (Test-Path (Join-Path $Src ".git")) {
         Write-Host "== Обновляю сайт (ветка $FrontendRef)"
         git -C $Src fetch --depth 1 origin $FrontendRef
+        if ($LASTEXITCODE -ne 0) { throw "Не удалось скачать сайт" }
         git -C $Src reset --hard FETCH_HEAD
     } else {
         Write-Host "== Скачиваю сайт (ветка $FrontendRef)"
         git clone --depth 1 --branch $FrontendRef https://github.com/null-0660/mtc_agents.git $Src
+        if ($LASTEXITCODE -ne 0) { throw "Не удалось скачать сайт" }
     }
     Push-Location $Src
     try {
@@ -96,6 +99,7 @@ if (-not $env:RUN_TIMEOUT_MIN) { $env:RUN_TIMEOUT_MIN = "60" }
 if (-not (Test-Path (Join-Path $Root "data\runtime\agents\run.py"))) {
     Write-Host "== Скачиваю агентов и материалы команды"
     & $Py -m app.services.runtime --refresh
+    if ($LASTEXITCODE -ne 0) { throw "Не удалось скачать агентов и материалы команды" }
 }
 
 # 4. Запуск
