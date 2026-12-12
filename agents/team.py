@@ -144,10 +144,12 @@ def prepare_workspace(task):
         tools.set_workspace(ws, tests=tests, pythonpath="src")
         return f"sandbox/work/{task['id']} (ML-проект, заготовки: {code}; тесты: {' '.join(tests or ['нет'])})"
 
-    # quality / de: данные и словарь данных из ML-проекта — в data/demo/, как написано в задачах
-    (ws / "data" / "demo").mkdir(parents=True)
-    for f in (ml_src / "data" / "demo").glob("*.csv"):
-        shutil.copy2(f, ws / "data" / "demo" / f.name)
+    # quality / de: данные из ML-проекта — в data/demo/, как написано в задачах (с батчами JSON и примером
+    # новой выгрузки), и копия с известным числом ошибок data/dq_demo/ для задач качества
+    (ws / "data").mkdir(parents=True)
+    shutil.copytree(ml_src / "data" / "demo", ws / "data" / "demo")
+    if (ml_src / "data" / "dq_demo").is_dir():
+        shutil.copytree(ml_src / "data" / "dq_demo", ws / "data" / "dq_demo")
     (ws / "docs").mkdir()
     shutil.copy2(ml_src / "docs" / "data_dictionary.md", ws / "docs" / "data_dictionary.md")
     (ws / "conftest.py").write_text("# Нужен, чтобы pytest находил модули из корня репозитория.\n", encoding="utf-8")
