@@ -139,6 +139,8 @@ export interface Task {
   agentDurationMin: number | null;
   /** Сколько такая задача занимает у человека (оценка команды), минуты. */
   humanEstimateMin: number;
+  /** Откуда импортирована задача (GitHub Issue); null — создана в TRINITY. */
+  source?: { repo: string; number: number; url?: string | null } | null;
 }
 
 export interface NewTaskInput {
