@@ -24,6 +24,7 @@ from app.models import Run, Task, User, utcnow
 from app.schemas import iso
 from app.security import decrypt
 from app.services import runtime
+from app.services.server_llm import server_llm
 from app.services.events import bus
 from app.services import board
 from app.services.tasks import add_comment, add_event, agent_author, publish_task, touch, uid
@@ -227,15 +228,13 @@ class Runner:
             env["LLM_API_KEY"] = decrypt(user.llm_key_enc) or ""
             env["LLM_BASE_URL"] = user.llm_base_url or ""
             env["LLM_MODEL"] = user.llm_model or s.llm_model
-            if _is_local_url(env["LLM_BASE_URL"]):
-                # Модель на этом компьютере (LM Studio, Ollama) отвечает медленно; у qwen3 отключаем «размышления»
-                env["LLM_TIMEOUT"] = "600"
-                if "qwen3" in env["LLM_MODEL"].lower():
-                    env["LLM_NO_THINK"] = "1"
         else:
-            env["LLM_API_KEY"] = s.llm_api_key
-            env["LLM_BASE_URL"] = s.llm_base_url
-            env["LLM_MODEL"] = s.llm_model
+            env["LLM_BASE_URL"], env["LLM_API_KEY"], env["LLM_MODEL"] = server_llm()
+        if _is_local_url(env["LLM_BASE_URL"]):
+            # Модель на этом компьютере (LM Studio, Ollama) отвечает медленно; у qwen3 отключаем «размышления»
+            env["LLM_TIMEOUT"] = "600"
+            if "qwen3" in env["LLM_MODEL"].lower():
+                env["LLM_NO_THINK"] = "1"
         token = decrypt(user.gh_token_enc)
         if token:
             env["GITHUB_TOKEN"] = token

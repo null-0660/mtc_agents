@@ -18,6 +18,7 @@ from app.schemas import (
 from app.security import decrypt, encrypt
 from app.services import github, quota
 from app.services.net import UnsafeUrl, check_public_url
+from app.services.server_llm import detect_local_model, server_llm
 
 router = APIRouter(prefix="/settings", tags=["settings"])
 
@@ -25,10 +26,13 @@ router = APIRouter(prefix="/settings", tags=["settings"])
 def settings_out(db: Session, user: User) -> SettingsOut:
     s = get_settings()
     own = user.llm_mode == "own"
+    _, server_key, server_model = server_llm()
+    local = None if s.llm_api_key else detect_local_model()
     return SettingsOut(
         llm=LlmSettingsOut(mode=user.llm_mode, base_url=user.llm_base_url if own else None,
-                           model=(user.llm_model or s.llm_model) if own else s.llm_model,
-                           has_key=bool(user.llm_key_enc) if own else bool(s.llm_api_key)),
+                           model=(user.llm_model or s.llm_model) if own else server_model,
+                           has_key=bool(user.llm_key_enc) if own else bool(server_key),
+                           local_models=s.allow_private_llm_urls, server_local=local[0] if local else None),
         github=GithubSettingsOut(connected=bool(user.gh_token_enc), login=user.gh_login, repo=user.gh_repo),
         plan=PlanOut(name=user.plan, runs_used_today=quota.runs_used_today(db, user),
                      runs_limit=quota.runs_limit(user)),
@@ -70,9 +74,11 @@ def test_llm(user: User = Depends(current_user)) -> LlmTestOut:
     if user.llm_mode == "own":
         base, key, model = user.llm_base_url, decrypt(user.llm_key_enc), user.llm_model or s.llm_model
     else:
-        base, key, model = s.llm_base_url, s.llm_api_key, s.llm_model
+        base, key, model = server_llm()
     if not key:
-        return LlmTestOut(ok=False, model=model, message="Ключ API не задан")
+        message = ("Модель не найдена: запустите сервер в LM Studio (Developer → Start Server) или Ollama"
+                   if s.allow_private_llm_urls and user.llm_mode != "own" else "Ключ API не задан")
+        return LlmTestOut(ok=False, model=model, message=message)
     url = (base or "https://api.openai.com/v1").rstrip("/") + "/chat/completions"
     if user.llm_mode == "own":
         try:
@@ -80,7 +86,7 @@ def test_llm(user: User = Depends(current_user)) -> LlmTestOut:
         except UnsafeUrl as e:
             return LlmTestOut(ok=False, model=model, message=str(e))
     try:
-        r = httpx.post(url, headers={"Authorization": f"Bearer {key}"}, timeout=30,
+        r = httpx.post(url, headers={"Authorization": f"Bearer {key}"}, timeout=120 if s.allow_private_llm_urls else 30,
                        json={"model": model, "messages": [{"role": "user", "content": "Ответь одним словом: готов"}],
                              "max_tokens": 5})
     except httpx.HTTPError:

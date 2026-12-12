@@ -6,6 +6,7 @@ from sqlalchemy.orm import Session
 
 from app.config import get_settings
 from app.models import Run, User
+from app.services.server_llm import server_llm_is_local
 
 
 def runs_used_today(db: Session, user: User) -> int:
@@ -15,7 +16,9 @@ def runs_used_today(db: Session, user: User) -> int:
 
 
 def runs_limit(user: User) -> int | None:
-    return None if user.plan == "own_key" else get_settings().free_runs_per_day
+    if user.plan == "own_key" or server_llm_is_local():
+        return None  # свой ключ или модель на этом компьютере — без лимита
+    return get_settings().free_runs_per_day
 
 
 def remaining(db: Session, user: User) -> int | None:

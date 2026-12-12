@@ -19,7 +19,8 @@ def _raw_db(settings) -> str:
 def test_default_settings(client):
     register(client)
     s = client.get(f"{API}/settings").json()
-    assert s["llm"] == {"mode": "server", "baseUrl": None, "model": "test-model", "hasKey": True}
+    assert s["llm"] == {"mode": "server", "baseUrl": None, "model": "test-model", "hasKey": True,
+                        "localModels": False, "serverLocal": None}
     assert s["github"] == {"connected": False, "login": None, "repo": None}
     assert s["plan"] == {"name": "free", "runsUsedToday": 0, "runsLimit": 5}
 
@@ -31,7 +32,8 @@ def test_own_llm_key_is_encrypted(client, settings):
     assert r.status_code == 200
     assert SECRET not in r.text
     body = r.json()
-    assert body["llm"] == {"mode": "own", "baseUrl": "https://llm.example.com/v1", "model": "my-model", "hasKey": True}
+    assert body["llm"] == {"mode": "own", "baseUrl": "https://llm.example.com/v1", "model": "my-model", "hasKey": True,
+                           "localModels": False, "serverLocal": None}
     assert body["plan"] == {"name": "own_key", "runsUsedToday": 0, "runsLimit": None}
     assert client.get(f"{API}/auth/me").json()["plan"] == "own_key"
     assert SECRET not in client.get(f"{API}/settings").text

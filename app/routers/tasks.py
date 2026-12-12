@@ -13,6 +13,7 @@ from app.models import Run, Task, User, utcnow
 from app.schemas import AcceptIn, CommentIn, ImportTaskIn, NewTaskIn, ReworkIn
 from app.security import decrypt
 from app.services import board, github, quota
+from app.services.server_llm import server_llm
 from app.services.events import bus
 from app.services.runner import runner
 from app.services.tasks import (
@@ -119,8 +120,10 @@ def start_run(db: Session, user: User, task: Task) -> Run:
         raise HTTPException(status.HTTP_409_CONFLICT, "Задача уже принята")
     server_key = user.plan != "own_key"
     if server_key:
-        if not s.llm_api_key:
+        if not server_llm()[1]:
             raise HTTPException(status.HTTP_503_SERVICE_UNAVAILABLE,
+                                "Модель для агентов не найдена: запустите сервер в LM Studio или Ollama"
+                                if s.allow_private_llm_urls else
                                 "На сервере не настроен ключ LLM. Подключите свой ключ в настройках")
         if quota.remaining(db, user) == 0:
             raise HTTPException(status.HTTP_429_TOO_MANY_REQUESTS,
@@ -129,7 +132,7 @@ def start_run(db: Session, user: User, task: Task) -> Run:
     previous = db.scalar(select(func.count(Run.id)).where(Run.task_pk == task.pk)) or 0
     if previous:
         task.attempt += 1
-    model = (user.llm_model or s.llm_model) if not server_key else s.llm_model
+    model = (user.llm_model or s.llm_model) if not server_key else server_llm()[2]
     task.status = "in_progress"
     task.plan, task.steps, task.tests = [], [], []
     task.commit = task.report = None

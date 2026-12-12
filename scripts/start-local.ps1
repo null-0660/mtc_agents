@@ -1,8 +1,9 @@
 ﻿# Запуск всего TRINITY на своём компьютере одной командой: сайт и API по адресу http://localhost:8000.
 # Нужны Python 3.12+, Node.js 24+ и Git. Запуск из корня ветки backend:
 #   powershell -ExecutionPolicy Bypass -File scripts\start-local.ps1
-# Ключи: впишите в файл .env (по образцу .env.example) или задайте позже на сайте: Настройки → Модель ИИ.
-# Локальная модель (LM Studio, Ollama): на сайте Настройки → Модель ИИ → Свой ключ → кнопка «LM Studio».
+# Проще всего — двойной щелчок по TRINITY.cmd в корне ветки.
+# Модель: запустите LM Studio (Developer → Start Server) или Ollama — TRINITY найдёт её сам,
+# на сайте ничего настраивать не нужно. Облачный ключ можно вписать в .env (по образцу .env.example).
 
 param(
     [int]$Port = 8000,
@@ -19,8 +20,12 @@ Set-Location $Root
 if (-not (Get-Command git -ErrorAction SilentlyContinue) -and (Test-Path "C:\Program Files\Git\cmd")) {
     $env:Path += ";C:\Program Files\Git\cmd"
 }
-foreach ($tool in "python", "git") {
-    if (-not (Get-Command $tool -ErrorAction SilentlyContinue)) { throw "Не найден $tool — установите его и запустите снова." }
+$Need = @{ python = "Python.Python.3.12"; git = "Git.Git"; npm = "OpenJS.NodeJS.LTS" }
+$Missing = @($Need.Keys | Where-Object { -not (Get-Command $_ -ErrorAction SilentlyContinue) })
+if ($Missing.Count) {
+    Write-Host "Не хватает программ. Установите их (команды ниже), закройте окно и запустите TRINITY снова:" -ForegroundColor Yellow
+    foreach ($t in $Missing) { Write-Host "  winget install --id $($Need[$t]) -e" }
+    throw "Не найдено: $($Missing -join ', ')"
 }
 
 # 1. Python-окружение
@@ -74,7 +79,16 @@ if (-not (Test-Path (Join-Path $Root "data\runtime\agents\run.py"))) {
 # 4. Запуск
 $Url = "http://localhost:$Port"
 Write-Host ""
-Write-Host "TRINITY: $Url  (остановить — Ctrl+C)"
-Write-Host "LM Studio: Developer → Start Server, затем на сайте Настройки → Модель ИИ → Свой ключ → «LM Studio»."
+Write-Host "TRINITY: $Url  (остановить — закройте это окно или Ctrl+C)"
+$Found = $null
+foreach ($probe in @(@("LM Studio", "http://127.0.0.1:1234/v1/models"), @("Ollama", "http://127.0.0.1:11434/v1/models"))) {
+    try { Invoke-RestMethod -Uri $probe[1] -TimeoutSec 2 | Out-Null; $Found = $probe[0]; break } catch { }
+}
+if ($Found) {
+    Write-Host "Модель: найден $Found — агенты будут работать на ней, настраивать ничего не нужно." -ForegroundColor Green
+} else {
+    Write-Host "Модель пока не найдена. Запустите LM Studio (Developer → Start Server) или Ollama —" -ForegroundColor Yellow
+    Write-Host "TRINITY подхватит её сам. Или укажите облачный ключ на сайте: Настройки → Модель ИИ." -ForegroundColor Yellow
+}
 if (-not $NoBrowser) { Start-Job -ScriptBlock { param($u) Start-Sleep -Seconds 4; Start-Process $u } -ArgumentList $Url | Out-Null }
 & $Py -m uvicorn app.main:app --host 127.0.0.1 --port $Port

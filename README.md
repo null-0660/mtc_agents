@@ -52,7 +52,7 @@ tests/              pytest; агент заменён скриптом tests/fak
 
 ### Весь TRINITY одной командой (Windows) — в том числе с моделью на своём компьютере
 
-Нужны Python 3.12+, Node.js 24+ и Git. Из корня ветки `backend`:
+Нужны Python 3.12+, Node.js 24+ и Git. Двойной щелчок по `TRINITY.cmd` в корне ветки `backend` или:
 
 ```powershell
 powershell -ExecutionPolicy Bypass -File scripts\start-local.ps1
@@ -62,8 +62,9 @@ powershell -ExecutionPolicy Bypass -File scripts\start-local.ps1
 и открывает `http://localhost:8000` — сайт и API по одному адресу. Повторный запуск без пересборки сайта:
 `... start-local.ps1 -SkipFrontend`.
 
-Модель на своём компьютере (LM Studio): Developer → загрузить модель → Start Server; на сайте
-Настройки → Модель ИИ → Свой ключ → кнопка «LM Studio» → Сохранить → Проверить подключение.
+Модель на своём компьютере: запустите LM Studio (Developer → Start Server) или Ollama. Если ключ сервера
+(`LLM_API_KEY`) не задан, TRINITY находит модель сам (`127.0.0.1:1234`, затем `127.0.0.1:11434`) и тариф
+«Ключ TRINITY» работает на ней без настроек и без лимита запусков. Нужна модель с поддержкой инструментов (tools).
 Локально разрешены адреса `localhost` и локальной сети, агенту даётся до 10 минут на ответ модели
 и до часа на задачу. На онлайн-хостинге такие адреса запрещены: сервер не видит ваш компьютер.
 

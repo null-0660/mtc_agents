@@ -27,7 +27,9 @@
 
 ```
 Settings = {
-  llm:    { mode: "server" | "own", baseUrl: string | null, model: string, hasKey: boolean },
+  llm:    { mode: "server" | "own", baseUrl: string | null, model: string, hasKey: boolean,
+            localModels: boolean,          // TRINITY запущен у пользователя — можно LM Studio / Ollama
+            serverLocal: string | null },  // «Ключ TRINITY» работает на модели этого компьютера: "LM Studio" | "Ollama"
   github: { connected: boolean, login: string | null, repo: string | null },
   plan:   { name: "free" | "own_key", runsUsedToday: number, runsLimit: number | null }
 }

@@ -72,6 +72,10 @@ class LlmSettingsOut(Camel):
     base_url: str | None
     model: str
     has_key: bool
+    # TRINITY запущен на компьютере пользователя: можно подключить модель из LM Studio / Ollama
+    local_models: bool = False
+    # «Ключ TRINITY» работает на модели этого компьютера (LM Studio / Ollama), её название — в model
+    server_local: str | None = None
 
 
 class GithubSettingsOut(Camel):
