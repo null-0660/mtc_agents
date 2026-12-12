@@ -88,3 +88,16 @@ def test_real_data(data_dir, tmp_path):
         assert t["rows"] == len(pd.read_csv(tmp_path / f"{name}.csv"))
         assert 0 <= t["valid_rows"] <= t["rows"]
         assert 0 <= t["valid_share"] <= 1
+
+
+def test_anomaly_copy_detected(dq_demo, tmp_path):
+    """На копии с ошибками в каждой таблице есть невалидные строки, а статус согласован с порогом 0.95."""
+    _, _, d = dq_demo
+    for name in NAMES:
+        shutil.copy2(d / f"{name}.csv", tmp_path / f"{name}.csv")
+    summary = run_dq_summary(tmp_path)
+    for name in NAMES:
+        t = summary["tables"][name]
+        assert t["valid_rows"] < t["rows"], f"в {name} есть ошибки, но все строки признаны валидными"
+    expected_status = "OK" if all(summary["tables"][n]["valid_share"] >= 0.95 for n in NAMES) else "WARNING"
+    assert summary["status"] == expected_status

@@ -79,3 +79,15 @@ def test_real_table(tables):
     clean = report["clean_df"]
     assert 0 < len(clean) <= len(users)
     assert not clean["user_id"].duplicated().any()
+
+
+def test_anomaly_copy_exact(dq_demo):
+    """На копии data/dq_demo/ с известными ошибками агент находит ровно столько, сколько в expected.json."""
+    data, expected, _ = dq_demo
+    report = check_users(data["users"])
+    exp = expected["users"]
+    assert report["total_rows"] == exp["total_rows"]
+    assert report["duplicate_user_ids"] == exp["duplicate_user_ids"]
+    assert report["invalid_age"] == exp["invalid_age"]
+    for col, n in exp["missing"].items():
+        assert report["missing"][col] == n, f"пропуски в {col}"

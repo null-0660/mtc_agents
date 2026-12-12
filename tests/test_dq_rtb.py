@@ -91,3 +91,11 @@ def test_real_tables(tables):
     assert r["rtb_rows"] == len(tables["rtb_requests"])
     assert r["imp_rows"] == len(tables["impressions"])
     assert all(int(r[k]) >= 0 for k in KEYS)
+
+
+def test_anomaly_copy_exact(dq_demo):
+    """На копии data/dq_demo/ с известными ошибками — ровно столько нарушений, сколько в expected.json."""
+    data, expected, _ = dq_demo
+    report = check_rtb_and_impressions(data["rtb_requests"], data["impressions"])
+    for key, n in expected["rtb"].items():
+        assert report[key] == n, key

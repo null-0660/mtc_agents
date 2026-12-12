@@ -31,6 +31,18 @@ def data_dir() -> Path:
 
 
 @pytest.fixture(scope="session")
+def dq_demo():
+    """Копия данных с известным числом ошибок (data/dq_demo/) и ожидаемые цифры из expected.json."""
+    import json
+
+    d = Path(__file__).resolve().parents[1] / "data" / "dq_demo"
+    if not (d / "expected.json").is_file():
+        pytest.skip("нет data/dq_demo — запустите python scripts/make_task_data.py")
+    data = {n: pd.read_csv(d / f"{n}.csv") for n in ("users", "ads", "rtb_requests", "impressions")}
+    return data, json.loads((d / "expected.json").read_text(encoding="utf-8")), d
+
+
+@pytest.fixture(scope="session")
 def tables(data_dir):
     """Четыре таблицы набора данных как DataFrame."""
     return {name: pd.read_csv(data_dir / f"{name}.csv") for name in ("users", "ads", "rtb_requests", "impressions")}

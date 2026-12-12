@@ -13,6 +13,7 @@ target_path — CSV-хранилище: если файла нет, он соз�
 import json
 
 import pandas as pd
+import pytest
 
 from de.stream_loader import load_json_batches
 
@@ -65,3 +66,13 @@ def test_several_batches_in_one_call(tmp_path):
     assert stats["loaded"] == 9
     assert stats["rejected"] == 0
     assert len(pd.read_csv(tmp_path / "out.csv")) == 9
+
+
+def test_demo_batches(data_dir, tmp_path):
+    """Батчи data/demo/batches/*.json: 30 событий, 4 битых (битый JSON, нет user_id, пустая дата, не объект)."""
+    batches = sorted((data_dir / "batches").glob("*.json"))
+    if not batches:
+        pytest.skip("нет data/demo/batches/")
+    stats = load_json_batches(batches, tmp_path / "rtb_stream.csv")
+    assert (stats["loaded"], stats["rejected"]) == (26, 4)
+    assert len(pd.read_csv(tmp_path / "rtb_stream.csv")) == 26

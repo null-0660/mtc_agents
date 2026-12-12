@@ -74,3 +74,11 @@ def test_real_tables(tables):
     for name in CHECKS:
         assert 0 <= r[name]["share"] <= 1
         assert len(r[name]["examples"]) <= 5
+
+
+def test_anomaly_copy_exact(dq_demo):
+    """На копии data/dq_demo/ с известными ошибками — ровно столько «сирот», сколько в expected.json."""
+    data, expected, _ = dq_demo
+    report = check_referential_integrity(data["users"], data["ads"], data["rtb_requests"], data["impressions"])
+    for name, n in expected["integrity"].items():
+        assert report[name]["count"] == n, name

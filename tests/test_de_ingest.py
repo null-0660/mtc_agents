@@ -73,3 +73,12 @@ def test_parquet_roundtrip(source, tmp_path):
     stats = ingest_new_source(source, out)
     assert stats["rows_loaded"] == 3
     assert len(pd.read_parquet(out)) == 3
+
+
+def test_demo_new_source(data_dir, tmp_path):
+    """Пример новой выгрузки data/demo/new_source.csv: 40 строк, у 5 нет impression_id."""
+    src = data_dir / "new_source.csv"
+    if not src.is_file():
+        pytest.skip("нет data/demo/new_source.csv")
+    stats = ingest_new_source(src, tmp_path / "clean.csv")
+    assert stats == {"rows_read": 40, "rows_loaded": 35, "rows_dropped": 5}

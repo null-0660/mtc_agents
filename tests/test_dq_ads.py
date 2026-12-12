@@ -74,3 +74,12 @@ def test_real_table(tables):
     assert report["total_rows"] == len(ads)
     assert all(int(n) >= 0 for n in report["violations"].values())
     assert len(report["clean_df"]) <= len(ads)
+
+
+def test_anomaly_copy_exact(dq_demo):
+    """На копии data/dq_demo/ с известными ошибками — ровно столько нарушений, сколько в expected.json."""
+    data, expected, _ = dq_demo
+    report = check_ads(data["ads"])
+    assert report["total_rows"] == expected["ads"]["total_rows"]
+    for rule, n in expected["ads"]["violations"].items():
+        assert report["violations"][rule] == n, f"правило {rule}"

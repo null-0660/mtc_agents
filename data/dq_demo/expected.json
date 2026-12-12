@@ -1,0 +1,46 @@
+{
+  "users": {
+    "total_rows": 1504,
+    "missing": {
+      "user_id": 3,
+      "registration_date": 0,
+      "region": 5,
+      "device_type": 2,
+      "user_segment": 0,
+      "age": 0,
+      "is_active": 0
+    },
+    "duplicate_user_ids": 4,
+    "invalid_age": 3
+  },
+  "ads": {
+    "total_rows": 121,
+    "violations": {
+      "ad_id_missing": 0,
+      "ad_id_duplicates": 1,
+      "bid_cpm_invalid": 3,
+      "date_order": 2,
+      "is_active_invalid": 1,
+      "creative_format_invalid": 2
+    }
+  },
+  "rtb": {
+    "rtb_rows": 14120,
+    "imp_rows": 12000,
+    "duplicate_request_ids": 2,
+    "bad_timestamps": 2,
+    "filled_inconsistent": 4,
+    "unfilled_inconsistent": 2,
+    "invalid_flags": 1,
+    "conversion_without_click": 3,
+    "negative_clearing_price": 1,
+    "clearing_price_outliers": 2
+  },
+  "integrity": {
+    "rtb_user_id": 21,
+    "imp_user_id": 19,
+    "rtb_winner_ad_id": 3,
+    "imp_ad_id": 1,
+    "imp_request_id": 2
+  }
+}
