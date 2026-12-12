@@ -5,7 +5,6 @@
       <p class="lead">Команда TRINITY: задачи, прогресс и результаты в одном месте.</p>
     </div>
     <div class="head__actions">
-      <span class="chip">Последние 7 дней</span>
       <a routerLink="/workspace/chat" class="btn btn--primary btn--sm">+ Новая задача</a>
     </div>
   </header>
@@ -39,8 +38,8 @@
   <section class="row row--charts">
     <div class="card">
       <h3 class="card__title">Динамика задач</h3>
-      <p class="card__subtitle">Новые задачи команды за последние 7 дней</p>
-      <app-line-chart [data]="m.daily" label="Новые задачи по дням" />
+      <p class="card__subtitle">Выполненные задачи по дням с начала работы в TRINITY</p>
+      <app-activity-heatmap [counts]="doneByDay()" [start]="since()" />
     </div>
     <div class="card donut">
       <h3 class="card__title">Задачи по специализациям</h3>

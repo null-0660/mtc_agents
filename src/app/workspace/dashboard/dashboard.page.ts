@@ -6,7 +6,8 @@ import { AGENT_TYPES, AgentType } from '../../core/models';
 import { AGENT_PROFILES } from '../../core/data/agents.data';
 import { formatMinutes, formatPercent } from '../../core/utils/format';
 import { DonutChartComponent, DonutSlice } from '../../shared/charts/donut-chart.component';
-import { LineChartComponent } from '../../shared/charts/line-chart.component';
+import { ActivityHeatmapComponent } from '../../shared/charts/activity-heatmap.component';
+import { dayKey } from '../../shared/charts/activity-heatmap';
 import { MeterComponent } from '../../shared/charts/meter.component';
 import { KpiCardComponent } from '../../shared/kpi-card.component';
 import { StatusBadgeComponent } from '../../shared/status-badge.component';
@@ -25,7 +26,7 @@ const CHART_VAR: Record<AgentType, string> = {
   imports: [
     RouterLink,
     KpiCardComponent,
-    LineChartComponent,
+    ActivityHeatmapComponent,
     DonutChartComponent,
     MeterComponent,
     StatusBadgeComponent,
@@ -48,6 +49,24 @@ export class DashboardPage {
   protected readonly recent = computed(() =>
     [...this.tasks()].sort((a, b) => b.updatedAt.localeCompare(a.updatedAt)).slice(0, 4),
   );
+
+  /** Выполненные (принятые) задачи по дням: день последнего события «Принято». */
+  protected readonly doneByDay = computed(() => {
+    const counts = new Map<string, number>();
+    for (const t of this.tasks()) {
+      if (t.status !== 'accepted') continue;
+      const accepted = t.events.filter((e) => e.type === 'accepted').at(-1)?.at ?? t.updatedAt;
+      const key = dayKey(new Date(accepted));
+      counts.set(key, (counts.get(key) ?? 0) + 1);
+    }
+    return counts;
+  });
+
+  /** Начало работы с TRINITY — самая ранняя задача. */
+  protected readonly since = computed(() => {
+    const first = this.tasks().reduce<string | null>((min, t) => (!min || t.created.at < min ? t.created.at : min), null);
+    return first ? new Date(first) : null;
+  });
 
   protected readonly slices = computed<DonutSlice[]>(() => {
     const m = this.m();

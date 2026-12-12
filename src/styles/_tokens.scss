@@ -77,6 +77,15 @@
   --chart-line: var(--c-ink-600);
   --chart-fill: var(--c-sand-50);
   --chart-grid: var(--c-border);
+  /* Тепловая карта активности: насыщенность от «мало задач» к «много задач» (палитра дизайнера) */
+  --heat-0: #f2ece9;
+  --heat-1: #d9c5c1;
+  --heat-2: #d1b6b0;
+  --heat-3: #c79f98;
+  --heat-4: #bf8e85;
+  --heat-5: #b98073;
+  --heat-tooltip-bg: var(--c-ink-900);
+  --heat-tooltip-text: var(--c-white);
 
   /* ---------- Типографика ---------- */
   --font-sans: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
