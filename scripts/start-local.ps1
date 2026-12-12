@@ -15,6 +15,28 @@ param(
 $ErrorActionPreference = "Stop"
 $Root = Split-Path -Parent $PSScriptRoot
 Set-Location $Root
+$Url = "http://localhost:$Port"
+
+# Открыть TRINITY отдельным окном, как приложение (Edge или Chrome в режиме --app), иначе — в браузере
+$OpenWindow = {
+    param($u)
+    $browsers = @(
+        "${env:ProgramFiles(x86)}\Microsoft\Edge\Application\msedge.exe",
+        "$env:ProgramFiles\Microsoft\Edge\Application\msedge.exe",
+        "$env:ProgramFiles\Google\Chrome\Application\chrome.exe",
+        "$env:LOCALAPPDATA\Google\Chrome\Application\chrome.exe"
+    )
+    $b = $browsers | Where-Object { $_ -and (Test-Path $_) } | Select-Object -First 1
+    if ($b) { Start-Process $b "--app=$u" } else { Start-Process $u }
+}
+
+# TRINITY уже запущен — просто открываем окно
+try {
+    Invoke-RestMethod -Uri "$Url/api/v1/health" -TimeoutSec 2 | Out-Null
+    if (-not $NoBrowser) { & $OpenWindow $Url }
+    Write-Host "TRINITY уже работает: $Url"
+    exit 0
+} catch { }
 
 # Git для Windows часто не в PATH — добавляем стандартный путь
 if (-not (Get-Command git -ErrorAction SilentlyContinue) -and (Test-Path "C:\Program Files\Git\cmd")) {
@@ -77,7 +99,6 @@ if (-not (Test-Path (Join-Path $Root "data\runtime\agents\run.py"))) {
 }
 
 # 4. Запуск
-$Url = "http://localhost:$Port"
 Write-Host ""
 Write-Host "TRINITY: $Url  (остановить — закройте это окно или Ctrl+C)"
 $Found = $null
@@ -90,5 +111,14 @@ if ($Found) {
     Write-Host "Модель пока не найдена. Запустите LM Studio (Developer → Start Server) или Ollama —" -ForegroundColor Yellow
     Write-Host "TRINITY подхватит её сам. Или укажите облачный ключ на сайте: Настройки → Модель ИИ." -ForegroundColor Yellow
 }
-if (-not $NoBrowser) { Start-Job -ScriptBlock { param($u) Start-Sleep -Seconds 4; Start-Process $u } -ArgumentList $Url | Out-Null }
+if (-not $NoBrowser) {
+    # Окно открывается, как только сервер ответит (первый запуск — дольше)
+    Start-Job -ArgumentList $Url, $OpenWindow.ToString() -ScriptBlock {
+        param($u, $open)
+        for ($i = 0; $i -lt 120; $i++) {
+            try { Invoke-RestMethod -Uri "$u/api/v1/health" -TimeoutSec 2 | Out-Null; break } catch { Start-Sleep -Seconds 1 }
+        }
+        & ([scriptblock]::Create($open)) $u
+    } | Out-Null
+}
 & $Py -m uvicorn app.main:app --host 127.0.0.1 --port $Port
