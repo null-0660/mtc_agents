@@ -5,6 +5,7 @@ import { TaskApi } from '../../core/api';
 import { AGENT_TYPES, AgentType, Task, TaskStatus } from '../../core/models';
 import { AGENT_PROFILES } from '../../core/data/agents.data';
 import { GithubImportModalComponent } from '../github-import/github-import-modal.component';
+import { taskAgent, taskLabel } from '../../core/utils/task-agent';
 import { TaskCardComponent } from './task-card.component';
 
 interface Column {
@@ -20,6 +21,13 @@ const COLUMNS: Column[] = [
   { id: 'review', title: 'Готово к проверке', statuses: ['review'] },
   { id: 'accepted', title: 'Принято', statuses: ['accepted'] },
 ];
+
+/** По чему ищет поиск: ID, название, описание, метка, номер Issue. */
+function searchText(t: Task): string {
+  return [t.id, t.title, t.description, taskLabel(t) ?? '', t.source ? `#${t.source.number}` : '']
+    .join('\n')
+    .toLowerCase();
+}
 
 @Component({
   selector: 'app-board-page',
@@ -41,9 +49,7 @@ export class BoardPage {
     const f = this.filter();
     const q = this.query().trim().toLowerCase();
     const visible = this.tasks().filter(
-      (t) =>
-        (!f || t.agent === f || (!t.agent && t.requestedAgent === f)) &&
-        (!q || t.title.toLowerCase().includes(q) || t.id.toLowerCase().includes(q)),
+      (t) => (!f || taskAgent(t) === f) && (!q || searchText(t).includes(q)),
     );
     return COLUMNS.map((c) => ({
       ...c,

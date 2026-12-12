@@ -6,6 +6,9 @@ import { Stamp } from './session.model';
  * new → in_progress → review → accepted
  *                        └→ rework → in_progress → review …
  */
+/** Метка GitHub Issue: какой специализации задача. */
+export type TaskLabel = 'quality' | 'de' | 'ml';
+
 export type TaskStatus = 'new' | 'in_progress' | 'review' | 'accepted' | 'rework';
 
 export type StepKind =
@@ -141,6 +144,8 @@ export interface Task {
   humanEstimateMin: number;
   /** Откуда импортирована задача (GitHub Issue); null — создана в TRINITY. */
   source?: { repo: string; number: number; url?: string | null } | null;
+  /** Метка Issue (quality / de / ml); до запуска по ней понятно, какой агент возьмёт задачу. */
+  label?: TaskLabel | null;
 }
 
 export interface NewTaskInput {

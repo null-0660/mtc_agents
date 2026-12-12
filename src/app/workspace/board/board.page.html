@@ -17,7 +17,7 @@
   <input
     class="input search"
     type="search"
-    placeholder="Поиск по названию или ID"
+    placeholder="Поиск: название, ID, метка"
     aria-label="Поиск задач"
     [value]="query()"
     (input)="query.set($any($event.target).value)"

@@ -1,5 +1,6 @@
 :host {
   display: flex;
+  min-width: 0;
   flex-direction: column;
   gap: var(--sp-5);
   padding: var(--sp-6) var(--sp-8);
@@ -36,11 +37,20 @@
   margin-left: auto;
 }
 
+// Колонки не переносятся: на узком окне доска листается вбок
 .board {
   display: grid;
-  grid-template-columns: repeat(4, minmax(240px, 1fr));
+  grid-template-columns: repeat(4, minmax(260px, 1fr));
   gap: var(--sp-4);
   align-items: start;
+  overflow-x: auto;
+  padding-bottom: var(--sp-2);
+  scroll-snap-type: x proximity;
+  overscroll-behavior-x: contain;
+}
+
+.column {
+  scroll-snap-align: start;
 }
 
 .column {
@@ -83,19 +93,13 @@
   }
 }
 
-@media (max-width: 1100px) {
-  .board {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-}
-
 @media (max-width: 640px) {
   :host {
     padding: var(--sp-4);
   }
 
   .board {
-    grid-template-columns: minmax(0, 1fr);
+    grid-template-columns: repeat(4, 85%);
   }
 
   .search {

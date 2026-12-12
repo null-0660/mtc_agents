@@ -3,6 +3,7 @@ import { RouterLink } from '@angular/router';
 import { Task } from '../../core/models';
 import { AgentBadgeComponent } from '../../shared/agent-badge.component';
 import { StampPipe } from '../../shared/pipes';
+import { taskAgent, taskLabel } from '../../core/utils/task-agent';
 
 /** Карточка на доске: ID, название, агент, прогресс/тесты, автор и время. */
 @Component({
@@ -12,7 +13,12 @@ import { StampPipe } from '../../shared/pipes';
     @let t = task();
     <a [routerLink]="['/workspace/task', t.id]" class="link">
       <div class="top">
-        <span class="id">{{ t.id }}</span>
+        <span class="id">
+          {{ t.id }}
+          @if (label(); as l) {
+            <span class="label">{{ l }}</span>
+          }
+        </span>
         @if (t.status === 'rework') {
           <span class="tag tag--rework">На доработке</span>
         } @else if (t.attempt > 1) {
@@ -20,7 +26,7 @@ import { StampPipe } from '../../shared/pipes';
         }
       </div>
       <p class="title">{{ t.title }}</p>
-      <app-agent-badge class="sm" [agent]="t.agent ?? t.requestedAgent" />
+      <app-agent-badge class="sm" [agent]="agent()" />
 
       @if (t.status === 'in_progress') {
         <div class="progress"><div class="progress__bar" [style.width.%]="progress()"></div></div>
@@ -64,6 +70,19 @@ import { StampPipe } from '../../shared/pipes';
       font-size: var(--fs-2xs);
       font-weight: var(--fw-medium);
     }
+    .id {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--sp-2);
+    }
+    .label {
+      padding: 0 var(--sp-2);
+      border: 1px solid var(--color-border);
+      border-radius: var(--r-pill);
+      color: var(--color-text-muted);
+      font-size: var(--fs-2xs);
+      font-weight: var(--fw-medium);
+    }
     .tag {
       padding: 0 var(--sp-2);
       border-radius: var(--r-xs);
@@ -99,6 +118,8 @@ export class TaskCardComponent {
   readonly task = input.required<Task>();
   readonly run = output<void>();
 
+  protected readonly agent = computed(() => taskAgent(this.task()));
+  protected readonly label = computed(() => taskLabel(this.task()));
   protected readonly passed = computed(() => this.task().tests.filter((t) => t.passed).length);
   protected readonly running = computed(() => this.task().steps.find((s) => s.state === 'running') ?? null);
   protected readonly progress = computed(() => {
