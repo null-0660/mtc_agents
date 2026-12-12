@@ -5,6 +5,8 @@ import { AgentApi, TaskApi } from '../../core/api';
 import { AGENT_TYPES, AgentType } from '../../core/models';
 import { AGENT_PROFILES } from '../../core/data/agents.data';
 import { formatMinutes, formatPercent } from '../../core/utils/format';
+import { recentWork } from '../../core/utils/task-agent';
+import { AuthService } from '../../core/services/auth.service';
 import { DonutChartComponent, DonutSlice } from '../../shared/charts/donut-chart.component';
 import { ActivityHeatmapComponent } from '../../shared/charts/activity-heatmap.component';
 import { dayKey } from '../../shared/charts/activity-heatmap';
@@ -46,9 +48,9 @@ export class DashboardPage {
   protected readonly mins = formatMinutes;
 
   protected readonly current = computed(() => this.tasks().find((t) => t.status === 'in_progress') ?? null);
-  protected readonly recent = computed(() =>
-    [...this.tasks()].sort((a, b) => b.updatedAt.localeCompare(a.updatedAt)).slice(0, 4),
-  );
+  private readonly me = inject(AuthService).author;
+  /** Последние задачи — как «Недавние чаты»: только то, с чем работал пользователь. */
+  protected readonly recent = computed(() => recentWork(this.tasks(), this.me()?.id, 4));
 
   /** Выполненные (принятые) задачи по дням: день последнего события «Принято». */
   protected readonly doneByDay = computed(() => {

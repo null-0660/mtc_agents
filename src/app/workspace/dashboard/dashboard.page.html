@@ -69,6 +69,8 @@
             <a [routerLink]="['/workspace/task', t.id]" class="recent__link">{{ t.title }}</a>
             <app-status-badge [status]="t.status" />
           </li>
+        } @empty {
+          <li class="recent__empty">Пока пусто. Задачи появятся, когда вы начнёте чат или запустите задачу из GitHub Issues.</li>
         }
       </ul>
     </div>

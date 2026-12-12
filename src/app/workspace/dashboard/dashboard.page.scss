@@ -127,6 +127,12 @@
     }
   }
 
+  li.recent__empty {
+    display: block;
+    color: var(--color-text-muted);
+    font-size: var(--fs-sm);
+  }
+
   &__link {
     overflow: hidden;
     font-size: var(--fs-sm);

@@ -7,6 +7,7 @@ import { AuthService } from '../../core/services/auth.service';
 import { SidebarLayoutService } from '../../core/services/sidebar-layout.service';
 import { AvatarComponent } from '../../shared/avatar.component';
 import { NAV_ITEMS } from './nav-items';
+import { recentWork } from '../../core/utils/task-agent';
 
 /** Сайдбар рабочего пространства. */
 @Component({
@@ -28,18 +29,6 @@ export class SidebarComponent {
 
   protected readonly reviewCount = computed(() => this.tasks().filter((t) => t.status === 'review').length);
 
-  /**
-   * Недавние чаты — только задачи, с которыми работал сам пользователь: созданные им в чате
-   * или импортированные и уже запущенные/обсуждённые. Задачи, подтянутые из GitHub автоматически
-   * и ещё не тронутые, сюда не попадают — у нового пользователя список пуст.
-   */
-  protected readonly recent = computed(() => {
-    const me = this.user()?.id;
-    if (me == null) return [];
-    return this.tasks()
-      .filter((t) => String(t.created.by.id) === String(me))
-      .filter((t) => !t.source || t.events.some((e) => e.type !== 'created'))
-      .sort((a, b) => b.updatedAt.localeCompare(a.updatedAt))
-      .slice(0, 5);
-  });
+  /** Недавние чаты — только задачи, с которыми работал сам пользователь. */
+  protected readonly recent = computed(() => recentWork(this.tasks(), this.user()?.id, 5));
 }
