@@ -17,6 +17,8 @@ $ErrorActionPreference = "Continue"
 $Root = Split-Path -Parent $PSScriptRoot
 Set-Location $Root
 $Url = "http://localhost:$Port"
+# Проверка сервера — по 127.0.0.1: localhost в PowerShell сначала пробует IPv6 и не укладывается в таймаут
+$Health = "http://127.0.0.1:$Port/api/v1/health"
 
 # Открыть TRINITY отдельным окном, как приложение (Edge или Chrome в режиме --app), иначе — в браузере
 $OpenWindow = {
@@ -33,7 +35,7 @@ $OpenWindow = {
 
 # TRINITY уже запущен — просто открываем окно
 try {
-    Invoke-RestMethod -Uri "$Url/api/v1/health" -TimeoutSec 2 | Out-Null
+    Invoke-RestMethod -Uri "$Health" -TimeoutSec 3 | Out-Null
     if (-not $NoBrowser) { & $OpenWindow $Url }
     Write-Host "TRINITY уже работает: $Url"
     exit 0
@@ -117,10 +119,10 @@ if ($Found) {
 }
 if (-not $NoBrowser) {
     # Окно открывается, как только сервер ответит (первый запуск — дольше)
-    Start-Job -ArgumentList $Url, $OpenWindow.ToString() -ScriptBlock {
-        param($u, $open)
+    Start-Job -ArgumentList $Url, $Health, $OpenWindow.ToString() -ScriptBlock {
+        param($u, $health, $open)
         for ($i = 0; $i -lt 120; $i++) {
-            try { Invoke-RestMethod -Uri "$u/api/v1/health" -TimeoutSec 2 | Out-Null; break } catch { Start-Sleep -Seconds 1 }
+            try { Invoke-RestMethod -Uri $health -TimeoutSec 3 | Out-Null; break } catch { Start-Sleep -Seconds 1 }
         }
         & ([scriptblock]::Create($open)) $u
     } | Out-Null

@@ -97,7 +97,8 @@ def test_llm(user: User = Depends(current_user)) -> LlmTestOut:
         answer = r.json()["choices"][0]["message"]["content"] or ""
     except (ValueError, KeyError, IndexError):
         return LlmTestOut(ok=False, model=model, message="API модели вернул ответ в неожиданном формате")
-    return LlmTestOut(ok=True, model=model, message=f"Модель отвечает: {answer.strip()[:100]}")
+    answer = answer.strip()[:100]
+    return LlmTestOut(ok=True, model=model, message=f"Модель отвечает: {answer}" if answer else "Модель отвечает")
 
 
 @router.put("/github", response_model=SettingsOut, response_model_by_alias=True)
