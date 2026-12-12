@@ -1,7 +1,7 @@
 # Установка TRINITY на компьютер (Windows 10/11).
 # Ставит недостающие программы (Python, Node.js, Git — с вашего согласия), скачивает TRINITY в папку
 # %USERPROFILE%\TRINITY, создаёт ярлык «TRINITY» на рабочем столе и в меню «Пуск» и запускает его.
-# Повторный запуск обновляет TRINITY до последней версии.
+# Повторный запуск обновляет TRINITY, агентов, базу знаний и ML-проект до последней версии.
 # Удаление: удалить папку %USERPROFILE%\TRINITY и ярлыки «TRINITY».
 
 # Ошибки программ (git, npm, winget) проверяются по коду выхода: их сообщения в stderr — не повод останавливаться
@@ -69,7 +69,13 @@ if ($Need.Count) {
 Write-Host 'Python, Node.js и Git на месте' -ForegroundColor Green
 
 # 2. TRINITY
-if (Test-Path (Join-Path $App '.git')) {
+$Updating = Test-Path (Join-Path $App '.git')
+if ($Updating) {
+    try {
+        Invoke-RestMethod -Uri 'http://127.0.0.1:8000/api/v1/health' -TimeoutSec 3 | Out-Null
+        Write-Host 'TRINITY сейчас запущен. Закройте окно сервера TRINITY и запустите установку снова.' -ForegroundColor Yellow
+        throw 'TRINITY запущен — обновление отложено'
+    } catch [System.Net.WebException] { }
     Write-Step 'Обновляю TRINITY'
     git -C $App fetch --depth 1 origin $Branch
     if ($LASTEXITCODE -ne 0) { throw 'Не удалось скачать обновление' }
@@ -105,4 +111,5 @@ Write-Host 'Модель: запустите LM Studio (Developer → Start Serv
 Write-Host 'Сервер работает, пока открыто это окно. Потом запускайте TRINITY ярлыком.'
 $startArgs = @('-NoProfile', '-ExecutionPolicy', 'Bypass', '-File', (Join-Path $App 'scripts\start-local.ps1'))
 if ($env:TRINITY_NO_BROWSER) { $startArgs += '-NoBrowser' }
+if ($Updating) { $startArgs += '-Refresh' }  # заодно обновить агентов, базу знаний и ML-проект
 & powershell @startArgs
