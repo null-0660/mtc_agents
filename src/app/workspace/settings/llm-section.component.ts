@@ -4,6 +4,7 @@ import { SettingsApi } from '../../core/api';
 import { apiErrorMessage } from '../../core/api/http/api-error';
 import { LlmMode, LlmSettings, LlmTestResult, Settings } from '../../core/models';
 import { ToastService } from '../../core/services/toast.service';
+import { DESKTOP_SETUP_URL } from './desktop-section.component';
 
 interface LlmPreset {
   name: string;
@@ -18,8 +19,6 @@ interface LlmPreset {
 
 /** Инструкция: как запустить TRINITY у себя и подключить модель с компьютера. */
 const LOCAL_GUIDE_URL = 'https://github.com/null-0660/mtc_agents/blob/frontend/docs/LOCAL_MODEL.md';
-/** Архив ветки с сервером TRINITY и файлом запуска TRINITY.cmd. */
-const LOCAL_ZIP_URL = 'https://github.com/null-0660/mtc_agents/archive/refs/heads/backend.zip';
 
 function isPrivateUrl(raw: string): boolean {
   let host: string;
@@ -112,9 +111,9 @@ const PRESETS: LlmPreset[] = [
             <b>Модель с вашего компьютера здесь не подключить</b>
             <p>
               Этот сайт работает в интернете и не видит ваш компьютер. Чтобы агенты работали на LM Studio или Ollama,
-              запустите TRINITY у себя: скачайте <a [href]="zipUrl" rel="noopener">архив</a>, распакуйте и дважды щёлкните
-              <code>TRINITY.cmd</code> — модель подключится сама, ничего настраивать не нужно.
-              <a [href]="guideUrl" target="_blank" rel="noopener">Подробная инструкция</a>
+              установите TRINITY к себе — модель подключится сама, ничего настраивать не нужно.
+              <a [href]="setupUrl" download>Скачать для Windows</a> ·
+              <a [href]="guideUrl" target="_blank" rel="noopener">инструкция</a>
             </p>
             <p>Здесь, на сайте, выберите «Ключ TRINITY» или ключ облачной модели — например, бесплатный Gemini.</p>
           </div>
@@ -265,7 +264,7 @@ export class LlmSectionComponent {
   protected readonly presets = PRESETS;
   protected readonly presetHint = signal<string | null>(null);
   protected readonly guideUrl = LOCAL_GUIDE_URL;
-  protected readonly zipUrl = LOCAL_ZIP_URL;
+  protected readonly setupUrl = DESKTOP_SETUP_URL;
   /** Нажата кнопка LM Studio / Ollama на сайте в интернете. */
   private readonly devicePresetPicked = signal(false);
 

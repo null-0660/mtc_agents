@@ -7,17 +7,21 @@ import { AccountSectionComponent } from './account-section.component';
 import { GithubSectionComponent } from './github-section.component';
 import { LlmSectionComponent } from './llm-section.component';
 import { PlanSectionComponent } from './plan-section.component';
+import { DesktopSectionComponent } from './desktop-section.component';
 
 /** /workspace/settings — аккаунт, тариф, модель ИИ, GitHub. */
 @Component({
   selector: 'app-settings-page',
-  imports: [AccountSectionComponent, PlanSectionComponent, LlmSectionComponent, GithubSectionComponent],
+  imports: [AccountSectionComponent, PlanSectionComponent, LlmSectionComponent, DesktopSectionComponent, GithubSectionComponent],
   template: `
     <div class="page">
       <app-account-section />
       @if (settings(); as s) {
         <app-plan-section [plan]="s.plan" [local]="!isHttp" />
         <app-llm-section [llm]="s.llm" [local]="!isHttp" (changed)="settings.set($event)" />
+        @if (!s.llm.localModels) {
+          <app-desktop-section />
+        }
         <app-github-section [github]="s.github" [available]="api.githubAvailable" (changed)="settings.set($event)" />
       } @else if (error(); as e) {
         <p class="error" role="alert">Не удалось загрузить настройки: {{ e }}</p>
