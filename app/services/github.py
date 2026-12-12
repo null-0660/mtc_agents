@@ -4,6 +4,8 @@ import logging
 import os
 import re
 import shutil
+import stat
+import sys
 import subprocess
 import tempfile
 import threading
@@ -158,6 +160,18 @@ def download_tree(repo: str, branch: str, prefix: str, target: Path, token: str 
     return _api_tree(repo, branch, prefix, target, token)
 
 
+def _rmtree(path: Path) -> None:
+    """Удаляет папку целиком. На Windows файлы .git только для чтения — снимаем атрибут и пробуем снова."""
+    def force(func, p, _exc):
+        os.chmod(p, stat.S_IWRITE)
+        func(p)
+
+    if sys.version_info >= (3, 12):
+        shutil.rmtree(path, onexc=force)
+    else:  # pragma: no cover
+        shutil.rmtree(path, onerror=force)
+
+
 def _clone_tree(repo: str, branch: str, prefix: str, target: Path) -> int:
     url = f"{get_settings().github_git_url.rstrip('/')}/{repo}.git"
     with tempfile.TemporaryDirectory(prefix="trinity-clone-") as tmpdir:
@@ -171,16 +185,17 @@ def _clone_tree(repo: str, branch: str, prefix: str, target: Path) -> int:
         source = checkout / prefix.rstrip("/") if prefix else checkout
         if not source.is_dir():
             raise GitHubError(f"В ветке {branch} нет папки {prefix}")
-        shutil.rmtree(source / ".git", ignore_errors=True)
+        if (source / ".git").exists():
+            _rmtree(source / ".git")
         files = sum(1 for f in source.rglob("*") if f.is_file())
         if not files:
             raise GitHubError(f"В ветке {branch} нет файлов в {prefix or 'корне'}")
         tmp = target.with_name(target.name + ".tmp")
         if tmp.exists():
-            shutil.rmtree(tmp)
-        shutil.copytree(source, tmp)
+            _rmtree(tmp)
+        shutil.copytree(source, tmp, ignore=shutil.ignore_patterns(".git"))
     if target.exists():
-        shutil.rmtree(target)
+        _rmtree(target)
     tmp.rename(target)
     return files
 
@@ -194,7 +209,7 @@ def _api_tree(repo: str, branch: str, prefix: str, target: Path, token: str | No
         raise GitHubError(f"В ветке {branch} нет файлов в {prefix or 'корне'}")
     tmp = target.with_name(target.name + ".tmp")
     if tmp.exists():
-        shutil.rmtree(tmp)
+        _rmtree(tmp)
     with httpx.Client(timeout=60, headers={"User-Agent": "trinity-backend"}) as client:
         for path in files:
             url = f"{s.github_raw_url.rstrip('/')}/{repo}/{quote(branch, safe='')}/{quote(path)}"
@@ -207,6 +222,6 @@ def _api_tree(repo: str, branch: str, prefix: str, target: Path, token: str | No
             dest.parent.mkdir(parents=True, exist_ok=True)
             dest.write_bytes(resp.content)
     if target.exists():
-        shutil.rmtree(target)
+        _rmtree(target)
     tmp.rename(target)
     return len(files)

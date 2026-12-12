@@ -62,3 +62,18 @@ def test_server_key_wins(local_mode, monkeypatch):
     monkeypatch.setattr(get_settings(), "llm_api_key", "sk-server")
     monkeypatch.setattr(sl.httpx, "get", lambda *a, **k: pytest.fail("ключ сервера задан — опрашивать не нужно"))
     assert sl.server_llm()[1] == "sk-server"
+
+
+def test_rmtree_removes_read_only_git_files(tmp_path):
+    """Обновление материалов команды на Windows: файлы .git только для чтения не мешают удалить старую версию."""
+    import os
+    import stat
+
+    from app.services.github import _rmtree
+
+    pack = tmp_path / "ml" / ".git" / "objects" / "pack" / "pack-1.idx"
+    pack.parent.mkdir(parents=True)
+    pack.write_bytes(b"x")
+    os.chmod(pack, stat.S_IREAD)
+    _rmtree(tmp_path / "ml")
+    assert not (tmp_path / "ml").exists()
