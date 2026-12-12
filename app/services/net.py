@@ -24,5 +24,9 @@ def check_public_url(raw: str) -> str:
     for info in infos:
         ip = ipaddress.ip_address(info[4][0])
         if not ip.is_global:
-            raise UnsafeUrl("Адрес API указывает во внутреннюю сеть — такие адреса запрещены")
+            raise UnsafeUrl(
+                "Адрес API указывает во внутреннюю сеть, а сервер TRINITY в интернете не видит ваш компьютер. "
+                "Для модели на своём компьютере (Ollama, LM Studio) запустите TRINITY локально "
+                "(scripts/start-local.ps1) или откройте к ней доступ через туннель с адресом https://…"
+            )
     return raw
