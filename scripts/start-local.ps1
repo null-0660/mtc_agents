@@ -9,7 +9,9 @@ param(
     [int]$Port = 8000,
     [string]$FrontendRef = "frontend",
     [switch]$SkipFrontend,
-    [switch]$NoBrowser
+    [switch]$NoBrowser,
+    # Обновить агентов (ветка LLM), базу знаний (docs) и ML-проект (ML) — так делает повторный запуск установщика
+    [switch]$Refresh
 )
 
 # Ошибки программ (git, npm, pip) проверяются по коду выхода: их сообщения в stderr — не повод останавливаться
@@ -97,11 +99,15 @@ $env:CORS_ORIGINS = "http://localhost:$Port"
 # Локальная модель думает дольше облачной — даём агенту до часа на задачу
 if (-not $env:RUN_TIMEOUT_MIN) { $env:RUN_TIMEOUT_MIN = "60" }
 
-# 3. Агенты, база знаний и ML-проект команды (один раз; обновить: python -m app.services.runtime --refresh)
-if (-not (Test-Path (Join-Path $Root "data\runtime\agents\run.py"))) {
-    Write-Host "== Скачиваю агентов и материалы команды"
+# 3. Агенты, база знаний и ML-проект команды: при первом запуске и с -Refresh
+$HaveRuntime = Test-Path (Join-Path $Root "data\runtime\agents\run.py")
+if (-not $HaveRuntime -or $Refresh) {
+    Write-Host "== $(if ($HaveRuntime) { 'Обновляю' } else { 'Скачиваю' }) агентов, базу знаний и ML-проект"
     & $Py -m app.services.runtime --refresh
-    if ($LASTEXITCODE -ne 0) { throw "Не удалось скачать агентов и материалы команды" }
+    if ($LASTEXITCODE -ne 0) {
+        if (-not $HaveRuntime) { throw "Не удалось скачать агентов и материалы команды" }
+        Write-Host "Не удалось обновить (нет интернета?) — работаю на прежней версии." -ForegroundColor Yellow
+    }
 }
 
 # 4. Запуск
