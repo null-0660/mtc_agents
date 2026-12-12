@@ -52,6 +52,10 @@ tests/              pytest; агент заменён скриптом tests/fak
 
 ### Весь TRINITY одной командой (Windows) — в том числе с моделью на своём компьютере
 
+Для пользователей — установщик: на сайте Настройки → «Приложение для Windows» → «Скачать для Windows»
+(`install.ps1` из `public/download` ветки `frontend`). Он ставит недостающие Python, Node.js и Git через winget,
+скачивает эту ветку в `%USERPROFILE%\TRINITY` и создаёт ярлык «TRINITY» (окно приложения через Edge/Chrome `--app`).
+
 Нужны Python 3.12+, Node.js 24+ и Git. Двойной щелчок по `TRINITY.cmd` в корне ветки `backend` или:
 
 ```powershell
