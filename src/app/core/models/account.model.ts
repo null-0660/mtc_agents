@@ -27,6 +27,10 @@ export interface LlmSettings {
   model: string;
   /** Ключ сохранён (сам ключ никогда не возвращается). */
   hasKey: boolean;
+  /** TRINITY запущен на компьютере пользователя — модели из LM Studio / Ollama доступны. */
+  localModels?: boolean;
+  /** «Ключ TRINITY» работает на модели этого компьютера: «LM Studio» или «Ollama». */
+  serverLocal?: string | null;
 }
 
 export interface GithubSettings {

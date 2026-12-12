@@ -11,7 +11,31 @@ interface LlmPreset {
   model: string;
   /** Ключ, который не секретен (для локальных серверов). */
   key?: string;
+  /** Модель на компьютере пользователя: доступна, только когда TRINITY запущен у него. */
+  onDevice?: boolean;
   hint: string;
+}
+
+/** Инструкция: как запустить TRINITY у себя и подключить модель с компьютера. */
+const LOCAL_GUIDE_URL = 'https://github.com/null-0660/mtc_agents/blob/frontend/docs/LOCAL_MODEL.md';
+/** Архив ветки с сервером TRINITY и файлом запуска TRINITY.cmd. */
+const LOCAL_ZIP_URL = 'https://github.com/null-0660/mtc_agents/archive/refs/heads/backend.zip';
+
+function isPrivateUrl(raw: string): boolean {
+  let host: string;
+  try {
+    host = new URL(raw.trim()).hostname.toLowerCase();
+  } catch {
+    return false;
+  }
+  return (
+    host === 'localhost' ||
+    host.endsWith('.localhost') ||
+    host === '[::1]' ||
+    /^(127|10)\./.test(host) ||
+    /^192\.168\./.test(host) ||
+    /^172\.(1[6-9]|2\d|3[01])\./.test(host)
+  );
 }
 
 /** Готовые настройки популярных OpenAI-совместимых API. */
@@ -21,14 +45,16 @@ const PRESETS: LlmPreset[] = [
     baseUrl: 'http://localhost:1234/v1',
     model: 'qwen/qwen3-8b',
     key: 'lm-studio',
-    hint: 'Модель на вашем компьютере. Работает, когда TRINITY запущен у вас локально: в LM Studio включите Developer → Start Server и впишите ID загруженной модели.',
+    onDevice: true,
+    hint: 'Обычно не нужно: если в LM Studio запущен сервер (Developer → Start Server), «Ключ TRINITY» уже работает на нём. Здесь — чтобы выбрать другую модель: впишите её ID.',
   },
   {
     name: 'Ollama',
     baseUrl: 'http://localhost:11434/v1',
     model: 'qwen2.5:7b',
     key: 'ollama',
-    hint: 'Модель на вашем компьютере через Ollama. Работает, когда TRINITY запущен у вас локально.',
+    onDevice: true,
+    hint: 'Обычно не нужно: если Ollama запущена, «Ключ TRINITY» уже работает на ней. Здесь — чтобы выбрать другую модель: имя из ollama list (нужна поддержка tools).',
   },
   {
     name: 'Gemini',
@@ -57,7 +83,16 @@ const PRESETS: LlmPreset[] = [
       <div class="modes" role="radiogroup" aria-label="Источник модели">
         <label class="mode" [class.is-active]="mode() === 'server'">
           <input type="radio" name="llm-mode" value="server" [checked]="mode() === 'server'" (change)="mode.set('server')" />
-          <span><b>Ключ TRINITY</b><small>Ничего настраивать не нужно, есть дневной лимит запусков</small></span>
+          <span>
+            <b>Ключ TRINITY</b>
+            @if (llm().serverLocal; as where) {
+              <small>Модель на этом компьютере ({{ where }}): {{ serverModel() }}. Без лимита запусков</small>
+            } @else if (llm().localModels && !llm().hasKey) {
+              <small>Запустите LM Studio (Developer → Start Server) или Ollama — модель подключится сама</small>
+            } @else {
+              <small>Ничего настраивать не нужно, есть дневной лимит запусков</small>
+            }
+          </span>
         </label>
         <label class="mode" [class.is-active]="mode() === 'own'">
           <input type="radio" name="llm-mode" value="own" [checked]="mode() === 'own'" (change)="mode.set('own')" />
@@ -72,14 +107,25 @@ const PRESETS: LlmPreset[] = [
             <button type="button" class="chip" [title]="p.hint" (click)="applyPreset(p)">{{ p.name }}</button>
           }
         </div>
-        @if (presetHint(); as h) {
+        @if (onDeviceBlocked()) {
+          <div class="device" role="note">
+            <b>Модель с вашего компьютера здесь не подключить</b>
+            <p>
+              Этот сайт работает в интернете и не видит ваш компьютер. Чтобы агенты работали на LM Studio или Ollama,
+              запустите TRINITY у себя: скачайте <a [href]="zipUrl" rel="noopener">архив</a>, распакуйте и дважды щёлкните
+              <code>TRINITY.cmd</code> — модель подключится сама, ничего настраивать не нужно.
+              <a [href]="guideUrl" target="_blank" rel="noopener">Подробная инструкция</a>
+            </p>
+            <p>Здесь, на сайте, выберите «Ключ TRINITY» или ключ облачной модели — например, бесплатный Gemini.</p>
+          </div>
+        } @else if (presetHint(); as h) {
           <p class="hint">{{ h }}</p>
         }
         <div class="grid">
           <label class="field">
             <span class="field__label">Base URL</span>
             <input class="input" name="baseUrl" placeholder="https://api.openai.com/v1" autocomplete="off"
-                   [value]="baseUrl()" (input)="baseUrl.set($any($event.target).value)" />
+                   [value]="baseUrl()" (input)="setBaseUrl($any($event.target).value)" />
           </label>
           <label class="field">
             <span class="field__label">Модель</span>
@@ -167,6 +213,27 @@ const PRESETS: LlmPreset[] = [
         cursor: pointer;
       }
     }
+    .device {
+      display: flex;
+      flex-direction: column;
+      gap: var(--sp-2);
+      padding: var(--sp-4);
+      border: 1px solid var(--color-border);
+      border-radius: var(--r-md);
+      background: var(--color-surface-soft);
+      font-size: var(--fs-sm);
+      color: var(--color-text-muted);
+      b {
+        color: var(--color-text-strong);
+      }
+      p {
+        margin: 0;
+      }
+      a {
+        color: var(--color-text-strong);
+        text-decoration: underline;
+      }
+    }
     .field__label {
       display: flex;
       align-items: center;
@@ -197,9 +264,22 @@ export class LlmSectionComponent {
   protected readonly test = signal<LlmTestResult | null>(null);
   protected readonly presets = PRESETS;
   protected readonly presetHint = signal<string | null>(null);
+  protected readonly guideUrl = LOCAL_GUIDE_URL;
+  protected readonly zipUrl = LOCAL_ZIP_URL;
+  /** Нажата кнопка LM Studio / Ollama на сайте в интернете. */
+  private readonly devicePresetPicked = signal(false);
+
+  /** Сайт в интернете (сервер не видит компьютер пользователя). В браузерном режиме проверки нет. */
+  private readonly hosted = computed(() => this.llm().localModels === false);
+  /** Пользователь пытается подключить модель со своего компьютера там, где это невозможно. */
+  protected readonly onDeviceBlocked = computed(
+    () => this.hosted() && (this.devicePresetPicked() || isPrivateUrl(this.baseUrl())),
+  );
+  protected readonly serverModel = computed(() => this.llm().model);
 
   protected readonly valid = computed(() => {
     if (this.mode() === 'server') return true;
+    if (this.onDeviceBlocked()) return false;
     return /^https?:\/\/\S+$/.test(this.baseUrl().trim()) && !!this.model().trim() && (this.llm().hasKey || !!this.apiKey());
   });
 
@@ -215,11 +295,25 @@ export class LlmSectionComponent {
   }
 
   protected applyPreset(p: LlmPreset): void {
+    this.test.set(null);
+    this.error.set(null);
+    if (p.onDevice && this.hosted()) {
+      // Адрес localhost на сайте в интернете не сработает — объясняем, как запустить TRINITY у себя
+      this.devicePresetPicked.set(true);
+      this.presetHint.set(null);
+      return;
+    }
+    this.devicePresetPicked.set(false);
     this.baseUrl.set(p.baseUrl);
     this.model.set(p.model);
     this.apiKey.set(p.key ?? '');
     this.presetHint.set(p.hint);
     this.test.set(null);
+  }
+
+  protected setBaseUrl(v: string): void {
+    this.baseUrl.set(v);
+    this.devicePresetPicked.set(false);
   }
 
   protected save(): void {
