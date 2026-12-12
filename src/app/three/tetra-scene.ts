@@ -275,6 +275,10 @@ export class TetraScene {
     });
     this.renderer.setPixelRatio(Math.min(window.devicePixelRatio, opts.mobile ? 1.5 : 2));
     this.renderer.setClearColor(0x000000, 0);
+    // Браузер может отобрать WebGL (вкладка в фоне, нехватка памяти GPU): three.js восстанавливает
+    // ресурсы сам, нам остаётся перезапустить цикл, иначе тетраэдр «замирает».
+    canvas.addEventListener('webglcontextlost', this.onContextLost);
+    canvas.addEventListener('webglcontextrestored', this.onContextRestored);
 
     this.autoRotate = !opts.reducedMotion;
     this.introDone = !opts.playIntro || opts.reducedMotion;
@@ -577,7 +581,8 @@ export class TetraScene {
     const color = target ? this.accent.get(target)! : new Color(this.opts.colors.glow);
     this.particle.material.color.copy(color);
     this.particleGlow.material.color.copy(color);
-    this.flowState = { points, ids, segMs: this.opts.reducedMotion ? 1 : segMs, t0: performance.now(), seg: -1, resolve };
+    // t0 = -1: время старта берём из первого кадра, а не из клика — иначе первый кадр «в прошлом» даёт отрицательный прогресс
+    this.flowState = { points, ids, segMs: this.opts.reducedMotion ? 1 : segMs, t0: -1, seg: -1, resolve };
     this.particle.visible = true;
     this.wake();
     return { done, cancel: () => this.cancelFlow() };
@@ -616,6 +621,8 @@ export class TetraScene {
     this.envTexture.dispose();
     this.scene.environment = null;
     this.scene.clear();
+    this.renderer.domElement.removeEventListener('webglcontextlost', this.onContextLost);
+    this.renderer.domElement.removeEventListener('webglcontextrestored', this.onContextRestored);
     this.renderer.dispose();
     this.renderer.forceContextLoss();
   }
@@ -770,6 +777,17 @@ export class TetraScene {
 
   // ---------- Цикл ----------
 
+  private readonly onContextLost = (): void => {
+    cancelAnimationFrame(this.raf);
+    this.raf = 0;
+  };
+
+  private readonly onContextRestored = (): void => {
+    if (this.disposed) return;
+    this.resize(this.width, this.height);
+    this.wake();
+  };
+
   private wake(): void {
     if (!this.raf && !this.disposed) {
       this.lastTime = performance.now();
@@ -780,7 +798,8 @@ export class TetraScene {
   private loop = (now: number): void => {
     this.raf = 0;
     if (this.disposed) return;
-    const dt = Math.min(0.05, (now - this.lastTime) / 1000);
+    // Метка кадра может быть раньше performance.now() из wake() — шаг не бывает отрицательным
+    const dt = Math.min(0.05, Math.max(0, (now - this.lastTime) / 1000));
     this.lastTime = now;
     this.elapsed += dt;
 
@@ -1014,10 +1033,18 @@ export class TetraScene {
     const f = this.flowState;
     if (!f) return;
     const segs = f.points.length - 1;
-    const total = f.segMs * segs;
-    const k = Math.min(1, (now - f.t0) / total);
+    if (segs < 1) {
+      // Путь из одной точки — лететь некуда, сразу завершаем.
+      this.flowState = null;
+      this.particle.visible = false;
+      f.resolve(true);
+      return;
+    }
+    if (f.t0 < 0) f.t0 = now;
+    const total = Math.max(1, f.segMs * segs);
+    const k = Math.min(1, Math.max(0, (now - f.t0) / total));
     const pos = k * segs;
-    const i = Math.min(segs - 1, Math.floor(pos));
+    const i = Math.max(0, Math.min(segs - 1, Math.floor(pos)));
     if (i !== f.seg) {
       // Пришли в вершину — волна и вспышка.
       const id = f.ids[i];
