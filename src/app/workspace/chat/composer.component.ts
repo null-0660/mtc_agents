@@ -51,9 +51,11 @@ export class ComposerComponent {
 
   protected send(): void {
     const text = this.text().trim();
-    if (text.length < 3 || this.disabled()) return;
+    if (!text || this.disabled()) return;
     this.submitted.emit({ text, agent: this.agent(), attachment: this.attachment() });
     this.text.set('');
+    // Если Enter нажат сразу после ввода, привязка [value] могла ещё не обновиться — чистим поле напрямую
+    this.textarea().nativeElement.value = '';
     this.attachment.set(null);
   }
 }

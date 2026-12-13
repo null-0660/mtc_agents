@@ -12,6 +12,9 @@ export interface GithubIssueRef {
   number: number;
 }
 
+/** Ответ Orchestrator на сообщение в новом чате: задача для агента или ответ на вопрос. */
+export type OrchestratorReply = { kind: 'task' } | { kind: 'chat'; reply: string };
+
 export abstract class TaskApi {
   /** Живой список задач (эмитит при каждом изменении). */
   abstract list(): Observable<Task[]>;
@@ -23,6 +26,10 @@ export abstract class TaskApi {
   abstract accept(id: string, comment?: string): Observable<Task>;
   abstract requestRework(id: string, comment: string): Observable<Task>;
   abstract addComment(id: string, text: string): Observable<Task>;
+  /** Сообщение в новом чате: задача (создайте её через create) или вопрос — тогда Orchestrator отвечает сам. */
+  abstract ask(text: string): Observable<OrchestratorReply>;
+  /** Удалить чат с задачей (Issue в GitHub не трогается). */
+  abstract remove(id: string): Observable<void>;
   /** Создать задачу из GitHub Issue (только с бэкендом). */
   abstract importFromGithub(ref: GithubIssueRef): Observable<Task>;
 }

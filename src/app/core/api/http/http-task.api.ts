@@ -2,7 +2,7 @@ import { HttpClient } from '@angular/common/http';
 import { inject, Injectable } from '@angular/core';
 import { distinctUntilChanged, map, merge, Observable, scan, shareReplay, Subject, tap } from 'rxjs';
 import { NewTaskInput, Task } from '../../models';
-import { GithubIssueRef, TaskApi } from '../task.api';
+import { GithubIssueRef, OrchestratorReply, TaskApi } from '../task.api';
 import { ApiUrl } from './api-url';
 import { eventStream } from './event-stream';
 import { applyTaskEvent, TaskStreamEvent, upsert } from './task-events';
@@ -61,6 +61,16 @@ export class HttpTaskApi extends TaskApi {
 
   addComment(id: string, text: string): Observable<Task> {
     return this.post(`/tasks/${id}/comments`, { text });
+  }
+
+  ask(text: string): Observable<OrchestratorReply> {
+    return this.http.post<OrchestratorReply>(this.url.to('/chat'), { text });
+  }
+
+  remove(id: string): Observable<void> {
+    return this.http
+      .delete<void>(this.url.to(`/tasks/${id}`))
+      .pipe(tap(() => this.local$.next({ type: 'task.deleted', taskId: id })));
   }
 
   importFromGithub(ref: GithubIssueRef): Observable<Task> {

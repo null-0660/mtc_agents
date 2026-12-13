@@ -1,11 +1,12 @@
 import { effect, inject, Injectable, untracked } from '@angular/core';
 import { toObservable } from '@angular/core/rxjs-interop';
-import { distinctUntilChanged, map, Observable, of, throwError } from 'rxjs';
+import { delay, distinctUntilChanged, map, Observable, of, throwError } from 'rxjs';
 import { CommentKind, NewTaskInput, Task, TaskEvent } from '../models';
 import { SessionService } from '../services/session.service';
 import { guessDataset, routeAgent } from '../data/playbooks';
 import { newTaskId, uid } from '../utils/id';
-import { TaskApi } from './task.api';
+import { OrchestratorReply, TaskApi } from './task.api';
+import { ORCHESTRATOR_ABOUT, orchestratorIntent } from '../utils/orchestrator-intent';
 import { LocalAgentRunner } from './local-agent-runner';
 
 const HUMAN_ESTIMATE_MIN = { analyst: 140, data_engineer: 300, ml_engineer: 360 } as const;
@@ -99,7 +100,34 @@ export class LocalTaskApi extends TaskApi {
 
   addComment(id: string, text: string): Observable<Task> {
     this.decide(id, 'comment', text.trim());
+    // Вопрос в чате задачи — Orchestrator отвечает справкой
+    if (this.find(id)?.status !== 'in_progress' && orchestratorIntent(text) === 'chat') {
+      setTimeout(() => this.orchestratorSays(id, ORCHESTRATOR_ABOUT), 600);
+    }
     return this.result(id);
+  }
+
+  ask(text: string): Observable<OrchestratorReply> {
+    const reply: OrchestratorReply =
+      orchestratorIntent(text) === 'task' ? { kind: 'task' } : { kind: 'chat', reply: ORCHESTRATOR_ABOUT };
+    return of(reply).pipe(delay(reply.kind === 'chat' ? 500 : 0));
+  }
+
+  remove(id: string): Observable<void> {
+    if (this.find(id)?.status === 'in_progress') {
+      return throwError(() => new Error('Агент сейчас работает над задачей — дождитесь окончания'));
+    }
+    this.session.updateTasks((tasks) => tasks.filter((t) => t.id !== id));
+    return of(undefined);
+  }
+
+  private orchestratorSays(id: string, text: string): void {
+    const by = { id: 'orchestrator', name: 'Orchestrator', initials: 'OR' };
+    const at = new Date().toISOString();
+    this.session.updateTask(id, (t) => ({
+      ...t,
+      comments: [...t.comments, { id: uid('c_'), kind: 'comment', text, created: { by, at } }],
+    }));
   }
 
   importFromGithub(): Observable<Task> {
