@@ -164,16 +164,46 @@
   gap: var(--sp-1);
 
   &__item {
+    position: relative;
     display: flex;
     flex-direction: column;
     gap: 2px;
-    padding: var(--sp-2);
+    padding: var(--sp-2) var(--sp-6) var(--sp-2) var(--sp-2);
     border-radius: var(--r-sm);
     transition: background var(--dur-fast) ease;
 
     &:hover,
     &.is-active {
       background: var(--color-sidebar-hover);
+    }
+
+    &:hover .recent__hide,
+    &:focus-within .recent__hide {
+      opacity: 1;
+    }
+  }
+
+  &__hide {
+    position: absolute;
+    top: 50%;
+    right: var(--sp-1);
+    width: 22px;
+    height: 22px;
+    border: 0;
+    border-radius: var(--r-sm);
+    background: none;
+    color: var(--color-sidebar-muted);
+    font-size: var(--fs-base);
+    line-height: 1;
+    opacity: 0;
+    cursor: pointer;
+    transform: translateY(-50%);
+    transition: opacity var(--dur-fast) ease, color var(--dur-fast) ease;
+
+    &:hover,
+    &:focus-visible {
+      color: var(--color-sidebar-text-strong);
+      opacity: 1;
     }
   }
 

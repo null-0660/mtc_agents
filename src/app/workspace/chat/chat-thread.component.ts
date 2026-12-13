@@ -7,14 +7,17 @@ import {
   effect,
   ElementRef,
   inject,
+  Injector,
   input,
+  signal,
   viewChild,
 } from '@angular/core';
 import { toObservable, toSignal } from '@angular/core/rxjs-interop';
-import { RouterLink } from '@angular/router';
+import { Router, RouterLink } from '@angular/router';
 import { switchMap } from 'rxjs';
 import { TaskApi } from '../../core/api';
-import { AgentStep, TaskComment } from '../../core/models';
+import { AGENT_IDS, AgentStep, TaskComment } from '../../core/models';
+import { orchestratorIntent } from '../../core/utils/orchestrator-intent';
 import { ToastService } from '../../core/services/toast.service';
 import { StampPipe } from '../../shared/pipes';
 import { StatusBadgeComponent } from '../../shared/status-badge.component';
@@ -22,6 +25,7 @@ import { TetraController } from '../../three/tetra-controller.service';
 import { ComposerComponent, ComposerSubmit } from './composer.component';
 import { ResultCardComponent } from './result-card.component';
 import { StepMessageComponent } from './step-message.component';
+import { AgentNoteComponent } from './agent-note.component';
 
 type Item =
   | { kind: 'step'; at: string; step: AgentStep }
@@ -31,7 +35,15 @@ type Item =
 /** Разговор по задаче: запрос, шаги агентов в реальном времени, результат, решения человека. */
 @Component({
   selector: 'app-chat-thread',
-  imports: [RouterLink, StampPipe, StatusBadgeComponent, ComposerComponent, ResultCardComponent, StepMessageComponent],
+  imports: [
+    RouterLink,
+    StampPipe,
+    StatusBadgeComponent,
+    ComposerComponent,
+    ResultCardComponent,
+    StepMessageComponent,
+    AgentNoteComponent,
+  ],
   templateUrl: './chat-thread.component.html',
   styleUrl: './chat-thread.component.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,
@@ -43,6 +55,10 @@ export class ChatThreadComponent {
   private readonly api = inject(TaskApi);
   private readonly toast = inject(ToastService);
   private readonly tetra = inject(TetraController);
+  private readonly router = inject(Router);
+  /** Задан вопрос Orchestrator — ждём ответ (он придёт комментарием). */
+  protected readonly waiting = signal(false);
+  private readonly injector = inject(Injector);
   private readonly scroller = viewChild<ElementRef<HTMLElement>>('scroller');
 
   protected readonly task = toSignal(toObservable(this.id).pipe(switchMap((id) => this.api.get(id))));
@@ -105,9 +121,42 @@ export class ChatThreadComponent {
     });
   }
 
+  protected isAgent(id: string): boolean {
+    return (AGENT_IDS as readonly string[]).includes(id);
+  }
+
   protected send(e: ComposerSubmit): void {
     const text = e.attachment ? `${e.text}\n📎 ${e.attachment}` : e.text;
-    this.api.addComment(this.id(), text).subscribe();
+    const before = this.task()?.comments.length ?? 0;
+    const asks = this.task()?.status !== 'in_progress' && orchestratorIntent(e.text) === 'chat';
+    this.api.addComment(this.id(), text).subscribe(() => {
+      if (!asks) return;
+      this.waiting.set(true);
+      // «Думает…» — пока не появится ответ (комментарий после нашего), не дольше 2 минут
+      const stop = setTimeout(() => this.waiting.set(false), 120_000);
+      const check = effect(
+        () => {
+          if ((this.task()?.comments.length ?? 0) > before + 1) {
+            this.waiting.set(false);
+            clearTimeout(stop);
+            check.destroy();
+          }
+        },
+        { injector: this.injector },
+      );
+    });
+  }
+
+  protected remove(): void {
+    const t = this.task();
+    if (!t || !confirm(`Удалить чат «${t.title}»? Задача исчезнет из TRINITY; Issue в GitHub останется.`)) return;
+    this.api.remove(t.id).subscribe({
+      next: () => {
+        this.toast.show('Чат удалён', 'success');
+        this.router.navigate(['/workspace/chat']);
+      },
+      error: (e: Error) => this.toast.show(e.message, 'error'),
+    });
   }
 
   protected accept(): void {

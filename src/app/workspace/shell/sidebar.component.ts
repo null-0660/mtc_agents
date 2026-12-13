@@ -5,6 +5,8 @@ import { TASK_STATUS_LABEL } from '../../core/models';
 import { TaskApi } from '../../core/api';
 import { AuthService } from '../../core/services/auth.service';
 import { SidebarLayoutService } from '../../core/services/sidebar-layout.service';
+import { HiddenChatsService } from '../../core/services/hidden-chats.service';
+import { ToastService } from '../../core/services/toast.service';
 import { AvatarComponent } from '../../shared/avatar.component';
 import { NAV_ITEMS } from './nav-items';
 import { recentWork } from '../../core/utils/task-agent';
@@ -30,5 +32,18 @@ export class SidebarComponent {
   protected readonly reviewCount = computed(() => this.tasks().filter((t) => t.status === 'review').length);
 
   /** Недавние чаты — только задачи, с которыми работал сам пользователь. */
-  protected readonly recent = computed(() => recentWork(this.tasks(), this.user()?.id, 5));
+  private readonly hidden = inject(HiddenChatsService);
+  private readonly toast = inject(ToastService);
+  protected readonly recent = computed(() => {
+    const hidden = this.hidden.ids();
+    return recentWork(this.tasks().filter((t) => !hidden.has(t.id)), this.user()?.id, 5);
+  });
+
+  /** Скрыть чат из «Недавних» — задача остаётся на доске и в истории. */
+  protected hide(e: Event, id: string): void {
+    e.preventDefault();
+    e.stopPropagation();
+    this.hidden.hide(id);
+    this.toast.show('Чат скрыт из недавних. Он остаётся на доске задач', 'info');
+  }
 }

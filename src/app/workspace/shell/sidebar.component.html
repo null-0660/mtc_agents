@@ -49,6 +49,15 @@
         <a [routerLink]="['/workspace/chat', t.id]" routerLinkActive="is-active" class="recent__item">
           <span class="recent__title">{{ t.title }}</span>
           <span class="recent__meta">{{ t.id }} · {{ statusLabel[t.status] }}</span>
+          <button
+            type="button"
+            class="recent__hide"
+            title="Скрыть из недавних"
+            [attr.aria-label]="'Скрыть из недавних: ' + t.title"
+            (click)="hide($event, t.id)"
+          >
+            ×
+          </button>
         </a>
       } @empty {
         <p class="recent__empty">Пока пусто. Начните чат или импортируйте задачу из GitHub Issues.</p>

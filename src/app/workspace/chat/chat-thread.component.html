@@ -3,7 +3,21 @@
     <div class="thread">
       <div class="meta">
         <span class="eyebrow">{{ t.created.at | stamp }} · {{ t.id }}</span>
-        <app-status-badge [status]="t.status" />
+        <div class="meta__actions">
+          <app-status-badge [status]="t.status" />
+          <button
+            type="button"
+            class="icon-btn"
+            title="Удалить чат"
+            aria-label="Удалить чат"
+            [disabled]="t.status === 'in_progress'"
+            (click)="remove()"
+          >
+            <svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+              <path d="M2.5 4h11M6 4V2.5h4V4M4 4l.7 9.5h6.6L12 4M6.8 6.5v4.5M9.2 6.5v4.5" stroke-linecap="round" stroke-linejoin="round" />
+            </svg>
+          </button>
+        </div>
       </div>
 
       <div class="bubble">
@@ -23,6 +37,9 @@
             />
           }
           @case ('comment') {
+            @if (isAgent(it.comment.created.by.id)) {
+              <app-agent-note [agent]="$any(it.comment.created.by.id)" [text]="it.comment.text" [at]="it.comment.created.at" />
+            } @else {
             <div class="bubble" [class.bubble--accept]="it.comment.kind === 'accept'" [class.bubble--rework]="it.comment.kind === 'rework'">
               @if (it.comment.kind !== 'comment') {
                 <span class="bubble__kind">{{ it.comment.kind === 'accept' ? '✓ Принято' : '↺ Вернул на доработку' }}</span>
@@ -30,6 +47,7 @@
               <p class="bubble__text">{{ it.comment.text }}</p>
               <span class="bubble__sign">{{ it.comment.created.by.name }} · {{ it.comment.created.at | stamp }}</span>
             </div>
+            }
           }
           @case ('result') {
             <app-result-card [task]="t" (accept)="accept()" />
@@ -37,6 +55,9 @@
         }
       }
 
+      @if (waiting()) {
+        <app-agent-note [typing]="true" />
+      }
       @if (t.status === 'new') {
         <div class="queued">
           <p>Задача ждёт в очереди. Orchestrator выберет агента после запуска.</p>

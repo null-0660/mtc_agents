@@ -19,7 +19,9 @@ import { StampPipe } from '../../shared/pipes';
       </p>
     } @else {
       <p class="text">{{ step().detail }}</p>
-      <p class="done">✓ {{ step().title }}</p>
+      <p class="done" [class.done--error]="step().state === 'error'">
+        {{ step().state === 'error' ? '⚠' : '✓' }} {{ step().title }}
+      </p>
     }
   `,
   styleUrl: './step-message.component.scss',
@@ -36,7 +38,8 @@ export class StepMessageComponent {
 
   protected readonly profile = computed(() => AGENT_PROFILES[this.step().agent]);
   /** У Analyst цвет почти белый — для полоски берём «чернильный» вариант. */
-  protected readonly stripeVar = computed(() =>
-    this.step().agent === 'analyst' ? '--agent-analyst-ink' : this.profile().colorVar,
-  );
+  protected readonly stripeVar = computed(() => {
+    if (this.step().state === 'error') return '--c-danger';
+    return this.step().agent === 'analyst' ? '--agent-analyst-ink' : this.profile().colorVar;
+  });
 }
