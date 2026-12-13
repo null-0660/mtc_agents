@@ -95,6 +95,7 @@ $env:DATA_DIR = Join-Path $Root "data"
 $env:WEB_DIR = $Web
 $env:ALLOW_PRIVATE_LLM_URLS = "true"
 $env:COOKIE_SECURE = "false"
+$env:CONTROL_TASKS = "false"  # доска начинается пустой, задачи из GitHub — импортом
 $env:CORS_ORIGINS = "http://localhost:$Port"
 # Локальная модель думает дольше облачной — даём агенту до часа на задачу
 if (-not $env:RUN_TIMEOUT_MIN) { $env:RUN_TIMEOUT_MIN = "60" }

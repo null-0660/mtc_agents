@@ -110,6 +110,16 @@ def import_control_tasks(db: Session, user: User, issues: list[dict], repo: str)
     return n
 
 
+def drop_untouched_control_tasks(db: Session, user: User, repo: str) -> int:
+    """Удаляет контрольные задачи команды, которые ни разу не запускали и не обсуждали. Возвращает их число."""
+    n = 0
+    for task in db.scalars(select(Task).where(Task.user_id == user.id, Task.source_repo == repo)):
+        if task.status == "new" and not task.steps and not task.comments and not task.run:
+            db.delete(task)
+            n += 1
+    return n
+
+
 def find_task(db: Session, user: User, code: str) -> Task | None:
     return db.scalar(select(Task).where(Task.user_id == user.id, Task.code == code))
 

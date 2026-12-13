@@ -30,6 +30,9 @@ class Settings(BaseSettings):
 
     # Материалы команды на GitHub
     team_repo: str = "null-0660/mtc_agents"
+    # Контрольные задачи команды (Issues team_repo) у каждого нового пользователя. На своём компьютере — выключено:
+    # доска начинается пустой, задачи из GitHub добавляются импортом.
+    control_tasks: bool = True
     agents_branch: str = "LLM"
     kb_branch: str = "docs"
     ml_branch: str = "ML"

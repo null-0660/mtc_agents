@@ -24,6 +24,7 @@ from app.services.tasks import (
     add_event,
     agent_author,
     author,
+    drop_untouched_control_tasks,
     find_task,
     import_control_tasks,
     list_tasks,
@@ -54,9 +55,15 @@ def _done(db: Session, user: User, task: Task) -> dict:
 @router.get("")
 def get_tasks(user: User = Depends(current_user), db: Session = Depends(get_db)) -> list[dict]:
     tasks = list_tasks(db, user)
-    team_repo = get_settings().team_repo
+    s = get_settings()
+    team_repo = s.team_repo
+    if not s.control_tasks:
+        # На своём компьютере контрольные задачи не нужны: убираем те, к которым ещё не прикасались
+        if drop_untouched_control_tasks(db, user, team_repo):
+            db.commit()
+            tasks = list_tasks(db, user)
     # Контрольные задачи не загрузились при регистрации (GitHub был недоступен) — догружаем
-    if not any(t.source_repo == team_repo for t in tasks):
+    elif not any(t.source_repo == team_repo for t in tasks):
         issues = github.team_issues()
         if issues:
             import_control_tasks(db, user, issues, team_repo)

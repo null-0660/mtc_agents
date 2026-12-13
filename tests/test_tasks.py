@@ -96,3 +96,24 @@ def test_control_tasks_load_later_if_github_was_down(client, monkeypatch, team_i
     titles = [t["title"] for t in client.get("/api/v1/tasks").json()]
     assert len(titles) == len(team_issues)
     assert len(client.get("/api/v1/tasks").json()) == len(team_issues)  # повторно не импортируются
+
+
+def test_local_install_starts_with_empty_board(client, monkeypatch):
+    """На своём компьютере (CONTROL_TASKS=false) контрольные задачи не создаются, нетронутые — убираются."""
+    from app.config import get_settings
+
+    register(client, email="before@example.com")  # зарегистрирован, пока контрольные задачи были включены
+    tasks = client.get("/api/v1/tasks").json()
+    assert len(tasks) == 2
+    worked = tasks[0]["id"]
+    client.post(f"/api/v1/tasks/{worked}/comments", json={"text": "Проверь ещё колонку device"})
+
+    monkeypatch.setattr(get_settings(), "control_tasks", False)
+    left = client.get("/api/v1/tasks").json()
+    assert [t["id"] for t in left] == [worked]  # обсуждавшаяся задача остаётся
+
+    client.post("/api/v1/auth/logout")
+    register(client, email="fresh@example.com")
+    assert client.get("/api/v1/tasks").json() == []
+    created = client.post("/api/v1/tasks", json={"title": "Проверь качество таблицы кликов"}).json()
+    assert created["id"] == "TRI-001"

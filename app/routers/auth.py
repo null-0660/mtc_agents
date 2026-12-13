@@ -33,8 +33,8 @@ def register(body: RegisterIn, response: Response, db: Session = Depends(get_db)
     db.add(user)
     db.flush()
     # Контрольные задачи команды; без GitHub регистрация всё равно проходит
-    issues = github.team_issues()
-    import_control_tasks(db, user, issues, get_settings().team_repo)
+    if get_settings().control_tasks:
+        import_control_tasks(db, user, github.team_issues(), get_settings().team_repo)
     db.commit()
     _set_cookie(response, user)
     return user_out(user)
