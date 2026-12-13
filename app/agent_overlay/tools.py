@@ -128,6 +128,7 @@ def get_task(task_id):
     return {
         "id": data["id"], "number": data.get("number"), "source": "github", "url": data.get("url"),
         "label": data.get("label") if data.get("label") in AGENT_LABELS else None,
+        "requestedAgent": data.get("requestedAgent"),
         "title": data["title"], "description": data.get("description", ""),
         "status": data.get("status", "new"), "comments": data.get("comments", []),
     }

@@ -1,5 +1,6 @@
 import json
 import logging
+import threading
 
 from fastapi import APIRouter, Depends, HTTPException, status
 from fastapi.responses import FileResponse
@@ -12,7 +13,8 @@ from app.deps import current_user
 from app.models import Run, Task, User, utcnow
 from app.schemas import AcceptIn, CommentIn, ImportTaskIn, NewTaskIn, ReworkIn
 from app.security import decrypt
-from app.services import board, github, quota
+from app.db import session_scope
+from app.services import board, github, orchestrator_chat, quota
 from app.services.server_llm import server_llm
 from app.services.events import bus
 from app.services.runner import runner
@@ -20,6 +22,7 @@ from app.services.tasks import (
     LABEL_BY_AGENT,
     add_comment,
     add_event,
+    agent_author,
     author,
     find_task,
     import_control_tasks,
@@ -198,10 +201,43 @@ def rework(code: str, body: ReworkIn, user: User = Depends(current_user), db: Se
 @router.post("/{code}/comments")
 def comment(code: str, body: CommentIn, user: User = Depends(current_user), db: Session = Depends(get_db)) -> dict:
     task = _get(db, user, code)
-    add_comment(task, "comment", body.text.strip(), author(user))
+    text = body.text.strip()
+    add_comment(task, "comment", text, author(user))
     add_event(task, "comment", "Оставил комментарий", user.name, "human")
-    board.sync(task, user, comment=body.text.strip(), by=user.name)
-    return _done(db, user, task)
+    board.sync(task, user, comment=text, by=user.name)
+    out = _done(db, user, task)
+    # Вопрос в чате задачи («кто ты», «что дальше?») — Orchestrator отвечает сам, в фоне
+    if task.status != "in_progress" and orchestrator_chat.classify(text) == "chat":
+        threading.Thread(target=_orchestrator_reply, args=(user.id, task.pk, text), daemon=True).start()
+    return out
+
+
+def _orchestrator_reply(user_id: str, task_pk: int, text: str) -> None:
+    with session_scope() as db:
+        user, task = db.get(User, user_id), db.get(Task, task_pk)
+        if user is None or task is None:
+            return
+        context = f"{task.code} «{task.title}», статус {task.status}"
+    answer = orchestrator_chat.reply(user, text, context)
+    with session_scope() as db:
+        task, user = db.get(Task, task_pk), db.get(User, user_id)
+        if task is None:
+            return
+        add_comment(task, "comment", answer, agent_author("orchestrator"))
+        touch(task)
+        db.commit()
+        publish_task(task, user)
+
+
+@router.delete("/{code}", status_code=status.HTTP_204_NO_CONTENT)
+def delete_task(code: str, user: User = Depends(current_user), db: Session = Depends(get_db)) -> None:
+    """Удалить чат с задачей. Issue в GitHub не трогается."""
+    task = _get(db, user, code)
+    if task.status == "in_progress":
+        raise HTTPException(status.HTTP_409_CONFLICT, "Агент сейчас работает над задачей — дождитесь окончания")
+    db.delete(task)
+    db.commit()
+    bus.publish(user.id, {"type": "task.deleted", "taskId": code})
 
 
 def _last_run_dir(db: Session, user: User, task: Task):

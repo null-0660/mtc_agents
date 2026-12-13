@@ -92,7 +92,9 @@ def test_agent_crash_goes_to_human(client):
     last = task["steps"][-1]
     assert last["kind"] == "ready" and last["state"] == "error"
     assert "падение агента" in last["log"]
-    assert any("Нужна помощь человека" in c["text"] for c in task["comments"])
+    assert last["title"] == "Нужна помощь человека"
+    # Причина видна шагом; в чате не дублируется комментарием
+    assert not any("Нужна помощь человека" in c["text"] for c in task["comments"])
     assert task["run"]["success"] is False
 
 

@@ -218,7 +218,7 @@ class Runner:
         if timed_out:
             reason = f"Агент не уложился в {s.run_timeout_min} мин и был остановлен"
         elif exit_code != 0:
-            reason = "Процесс агента завершился с ошибкой"
+            reason = _reason_from_log(tail) or "Процесс агента завершился с ошибкой"
         self._finish(ctx, exit_code, reason, tail)
 
     def _env(self, user: User) -> dict[str, str]:
@@ -250,6 +250,7 @@ class Runner:
         if task.attempt > 1 and rework:
             description += f"\n\nКомментарий проверяющего к попытке {task.attempt - 1}: {rework[-1]['text']}"
         return {"id": task.code, "title": task.title, "description": description, "label": task.label,
+                "requestedAgent": task.requested_agent,
                 "number": task.source_number, "url": task.source_url, "status": task.status,
                 "comments": [c["text"] for c in task.comments], "attempt": task.attempt}
 
@@ -370,7 +371,7 @@ class Runner:
             steps = task.steps or []
             ready = next((s for s in reversed(steps) if s.get("kind") == "ready"), None)
             if reason is None and ready is None:
-                reason = "Агент завершился, не сдав работу"
+                reason = _reason_from_log(tail) or "Агент завершился, не сдав работу"
             run.status = "failed" if reason else "finished"
 
             # Шаги, оставшиеся в состоянии running, закрываем
@@ -389,7 +390,7 @@ class Runner:
                     step["log"] = tail
                 steps = [*steps, step]
                 bus.publish(ctx.user_id, {"type": "step.finished", "taskId": task.code, "step": step})
-                add_comment(task, "comment", f"{reason}. Нужна помощь человека.", agent_author("orchestrator"))
+                # В чате причина уже видна шагом «Нужна помощь человека»; комментарий — только в Issue
                 board.sync(task, user, comment=f"{reason}. Нужна помощь человека.",
                            by=agent_author("orchestrator")["name"])
             task.steps = steps
@@ -467,6 +468,15 @@ def recover_interrupted() -> int:
                 touch(task)
                 n += 1
     return n
+
+
+def _reason_from_log(tail: str) -> str | None:
+    """Понятная причина из вывода агента: последняя строка «Ошибка: …» или «Не удалось …»."""
+    for line in reversed((tail or "").splitlines()):
+        line = line.strip()
+        if line.startswith(("Ошибка:", "Не удалось")):
+            return line.removeprefix("Ошибка:").strip()
+    return None
 
 
 def _is_local_url(url: str) -> bool:

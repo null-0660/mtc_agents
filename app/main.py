@@ -12,7 +12,7 @@ from starlette.exceptions import HTTPException as StarletteHTTPException
 
 from app import db
 from app.config import VERSION, get_settings
-from app.routers import agents, auth, github, health, knowledge, settings, stream, tasks
+from app.routers import agents, auth, github, health, knowledge, settings, stream, tasks, chat
 from app.services.runner import recover_interrupted, runner
 
 API_PREFIX = "/api/v1"
@@ -77,7 +77,7 @@ def create_app() -> FastAPI:
         return JSONResponse({"detail": detail}, status_code=exc.status_code, headers=exc.headers)
 
     # /tasks/stream подключается раньше /tasks/{id}
-    for r in (health, auth, settings, github, stream, tasks, agents, knowledge):
+    for r in (health, auth, settings, github, stream, chat, tasks, agents, knowledge):
         app.include_router(r.router, prefix=API_PREFIX)
     if s.web_dir:
         mount_web(app, Path(s.web_dir))
