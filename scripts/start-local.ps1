@@ -2,7 +2,7 @@
 # Нужны Python 3.12+, Node.js 24+ и Git. Запуск из корня ветки backend:
 #   powershell -ExecutionPolicy Bypass -File scripts\start-local.ps1
 # Проще всего — двойной щелчок по TRINITY.cmd в корне ветки.
-# Модель: запустите LM Studio (Developer → Start Server) или Ollama — TRINITY найдёт её сам,
+# Модель: TRINITY сам включит сервер LM Studio или запустит Ollama и выберет модель с поддержкой инструментов,
 # на сайте ничего настраивать не нужно. Облачный ключ можно вписать в .env (по образцу .env.example).
 
 param(
@@ -113,15 +113,31 @@ if (-not $HaveRuntime -or $Refresh) {
 # 4. Запуск
 Write-Host ""
 Write-Host "TRINITY: $Url  (остановить — закройте это окно или Ctrl+C)"
-$Found = $null
-foreach ($probe in @(@("LM Studio", "http://127.0.0.1:1234/v1/models"), @("Ollama", "http://127.0.0.1:11434/v1/models"))) {
-    try { Invoke-RestMethod -Uri $probe[1] -TimeoutSec 2 | Out-Null; $Found = $probe[0]; break } catch { }
+function Test-Url([string]$u) { try { Invoke-RestMethod -Uri $u -TimeoutSec 2 | Out-Null; return $true } catch { return $false } }
+$LmsUp = Test-Url "http://127.0.0.1:1234/v1/models"
+$OllamaUp = Test-Url "http://127.0.0.1:11434/api/tags"
+# LM Studio установлен, но сервер выключен — включаем сами (модель загрузится при первом запросе)
+$Lms = Join-Path $env:USERPROFILE ".lmstudio\bin\lms.exe"
+if (-not $LmsUp -and -not $OllamaUp -and (Test-Path $Lms)) {
+    Write-Host "== Включаю сервер LM Studio"
+    & $Lms server start 2>&1 | Out-Null
+    $LmsUp = Test-Url "http://127.0.0.1:1234/v1/models"
 }
-if ($Found) {
-    Write-Host "Модель: найден $Found — агенты будут работать на ней, настраивать ничего не нужно." -ForegroundColor Green
+# Ollama установлена, но не запущена — запускаем в фоне
+$OllamaExe = (Get-Command ollama -ErrorAction SilentlyContinue).Source
+if (-not $LmsUp -and -not $OllamaUp -and $OllamaExe) {
+    Write-Host "== Запускаю Ollama"
+    Start-Process $OllamaExe "serve" -WindowStyle Hidden
+    Start-Sleep -Seconds 3
+    $OllamaUp = Test-Url "http://127.0.0.1:11434/api/tags"
+}
+if ($LmsUp -or $OllamaUp) {
+    $Found = if ($LmsUp) { "LM Studio" } else { "Ollama" }
+    Write-Host "Модель: найден $Found — TRINITY сам выберет модель с поддержкой инструментов." -ForegroundColor Green
+    Write-Host "Какая модель выбрана и всё ли в порядке — на сайте: Настройки → Модель ИИ." -ForegroundColor Green
 } else {
-    Write-Host "Модель пока не найдена. Запустите LM Studio (Developer → Start Server) или Ollama —" -ForegroundColor Yellow
-    Write-Host "TRINITY подхватит её сам. Или укажите облачный ключ на сайте: Настройки → Модель ИИ." -ForegroundColor Yellow
+    Write-Host "Модель пока не найдена. Установите LM Studio (lmstudio.ai) или Ollama (ollama.com) и скачайте" -ForegroundColor Yellow
+    Write-Host "модель с поддержкой инструментов, например qwen3-8b. TRINITY подхватит её сам." -ForegroundColor Yellow
 }
 if (-not $NoBrowser) {
     # Окно открывается, как только сервер ответит (первый запуск — дольше)

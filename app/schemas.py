@@ -76,6 +76,8 @@ class LlmSettingsOut(Camel):
     local_models: bool = False
     # «Ключ TRINITY» работает на модели этого компьютера (LM Studio / Ollama), её название — в model
     server_local: str | None = None
+    # TRINITY у пользователя, а модель не найдена: что сделать (запустить LM Studio, скачать модель…)
+    local_problem: str | None = None
 
 
 class GithubSettingsOut(Camel):

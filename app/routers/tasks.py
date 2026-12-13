@@ -15,7 +15,7 @@ from app.schemas import AcceptIn, CommentIn, ImportTaskIn, NewTaskIn, ReworkIn
 from app.security import decrypt
 from app.db import session_scope
 from app.services import board, github, orchestrator_chat, quota
-from app.services.server_llm import server_llm
+from app.services.server_llm import local_model_problem, server_llm
 from app.services.events import bus
 from app.services.runner import runner
 from app.services.tasks import (
@@ -125,7 +125,7 @@ def start_run(db: Session, user: User, task: Task) -> Run:
     if server_key:
         if not server_llm()[1]:
             raise HTTPException(status.HTTP_503_SERVICE_UNAVAILABLE,
-                                "Модель для агентов не найдена: запустите сервер в LM Studio или Ollama"
+                                (local_model_problem() or "Модель для агентов не найдена")
                                 if s.allow_private_llm_urls else
                                 "На сервере не настроен ключ LLM. Подключите свой ключ в настройках")
         if quota.remaining(db, user) == 0:
