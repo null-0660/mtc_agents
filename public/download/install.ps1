@@ -1,4 +1,4 @@
-# Установка TRINITY на компьютер (Windows 10/11).
+﻿# Установка TRINITY на компьютер (Windows 10/11).
 # Ставит недостающие программы (Python, Node.js, Git — с вашего согласия), скачивает TRINITY в папку
 # %USERPROFILE%\TRINITY, создаёт ярлык «TRINITY» на рабочем столе и в меню «Пуск» и запускает его.
 # Повторный запуск обновляет TRINITY, агентов, базу знаний и ML-проект до последней версии.
@@ -107,7 +107,7 @@ Write-Host 'Ярлык «TRINITY» — на рабочем столе и в ме
 
 # 4. Первый запуск: зависимости, сборка сайта, материалы команды (несколько минут)
 Write-Step 'Первый запуск — несколько минут'
-Write-Host 'Модель: запустите LM Studio (Developer → Start Server) или Ollama — TRINITY найдёт её сам.'
+Write-Host 'Модель: скачайте в LM Studio или Ollama модель с поддержкой инструментов (например, qwen3-8b) — TRINITY сам включит сервер и подключит её.'
 Write-Host 'Сервер работает, пока открыто это окно. Потом запускайте TRINITY ярлыком.'
 $startArgs = @('-NoProfile', '-ExecutionPolicy', 'Bypass', '-File', (Join-Path $App 'scripts\start-local.ps1'))
 if ($env:TRINITY_NO_BROWSER) { $startArgs += '-NoBrowser' }

@@ -30,7 +30,7 @@ const GUIDE_URL = 'https://github.com/null-0660/mtc_agents/blob/frontend/docs/LO
         </li>
         <li>Установщик проверит Python, Node.js и Git и предложит поставить недостающие.</li>
         <li>На рабочем столе появится ярлык <b>TRINITY</b> — он открывает TRINITY отдельным окном.</li>
-        <li>Запустите LM Studio (Developer → Start Server) или Ollama — модель подключится сама.</li>
+        <li>Скачайте модель с поддержкой инструментов (например, qwen3-8b) в LM Studio или Ollama — TRINITY сам включит сервер и подключит её.</li>
       </ol>
 
       <div class="cmd">
