@@ -45,11 +45,11 @@
   gap: var(--sp-3);
 
   &--charts {
-    grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr);
+    grid-template-columns: minmax(0, 1fr);
   }
 
   &--three {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
+    grid-template-columns: repeat(4, minmax(0, 1fr));
   }
 
   .card__title {
@@ -64,8 +64,10 @@
 
 .donut__body {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
-  gap: var(--sp-6);
+  justify-content: center;
+  gap: var(--sp-4);
   margin-top: var(--sp-4);
 
   app-donut-chart {
@@ -74,7 +76,7 @@
 }
 
 .legend {
-  flex: 1;
+  flex: 1 1 140px;
   min-width: 0;
   margin: 0;
   padding: 0;

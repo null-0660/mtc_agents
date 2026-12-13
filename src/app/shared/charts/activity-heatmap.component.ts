@@ -21,12 +21,15 @@ interface Tip {
 
 /**
  * «Динамика задач» в виде квадратиков, как активность на GitHub.
- * Период выбирается кликом по подписи («7 дней» → месяц, 3 месяца, год); для месяца и дольше дни идут сверху вниз.
+ * Период выбирается кликом по подписи («7 дней» → месяц, 3 месяца, год). Месяц — календарь по неделям,
+ * 3 месяца и год — столбцы-недели (дни сверху вниз). Справа — пояснение и легенда.
  * Наведение на день — тёмная плашка «N выполненных задач на 12 декабря».
  */
 @Component({
   selector: 'app-activity-heatmap',
   template: `
+    <div class="layout">
+    <div class="main">
     <div class="head">
       <div class="picker">
         <button type="button" class="picker__btn" [attr.aria-expanded]="menu()" aria-haspopup="listbox" (click)="menu.set(!menu())">
@@ -54,6 +57,24 @@ interface Tip {
                     (pointerenter)="show($event, c)" (focus)="show($event, c)" (blur)="tip.set(null)"></span>
               <span class="week__label">{{ weekday(c) }}</span>
             </div>
+          }
+        </div>
+      } @else if (period() === 'month') {
+        <div class="cal">
+          @for (d of weekdays; track d) {
+            <span class="cal__wd" aria-hidden="true">{{ d }}</span>
+          }
+          @for (w of grid().weeks; track $index) {
+            @for (c of w; track $index) {
+              @if (c) {
+                <span class="cell cal__cell" [class]="cellClass(c) + ' cal__cell'" tabindex="0" [attr.aria-label]="tipText(c)"
+                      (pointerenter)="show($event, c)" (focus)="show($event, c)" (blur)="tip.set(null)">
+                  <i class="cal__num" aria-hidden="true">{{ c.date.getDate() }}</i>
+                </span>
+              } @else {
+                <span class="cell cell--empty cal__cell"></span>
+              }
+            }
           }
         </div>
       } @else {
@@ -91,20 +112,68 @@ interface Tip {
       }
     </div>
 
-    <div class="legend" aria-hidden="true">
-      <span>Мало задач</span>
-      @for (l of levels; track l) {
-        <span class="cell cell--legend" [class]="'cell cell--legend heat-' + l"></span>
-      }
-      <span>Много задач</span>
+    </div>
+
+    <aside class="side">
+      <div class="info">
+        <b class="info__title">Как мы отслеживаем активность?</b>
+        <p>
+          Каждое действие команды записывается в историю TRINITY: создание и завершение задач, смена статусов,
+          шаги агентов, отчёты и решения человека. Здесь — сколько задач принято в каждый день.
+        </p>
+      </div>
+      <div class="legend" aria-hidden="true">
+        <div class="legend__cells">
+          @for (l of levels; track l) {
+            <span class="cell cell--legend" [class]="'cell cell--legend heat-' + l"></span>
+          }
+        </div>
+        <div class="legend__labels"><span>Мало задач</span><span>Много задач</span></div>
+      </div>
+    </aside>
     </div>
   `,
   styles: `
     :host {
       --cell: 14px;
+      display: block;
+      container-type: inline-size;
+    }
+    .layout {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(200px, 240px);
+      gap: var(--sp-5);
+    }
+    .main {
       display: flex;
       flex-direction: column;
       gap: var(--sp-3);
+      min-width: 0;
+    }
+    .side {
+      display: flex;
+      flex-direction: column;
+      gap: var(--sp-3);
+    }
+    .info {
+      padding: var(--sp-3);
+      border: 1px solid var(--color-border);
+      border-radius: var(--r-sm);
+      background: var(--color-surface-soft);
+      color: var(--color-text-muted);
+      font-size: var(--fs-xs);
+      line-height: var(--lh-normal);
+      &__title {
+        display: block;
+        margin-bottom: var(--sp-1);
+        color: var(--color-text-strong);
+        font-size: var(--fs-sm);
+      }
+    }
+    @container (max-width: 600px) {
+      .layout {
+        grid-template-columns: minmax(0, 1fr);
+      }
     }
     .head {
       display: flex;
@@ -205,12 +274,44 @@ interface Tip {
         font-size: var(--fs-2xs);
       }
     }
+    .cal {
+      display: grid;
+      grid-template-columns: repeat(7, minmax(0, 1fr));
+      gap: var(--sp-2);
+      &__wd {
+        color: var(--color-text-muted);
+        font-size: var(--fs-2xs);
+        text-align: center;
+      }
+      &__cell {
+        position: relative;
+        width: 100%;
+        height: auto;
+        aspect-ratio: 2.4;
+        border-radius: var(--r-xs);
+      }
+      &__num {
+        position: absolute;
+        top: 4px;
+        left: 6px;
+        color: var(--color-text-muted);
+        font-size: var(--fs-2xs);
+        font-style: normal;
+        opacity: 0.7;
+      }
+    }
     .grid {
       display: flex;
       gap: var(--sp-2);
       width: max-content;
-      &--month { --cell: 22px; }
-      &--quarter { --cell: 16px; }
+      &--quarter {
+        width: 100%;
+        .weeks { flex: 1; min-width: 0; }
+        .days { grid-template-rows: repeat(7, 1fr); line-height: 1; align-items: center; gap: 6px; }
+        .col { grid-template-rows: repeat(7, auto); gap: 6px; }
+        .cols, .months { column-gap: 6px; }
+        .cell { width: 100%; height: auto; aspect-ratio: 1.8; border-radius: var(--r-xs); }
+      }
       &--year {
         width: 100%;
         .weeks { flex: 1; min-width: 0; }
@@ -262,13 +363,23 @@ interface Tip {
     }
     .legend {
       display: flex;
-      align-items: center;
-      justify-content: flex-end;
-      gap: 3px;
+      flex-direction: column;
+      gap: var(--sp-1);
+      padding: var(--sp-2) var(--sp-3);
+      border: 1px solid var(--color-border);
+      border-radius: var(--r-sm);
       color: var(--color-text-muted);
       font-size: var(--fs-2xs);
-      span:first-child { margin-right: var(--sp-1); }
-      span:last-child { margin-left: var(--sp-1); }
+      &__cells {
+        display: grid;
+        grid-template-columns: repeat(6, minmax(0, 1fr));
+        gap: 4px;
+        .cell { width: 100%; height: auto; aspect-ratio: 1; border-radius: var(--r-xs); }
+      }
+      &__labels {
+        display: flex;
+        justify-content: space-between;
+      }
     }
   `,
   changeDetection: ChangeDetectionStrategy.OnPush,
@@ -294,10 +405,10 @@ export class ActivityHeatmapComponent {
     return periodCells(this.counts(), days, this.today(), this.start());
   });
   protected readonly grid = computed(() => weekGrid(this.cells()));
-  /** Год растягивается на ширину карточки, остальные периоды — клетки фиксированного размера. */
+  /** 3 месяца и год растягиваются на ширину карточки. */
   protected readonly columns = computed(() => {
     const n = this.grid().weeks.length;
-    return this.period() === 'year' ? `repeat(${n}, minmax(0, 1fr))` : `repeat(${n}, var(--cell))`;
+    return this.period() === 'week' ? `repeat(${n}, var(--cell))` : `repeat(${n}, minmax(0, 1fr))`;
   });
   protected readonly totalText = computed(() => {
     const n = this.cells().reduce((s, c) => s + c.count, 0);

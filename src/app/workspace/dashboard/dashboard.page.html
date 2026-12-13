@@ -41,6 +41,9 @@
       <p class="card__subtitle">Выполненные задачи по дням с начала работы в TRINITY</p>
       <app-activity-heatmap [counts]="doneByDay()" [start]="since()" />
     </div>
+  </section>
+
+  <section class="row row--three">
     <div class="card donut">
       <h3 class="card__title">Задачи по специализациям</h3>
       <div class="donut__body">
@@ -56,9 +59,7 @@
         </ul>
       </div>
     </div>
-  </section>
 
-  <section class="row row--three">
     <app-human-vs-agent class="card" [agentMin]="m.avgAgentMin" [humanMin]="m.avgHumanMin" />
 
     <div class="card">
