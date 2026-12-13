@@ -7,6 +7,8 @@
 (OpenAI, YandexGPT, DeepSeek, Qwen, локальные модели через vLLM/Ollama и т.д.).
 """
 import os
+import re
+import time
 
 from dotenv import load_dotenv
 from openai import OpenAI
@@ -37,15 +39,28 @@ def chat(messages, tools):
     tools    — описание инструментов, которые модель может вызвать.
     Возвращает словарь: {"content": текст или None, "tool_calls": [...]}.
     """
-    first = messages[0] if messages else {}
-    if os.getenv("LLM_NO_THINK") and first.get("role") == "system" and not str(first.get("content")).endswith("/no_think"):
-        messages[0] = {**first, "content": str(first.get("content")) + "\n/no_think"}
+    if os.getenv("LLM_NO_THINK") and messages:
+        # qwen3: «/no_think» в системном сообщении, а если его нет — в первом сообщении пользователя
+        i = 0 if messages[0].get("role") == "system" else next(
+            (k for k, m in enumerate(messages) if m.get("role") == "user"), None)
+        if i is not None and not str(messages[i].get("content")).endswith("/no_think"):
+            messages[i] = {**messages[i], "content": str(messages[i].get("content")) + "\n/no_think"}
     params = {"model": MODEL, "messages": messages, "temperature": 0.2}
     if tools:  # без инструментов (например, для определения типа задачи) параметр не передаём
         params["tools"] = tools
-    resp = _get_client().chat.completions.create(**params)
+    # Локальная модель может вернуть пустой ответ, пока загружается, — пробуем ещё раз
+    for attempt in range(3):
+        resp = _get_client().chat.completions.create(**params)
+        if resp.choices:
+            break
+        time.sleep(5 * (attempt + 1))
+    else:
+        raise RuntimeError("Модель вернула пустой ответ. Проверьте, что она загружена и сервер модели запущен")
     msg = resp.choices[0].message
     calls = []
     for c in msg.tool_calls or []:
         calls.append({"id": c.id, "name": c.function.name, "arguments": c.function.arguments})
-    return {"content": msg.content, "tool_calls": calls, "raw": msg.model_dump(exclude_none=True)}
+    content = msg.content
+    if content and "<think>" in content:  # «размышления» модели в ответ не попадают
+        content = re.sub(r"<think>.*?</think>", "", content, flags=re.DOTALL).strip()
+    return {"content": content, "tool_calls": calls, "raw": msg.model_dump(exclude_none=True)}
