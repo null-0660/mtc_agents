@@ -31,6 +31,8 @@ export interface LlmSettings {
   localModels?: boolean;
   /** «Ключ TRINITY» работает на модели этого компьютера: «LM Studio» или «Ollama». */
   serverLocal?: string | null;
+  /** TRINITY у пользователя, а модель не найдена: что сделать. */
+  localProblem?: string | null;
 }
 
 export interface GithubSettings {

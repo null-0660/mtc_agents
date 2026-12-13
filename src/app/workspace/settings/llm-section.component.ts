@@ -45,7 +45,7 @@ const PRESETS: LlmPreset[] = [
     model: 'qwen/qwen3-8b',
     key: 'lm-studio',
     onDevice: true,
-    hint: 'Обычно не нужно: если в LM Studio запущен сервер (Developer → Start Server), «Ключ TRINITY» уже работает на нём. Здесь — чтобы выбрать другую модель: впишите её ID.',
+    hint: 'Обычно не нужно: «Ключ TRINITY» сам включает сервер LM Studio и выбирает модель с поддержкой инструментов. Здесь — чтобы выбрать другую модель: впишите её ID (вкладка Developer в LM Studio).',
   },
   {
     name: 'Ollama',
@@ -87,7 +87,7 @@ const PRESETS: LlmPreset[] = [
             @if (llm().serverLocal; as where) {
               <small>Модель на этом компьютере ({{ where }}): {{ serverModel() }}. Без лимита запусков</small>
             } @else if (llm().localModels && !llm().hasKey) {
-              <small>Запустите LM Studio (Developer → Start Server) или Ollama — модель подключится сама</small>
+              <small>Модель на этом компьютере подключится сама, как только найдётся</small>
             } @else {
               <small>Ничего настраивать не нужно, есть дневной лимит запусков</small>
             }
@@ -98,6 +98,10 @@ const PRESETS: LlmPreset[] = [
           <span><b>Свой ключ</b><small>Любой OpenAI-совместимый API, без лимита</small></span>
         </label>
       </div>
+
+      @if (mode() === 'server' && llm().localProblem; as problem) {
+        <p class="status status--error" role="status">{{ problem }}</p>
+      }
 
       @if (mode() === 'own') {
         <div class="presets" role="group" aria-label="Готовые настройки">
