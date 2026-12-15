@@ -13,6 +13,7 @@
 import json
 import os
 import re
+import shlex
 import subprocess
 import sys
 import urllib.error
@@ -39,7 +40,7 @@ _ws = {"repo": SANDBOX / "repo", "tests": None, "pythonpath": None}
 
 def set_workspace(repo, tests=None, pythonpath=None):
     """Задать рабочую папку задачи, список файлов тестов задачи и PYTHONPATH (например, 'src')."""
-    _ws.update(repo=Path(repo).resolve(), tests=tests or None, pythonpath=pythonpath)
+    _ws.update(repo=Path(repo).resolve(), tests=tests, pythonpath=pythonpath)
 
 
 def workspace():
@@ -47,8 +48,9 @@ def workspace():
 
 
 def _test_files():
-    if _ws["tests"]:
-        return [t for t in _ws["tests"] if (_ws["repo"] / t).is_file()]
+    if _ws["tests"] is not None:
+        files = _ws["tests"]
+        return files if all((_ws["repo"] / t).is_file() for t in files) else []
     return [str(p.relative_to(_ws["repo"])).replace("\\", "/")
             for p in (_ws["repo"] / "tests").glob("test_*.py")] if (_ws["repo"] / "tests").is_dir() else []
 
@@ -60,6 +62,8 @@ def has_tests():
 
 def _env():
     env = dict(os.environ)
+    for key in ("LLM_API_KEY", "GITHUB_TOKEN", "OPENAI_API_KEY", "GEMINI_API_KEY", "GOOGLE_API_KEY"):
+        env.pop(key, None)
     if _ws["pythonpath"]:
         env["PYTHONPATH"] = str(_ws["repo"] / _ws["pythonpath"])
     return env
@@ -223,9 +227,12 @@ def run_code(command):
         return "Можно запускать только команды вида 'python <файл>'"
     if "pytest" in command:
         return "Тесты запускаются только инструментом run_tests."
-    r = subprocess.run([sys.executable] + command.split()[1:], cwd=_ws["repo"], env=_env(),
+    r = subprocess.run([sys.executable] + shlex.split(command)[1:], cwd=_ws["repo"], env=_env(),
                        capture_output=True, text=True, encoding="utf-8", errors="replace", timeout=120)
-    return (r.stdout + r.stderr)[-4000:] or "(нет вывода)"
+    text = (r.stdout + r.stderr)[-4000:]
+    if r.returncode:
+        return f"Ошибка Python (код {r.returncode}): {text}"
+    return text or "(нет вывода)"
 
 
 def run_tests():

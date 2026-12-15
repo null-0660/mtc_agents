@@ -129,7 +129,7 @@ def prepare_workspace(task):
     ws = WORK / task["id"]
     if ws.exists():
         shutil.rmtree(ws)
-    tests = _task_tests(task["description"])
+    tests = _task_tests(task["description"]) or []
 
     if task.get("label") == "ml":
         shutil.copytree(ml_src, ws, ignore=shutil.ignore_patterns("__pycache__", ".pytest_cache"))

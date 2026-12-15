@@ -11,7 +11,7 @@ import re
 import time
 
 from dotenv import load_dotenv
-from openai import OpenAI
+from openai import APIConnectionError, InternalServerError, OpenAI, RateLimitError
 
 load_dotenv()
 
@@ -20,6 +20,17 @@ API_KEY = os.getenv("LLM_API_KEY")
 MODEL = os.getenv("LLM_MODEL", "gpt-4o-mini")
 
 _client = None
+_last_call = None
+
+
+def _pace():
+    """Keep long agent loops below the configured requests-per-minute limit."""
+    global _last_call
+    default_rpm = "14" if MODEL == "gemini-3.5-flash-lite" else "0"
+    rpm = float(os.getenv("LLM_RPM", default_rpm))
+    if rpm > 0 and _last_call is not None:
+        time.sleep(max(0, _last_call + 60 / rpm - time.monotonic()))
+    _last_call = time.monotonic()
 
 
 def _get_client():
@@ -27,9 +38,35 @@ def _get_client():
     if _client is None:
         if not API_KEY:
             raise RuntimeError("Нет ключа: впиши LLM_API_KEY в файл .env")
-        # При перегрузке модели — до 3 повторов по 60 с, чтобы не висеть минутами
-        _client = OpenAI(base_url=BASE_URL or None, api_key=API_KEY, max_retries=1, timeout=float(os.getenv("LLM_TIMEOUT", "60")))
+        # Повторы выполняет _request с учётом лимита запросов.
+        _client = OpenAI(base_url=BASE_URL or None, api_key=API_KEY, max_retries=0, timeout=float(os.getenv("LLM_TIMEOUT", "60")))
     return _client
+
+
+def _request(params):
+    """Повторяем текущий шаг при временном ограничении API."""
+    for attempt in range(6):
+        _pace()
+        try:
+            return _get_client().chat.completions.create(**params)
+        except APIConnectionError:
+            if attempt >= 3:
+                raise
+            time.sleep(8 * 2**attempt)
+        except (RateLimitError, InternalServerError) as exc:
+            limit = 3 if exc.status_code == 429 else 5
+            if attempt >= limit or exc.status_code not in (429, 500, 502, 503, 504):
+                raise
+            if any(word in str(exc).lower() for word in ("perday", "per_day", "insufficient_quota")):
+                raise
+            header = exc.response.headers.get("retry-after", "")
+            delay = 65 if exc.status_code == 429 else min(60, 8 * 2**attempt)
+            if header.isdigit():
+                delay = max(delay, int(header))
+            if delay > 300:
+                raise
+            print(f"API {exc.status_code}. Повтор шага через {delay} с.", flush=True)
+            time.sleep(delay)
 
 
 def chat(messages, tools):
@@ -50,7 +87,7 @@ def chat(messages, tools):
         params["tools"] = tools
     # Локальная модель может вернуть пустой ответ, пока загружается, — пробуем ещё раз
     for attempt in range(3):
-        resp = _get_client().chat.completions.create(**params)
+        resp = _request(params)
         if resp.choices:
             break
         time.sleep(5 * (attempt + 1))

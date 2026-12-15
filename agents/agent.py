@@ -146,7 +146,10 @@ def run_agent(task, role):
     ]
 
     report = None
-    if not tools.has_tests():
+    incomplete = task.get("source") == "github" and (
+        not ws["tests"] or not all((Path(ws["repo"]) / f).is_file() for f in ws["tests"])
+    )
+    if incomplete or not tools.has_tests():
         # Без автотестов агент не может доказать, что задача решена, — сразу отдаём человеку.
         state["stop_reason"] = "для задачи нет автотестов, проверить результат нечем"
         log.step("test", role, "Ищу автотесты задачи", "Автотестов нет — сдать работу нельзя", state="error")
@@ -168,6 +171,7 @@ def run_agent(task, role):
             messages.append({"role": "tool", "tool_call_id": call["id"], "content": result})
             if call["name"] == "finish" and state.get("report"):
                 report = state["report"]
+                break
 
         if report or state["test_fails"] >= MAX_TEST_FAILS:
             break
@@ -194,9 +198,10 @@ def _execute(call, state, log, role):
             result = "План принят. Можно приступать к работе."
         elif name in ("write_file", "run_code") and not state["plan"]:
             result, step_state = "Сначала отправь план через submit_plan.", "error"
-        elif name == "write_file" and args.get("path", "").startswith("tests/"):
+        elif name == "write_file" and args.get("path", "").replace("\\", "/").lower().startswith("tests/"):
             result, step_state = "Тесты в tests/ менять нельзя.", "error"
         elif name == "run_tests":
+            state["tests_passed"] = False
             r = tools.run_tests()
             state["tests_passed"] = r["passed"]
             if not r["passed"]:
@@ -210,6 +215,8 @@ def _execute(call, state, log, role):
             if not state["tests_passed"]:
                 result, step_state = "Нельзя сдать работу: тесты не пройдены. Запусти run_tests.", "error"
             else:
+                if not isinstance(args.get("report"), str) or not args["report"].strip():
+                    raise ValueError("Нужен непустой отчёт по задаче")
                 state["report"] = args["report"]
                 result, detail = "Работа принята.", "Отчёт с выводами готов"
         elif name == "write_file":
@@ -217,6 +224,8 @@ def _execute(call, state, log, role):
             result = tools.write_file(**args)
         elif name in ("search_kb", "list_files", "read_file", "run_code"):
             result = getattr(tools, name)(**args)
+            if name == "run_code" and result.startswith("Ошибка Python"):
+                step_state = "error"
         else:
             result, step_state = f"Нет такого инструмента: {name}", "error"
     except Exception as e:  # ошибка инструмента не должна ронять агента — пусть модель разберётся
