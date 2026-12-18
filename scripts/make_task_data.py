@@ -192,7 +192,9 @@ def main() -> None:
     DQ.mkdir(parents=True, exist_ok=True)
     for name, frame in damaged.items():
         frame.to_csv(DQ / f"{name}.csv", index=False)
-    expected = _expected(damaged)
+    # Считаем ожидаемые значения по фактически записанным CSV, а не
+    # по объектам до сериализации (пустые строки становятся NaN).
+    expected = _expected({name: pd.read_csv(DQ / f"{name}.csv") for name in NAMES})
     (DQ / "expected.json").write_text(json.dumps(expected, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
 
     (DEMO / "new_source.csv").write_text(_new_source(data["impressions"]), encoding="utf-8")

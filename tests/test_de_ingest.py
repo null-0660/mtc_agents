@@ -68,7 +68,7 @@ def test_empty_file(tmp_path):
 
 
 def test_parquet_roundtrip(source, tmp_path):
-    pytest.importorskip("pyarrow")
+    import pyarrow  # обязательная зависимость для CSV/Parquet
     out = tmp_path / "clean.parquet"
     stats = ingest_new_source(source, out)
     assert stats["rows_loaded"] == 3
@@ -79,6 +79,28 @@ def test_demo_new_source(data_dir, tmp_path):
     """Пример новой выгрузки data/demo/new_source.csv: 40 строк, у 5 нет impression_id."""
     src = data_dir / "new_source.csv"
     if not src.is_file():
-        pytest.skip("нет data/demo/new_source.csv")
+        pytest.fail("нет data/demo/new_source.csv")
     stats = ingest_new_source(src, tmp_path / "clean.csv")
     assert stats == {"rows_read": 40, "rows_loaded": 35, "rows_dropped": 5}
+    raw = pd.read_csv(src)
+    raw.columns = raw.columns.str.strip().str.lower().str.replace(" ", "_")
+    expected = raw.dropna(subset=["impression_id"]).reset_index(drop=True)
+    actual = pd.read_csv(tmp_path / "clean.csv")
+    assert set(expected.columns) <= set(actual.columns)
+    actual = actual[expected.columns].sort_values("impression_id").reset_index(drop=True)
+    expected = expected.sort_values("impression_id").reset_index(drop=True)
+    actual["event_timestamp"] = pd.to_datetime(actual["event_timestamp"])
+    expected["event_timestamp"] = pd.to_datetime(expected["event_timestamp"])
+    pd.testing.assert_frame_equal(actual, expected, check_dtype=False)
+
+def test_parquet_input(source, tmp_path):
+    raw = pd.read_csv(source)
+    parquet = tmp_path / "source.parquet"
+    raw.to_parquet(parquet, index=False)
+    out = tmp_path / "clean.csv"
+    assert ingest_new_source(parquet, out) == {
+        "rows_read": 4, "rows_loaded": 3, "rows_dropped": 1
+    }
+    clean = pd.read_csv(out)
+    assert clean["impression_id"].tolist() == ["IMP1", "IMP2", "IMP4"]
+    assert clean["bid_cpm"].tolist() == [10.5, 8.0, 7.25]

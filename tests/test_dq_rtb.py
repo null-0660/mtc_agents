@@ -90,7 +90,7 @@ def test_real_tables(tables):
     r = check_rtb_and_impressions(tables["rtb_requests"], tables["impressions"])
     assert r["rtb_rows"] == len(tables["rtb_requests"])
     assert r["imp_rows"] == len(tables["impressions"])
-    assert all(int(r[k]) >= 0 for k in KEYS)
+    assert all(r[k] == 0 for k in KEYS if k not in ("rtb_rows", "imp_rows"))
 
 
 def test_anomaly_copy_exact(dq_demo):

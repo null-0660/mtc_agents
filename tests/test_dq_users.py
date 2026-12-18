@@ -75,9 +75,11 @@ def test_real_table(tables):
     users = tables["users"]
     report = check_users(users)
     assert report["total_rows"] == len(users)
-    assert all(v >= 0 for v in report["missing"].values())
+    assert all(report["missing"][c] == 0 for c in REQUIRED)
+    assert report["duplicate_user_ids"] == 0
+    assert report["invalid_age"] == 0
     clean = report["clean_df"]
-    assert 0 < len(clean) <= len(users)
+    assert len(clean) == len(users)
     assert not clean["user_id"].duplicated().any()
 
 

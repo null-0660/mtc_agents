@@ -72,8 +72,8 @@ def test_real_table(tables):
     ads = tables["ads"]
     report = check_ads(ads)
     assert report["total_rows"] == len(ads)
-    assert all(int(n) >= 0 for n in report["violations"].values())
-    assert len(report["clean_df"]) <= len(ads)
+    assert all(report["violations"][rule] == 0 for rule in RULES)
+    assert len(report["clean_df"]) == len(ads)
 
 
 def test_anomaly_copy_exact(dq_demo):

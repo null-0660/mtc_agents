@@ -9,10 +9,10 @@ except ImportError:  # в рабочей папке задач quality/de пак
     generate_dataset = None
 
 
-@pytest.fixture(scope="session")
+@pytest.fixture
 def dataset():
     if generate_dataset is None:
-        pytest.skip("пакет mts_ml недоступен")
+        pytest.fail("пакет mts_ml недоступен")
     return generate_dataset(n_users=500, n_ads=60, n_impressions=4000, seed=42)
 
 
@@ -22,7 +22,7 @@ def _data_dir() -> Path:
     for d in (root / "data" / "demo", root / "data"):
         if (d / "users.csv").is_file():
             return d
-    pytest.skip("CSV-таблицы не найдены")
+    pytest.fail("CSV-таблицы не найдены")
 
 
 @pytest.fixture(scope="session")
@@ -30,19 +30,19 @@ def data_dir() -> Path:
     return _data_dir()
 
 
-@pytest.fixture(scope="session")
+@pytest.fixture
 def dq_demo():
     """Копия данных с известным числом ошибок (data/dq_demo/) и ожидаемые цифры из expected.json."""
     import json
 
     d = Path(__file__).resolve().parents[1] / "data" / "dq_demo"
     if not (d / "expected.json").is_file():
-        pytest.skip("нет data/dq_demo — запустите python scripts/make_task_data.py")
+        pytest.fail("нет data/dq_demo — запустите python scripts/make_task_data.py")
     data = {n: pd.read_csv(d / f"{n}.csv") for n in ("users", "ads", "rtb_requests", "impressions")}
     return data, json.loads((d / "expected.json").read_text(encoding="utf-8")), d
 
 
-@pytest.fixture(scope="session")
+@pytest.fixture
 def tables(data_dir):
     """Четыре таблицы набора данных как DataFrame."""
     return {name: pd.read_csv(data_dir / f"{name}.csv") for name in ("users", "ads", "rtb_requests", "impressions")}

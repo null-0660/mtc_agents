@@ -74,6 +74,10 @@ def test_no_nan_and_profile_kept():
     mart = build_mart_user_features(*_data())
     assert mart[FEATURES].notna().all().all()
     assert {"age", "region"} <= set(mart.columns)
+    users, _, _ = _data()
+    pd.testing.assert_frame_equal(mart[users.columns].sort_values("user_id").reset_index(drop=True),
+                                  users.sort_values("user_id").reset_index(drop=True),
+                                  check_dtype=False)
 
 
 def test_real_tables(tables):

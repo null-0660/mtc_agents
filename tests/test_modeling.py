@@ -1,4 +1,7 @@
 import numpy as np
+import pytest
+import mts_ml.modeling as modeling
+from sklearn.metrics import f1_score, precision_score, recall_score
 
 from mts_ml.metrics import find_best_threshold
 from mts_ml.modeling import run_experiment, temporal_indices
@@ -31,43 +34,65 @@ def test_ctr_model_beats_random_ranker(dataset, tmp_path):
 
 
 # ---------- ML-03: выбор порога для несбалансированной целевой переменной ----------
-import pytest  # noqa: E402
-
-import mts_ml.modeling as modeling  # noqa: E402
 
 
-def _imbalanced():
-    """5% положительного класса: 190 отрицательных с вероятностями 0.00–0.30 и 10 положительных 0.62–0.90."""
+def _imbalanced(shift=0.0):
+    """5% положительного класса; оптимальный порог зависит от данных."""
     y = np.array([0] * 190 + [1] * 10)
-    p = np.concatenate([np.linspace(0.0, 0.30, 190), np.linspace(0.62, 0.90, 10)])
+    p = np.concatenate([np.linspace(0.01, 0.20, 190),
+                        np.linspace(0.31, 0.40, 10)]) + shift
     return y, p
 
 
-def test_threshold_report_keys():
-    result = find_best_threshold(*_imbalanced())
+def _check_report(y, p, result):
     for key in ("threshold", "precision", "recall", "f1"):
         assert key in result, f"в отчёте нет {key}"
-    assert 0 <= result["threshold"] <= 1
+    threshold = result["threshold"]
+    assert 0 <= threshold <= 1
+    pred = p >= threshold
+    actual = {
+        "precision": precision_score(y, pred, zero_division=0),
+        "recall": recall_score(y, pred, zero_division=0),
+        "f1": f1_score(y, pred, zero_division=0),
+    }
+    for key, value in actual.items():
+        assert result[key] == pytest.approx(value), key
+    return actual
 
 
-def test_imbalanced_f1_beats_default_threshold():
-    """На несбалансированных классах подобранный по F1 порог отделяет классы, а не стоит на 0.5 «по умолчанию»."""
+def test_threshold_report_keys():
     y, p = _imbalanced()
+    _check_report(y, p, find_best_threshold(y, p))
+
+
+@pytest.mark.parametrize("shift", [0.0, 0.55])
+def test_imbalanced_f1_beats_default_threshold(shift):
+    y, p = _imbalanced(shift)
     result = find_best_threshold(y, p, metric="f1")
-    assert result["f1"] == pytest.approx(1.0)
-    assert result["precision"] == pytest.approx(1.0)
-    assert result["recall"] == pytest.approx(1.0)
-    assert 0.30 < result["threshold"] <= 0.62
+    actual = _check_report(y, p, result)
+    default = f1_score(y, p >= 0.5, zero_division=0)
+    assert actual["f1"] > default
+    assert actual["f1"] == pytest.approx(1.0)
+    assert 0.20 + shift < result["threshold"] <= 0.31 + shift
 
 
-def test_precision_at_recall_half():
-    """Режим «precision при recall ≥ 0.5»: максимальная precision среди порогов, где recall не ниже 0.5."""
-    y = np.array([1, 1, 1, 1, 1, 1, 0, 0, 0, 0, 0, 0, 0, 0])
-    p = np.array([0.93, 0.83, 0.73, 0.63, 0.23, 0.17, 0.87, 0.67, 0.43, 0.33, 0.13, 0.07, 0.03, 0.02])
+@pytest.mark.parametrize("shift", [0.0, -0.10])
+def test_precision_at_recall_half(shift):
+    """Несбалансированный пример: максимум precision != максимум F1."""
+    y = np.array([1] * 6 + [0] * 94)
+    p = np.array([0.93, 0.83, 0.73, 0.63, 0.43, 0.33,
+                  0.87, 0.67, 0.53, 0.46] + [0.12] * 90) + shift
     result = find_best_threshold(y, p, metric="precision_at_recall_0_5")
-    assert result["recall"] >= 0.5
-    assert result["precision"] == pytest.approx(0.75)
-    assert 0.67 < result["threshold"] <= 0.73
+    actual = _check_report(y, p, result)
+    assert actual["recall"] >= 0.5
+    # Независимый oracle: все различные варианты прогнозов возникают
+    # на уникальных значениях вероятностей (и границах диапазона).
+    candidates = np.unique(np.r_[0, p, 1])
+    feasible = [precision_score(y, p >= t, zero_division=0)
+                for t in candidates
+                if recall_score(y, p >= t, zero_division=0) >= 0.5]
+    assert actual["precision"] == pytest.approx(max(feasible))
+    assert actual["precision"] == pytest.approx(0.75)
 
 
 @pytest.mark.parametrize(
@@ -89,10 +114,14 @@ def test_threshold_selected_on_validation_only(dataset, monkeypatch):
     real = modeling.find_best_threshold
 
     def spy(y_true, probabilities, metric="f1"):
-        seen.append(len(y_true))
+        seen.append(np.asarray(y_true).copy())
         return real(y_true, probabilities, metric=metric)
 
     monkeypatch.setattr(modeling, "find_best_threshold", spy)
     result = modeling.run_experiment(dataset, engineered=False)
-    assert seen == [result["n_validation"]]
+    _, labels, timestamps = make_feature_frame(dataset, engineered=False)
+    _, validation, _ = temporal_indices(timestamps)
+    assert len(seen) == 1
+    assert len(seen[0]) == result["n_validation"]
+    np.testing.assert_array_equal(seen[0], labels.iloc[validation].to_numpy())
     assert result["model_test_metrics"]["threshold"] == result["threshold_selection"]["threshold"]

@@ -72,8 +72,9 @@ def test_examples():
 def test_real_tables(tables):
     r = check_referential_integrity(tables["users"], tables["ads"], tables["rtb_requests"], tables["impressions"])
     for name in CHECKS:
-        assert 0 <= r[name]["share"] <= 1
-        assert len(r[name]["examples"]) <= 5
+        assert r[name]["count"] == 0
+        assert r[name]["share"] == 0
+        assert not r[name]["examples"]
 
 
 def test_anomaly_copy_exact(dq_demo):

@@ -72,7 +72,19 @@ def test_demo_batches(data_dir, tmp_path):
     """Батчи data/demo/batches/*.json: 30 событий, 4 битых (битый JSON, нет user_id, пустая дата, не объект)."""
     batches = sorted((data_dir / "batches").glob("*.json"))
     if not batches:
-        pytest.skip("нет data/demo/batches/")
+        pytest.fail("нет data/demo/batches/")
     stats = load_json_batches(batches, tmp_path / "rtb_stream.csv")
     assert (stats["loaded"], stats["rejected"]) == (26, 4)
-    assert len(pd.read_csv(tmp_path / "rtb_stream.csv")) == 26
+    loaded = pd.read_csv(tmp_path / "rtb_stream.csv")
+    assert len(loaded) == 26
+    expected_ids = []
+    for path in batches:
+        for line in path.read_text(encoding="utf-8").splitlines():
+            try:
+                event = json.loads(line)
+            except json.JSONDecodeError:
+                continue
+            if isinstance(event, dict) and all(event.get(k) for k in
+                    ("request_id", "user_id", "event_timestamp")):
+                expected_ids.append(event["request_id"])
+    assert loaded["request_id"].tolist() == expected_ids

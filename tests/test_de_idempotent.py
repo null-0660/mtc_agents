@@ -35,6 +35,9 @@ def test_idempotent_rerun():
     once = upsert_records(_existing(), _new(), ["request_id"])
     twice = upsert_records(once, _new(), ["request_id"])
     assert len(once) == len(twice)
+    pd.testing.assert_frame_equal(once.sort_values("request_id").reset_index(drop=True),
+                                  twice.sort_values("request_id").reset_index(drop=True),
+                                  check_dtype=False)
     assert once["clearing_price"].sum() == pytest.approx(twice["clearing_price"].sum())
 
 

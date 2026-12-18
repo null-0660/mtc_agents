@@ -61,3 +61,15 @@ def test_validator_detects_request_impression_mismatch(dataset):
     report = validate_dataset(damaged)
     assert report["ok"] is False
     assert any(error["rule"] == "impression_ad_matches_winner" for error in report["errors"])
+
+
+def test_validator_handles_duplicate_rtb_requests(dataset):
+    import pandas as pd
+
+    damaged = {name: frame.copy(deep=True) for name, frame in dataset.items()}
+    row = damaged["rtb_requests"].loc[damaged["rtb_requests"]["was_filled"]].iloc[[0]]
+    damaged["rtb_requests"] = pd.concat([damaged["rtb_requests"], row], ignore_index=True)
+    report = validate_dataset(damaged)
+    assert report["ok"] is False
+    assert any(e["table"] == "rtb_requests" and e["rule"] == "primary_key_unique"
+               for e in report["errors"])

@@ -15,7 +15,7 @@ dependencies = [
 ]
 
 [project.optional-dependencies]
-dev = ["pytest>=8,<10"]
+dev = ["pytest>=8,<10", "pyarrow>=14"]
 
 [project.scripts]
 mts-ml = "mts_ml.cli:main"

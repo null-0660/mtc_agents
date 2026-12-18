@@ -202,13 +202,16 @@ def validate_dataset(dataset: Dict[str, pd.DataFrame]) -> dict:
         _add(errors, "impressions", "one_impression_per_request", f"RTB-запросов с несколькими показами: {duplicate_request_impressions}")
 
     # Каждый показ должен быть связан с запросом, который действительно завершился показом.
-    request_state = requests.set_index("request_id")["was_filled"].astype(str).str.lower().isin(["true", "1"])
-    not_filled = int((~impressions["request_id"].map(request_state).fillna(False)).sum())
+    filled_ids = set(requests.loc[filled, "request_id"].dropna())
+    not_filled = int((~impressions["request_id"].isin(filled_ids)).sum())
     if not_filled:
         _add(errors, "impressions", "impression_requires_filled_request", f"показов связаны с незаполненными или отсутствующими запросами: {not_filled}")
 
     # Проверяем, что факт показа соответствует победителю и пользователю исходного запроса.
-    request_lookup = requests.set_index("request_id")
+    # Дубликаты RTB уже зарегистрированы как нарушение PK. Для неоднозначного
+    # ключа нельзя сопоставить показ с единственным исходным запросом.
+    # Проверяем совпадение пользователя/победителя только для уникальных ключей.
+    request_lookup = requests.loc[~requests["request_id"].duplicated(keep=False)].set_index("request_id")
     matched = impressions["request_id"].isin(request_lookup.index)
     valid_impressions = impressions.loc[matched]
     if len(valid_impressions):
