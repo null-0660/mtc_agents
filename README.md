@@ -51,6 +51,11 @@
 | База знаний | <!-- тимлид --> |
 | Дизайн | Макет дизайна готов. [подробнее](https://github.com/null-0660/mtc_agents/tree/design) |
 
+## Стек
+Angular 21 · three.js · FastAPI · SQLAlchemy · PostgreSQL · OpenAI-совместимый API (Gemini, LM Studio, Ollama) · Docker · Render
+
+---
+
 ## Команда
 
 | Роль | Участник |
