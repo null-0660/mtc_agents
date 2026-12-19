@@ -19,7 +19,7 @@
 | Data Engineer | Подключение источников, ETL, витрины |
 | ML Engineer | Улучшение моделей: признаки, метрики |
 
-**Сайт:** https://trinity-79ip.onrender.com (https://null-0660.github.io/mtc_agents/)
+**Сайт:** https://trinity-79ip.onrender.com ( https://null-0660.github.io/mtc_agents/ )
 
 ## Цели MVP
 
@@ -27,6 +27,8 @@
 - ≥ 80% задач решены без вмешательства человека;
 - по каждой задаче — код, тесты, отчёт;
 - сравнение времени и качества: человек vs агенты.
+
+---
 
 ## Ветки
 
@@ -87,3 +89,4 @@ Angular 21 · three.js · FastAPI · SQLAlchemy · PostgreSQL · OpenAI-совм
 | ML-специалист | @Nani-zz |
 | Разработчик | @null-0660 |
 | Дизайнер | @messenger-max |
+
