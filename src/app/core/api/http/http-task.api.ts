@@ -63,8 +63,8 @@ export class HttpTaskApi extends TaskApi {
     return this.post(`/tasks/${id}/comments`, { text });
   }
 
-  ask(text: string): Observable<OrchestratorReply> {
-    return this.http.post<OrchestratorReply>(this.url.to('/chat'), { text });
+  ask(text: string, forceChat = false): Observable<OrchestratorReply> {
+    return this.http.post<OrchestratorReply>(this.url.to('/chat'), { text, forceChat });
   }
 
   loadControlSet(): Observable<number> {

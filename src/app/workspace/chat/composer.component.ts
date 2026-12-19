@@ -1,4 +1,4 @@
-import { ChangeDetectionStrategy, Component, ElementRef, input, output, signal, viewChild } from '@angular/core';
+import { computed, ChangeDetectionStrategy, Component, ElementRef, input, output, signal, viewChild } from '@angular/core';
 import { AGENT_TYPES, AgentType } from '../../core/models';
 import { AGENT_PROFILES } from '../../core/data/agents.data';
 
@@ -26,6 +26,12 @@ export class ComposerComponent {
 
   protected readonly agents = AGENT_TYPES.map((a) => AGENT_PROFILES[a]);
   protected readonly text = signal('');
+  protected readonly commands = [
+    { cmd: '/вопрос', hint: 'спросить Orchestrator, задача не создаётся' },
+    { cmd: '/задача', hint: 'сразу поставить задачу агенту' },
+  ];
+  /** Подсказка команд, пока набирается «/…» без пробела. */
+  protected readonly commandsOpen = computed(() => /^\/[^\s]*$/.test(this.text()));
   protected readonly agent = signal<AgentType | null>(null);
   protected readonly attachment = signal<string | null>(null);
 

@@ -1,3 +1,12 @@
+@if (commandsOpen()) {
+  <ul class="commands" role="listbox" aria-label="Команды">
+    @for (c of commands; track c.cmd) {
+      <li>
+        <button type="button" (click)="fill(c.cmd + ' ')"><b>{{ c.cmd }}</b> — {{ c.hint }}</button>
+      </li>
+    }
+  </ul>
+}
 <label class="visually-hidden" for="composer-input">Сообщение</label>
 <textarea
   #ta
@@ -35,7 +44,7 @@
     <span class="auto" [title]="'Orchestrator сам выберет агента'">{{ agent() ? 'Вручную' : 'Авто' }}</span>
   }
 
-  <span class="hint">Enter — отправить</span>
+  <span class="hint">«/» — команды · Enter — отправить</span>
   <button
     type="button"
     class="btn btn--primary btn--icon send"

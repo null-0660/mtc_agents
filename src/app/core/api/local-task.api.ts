@@ -122,9 +122,9 @@ export class LocalTaskApi extends TaskApi {
     return this.result(id);
   }
 
-  ask(text: string): Observable<OrchestratorReply> {
+  ask(text: string, forceChat = false): Observable<OrchestratorReply> {
     const reply: OrchestratorReply =
-      orchestratorIntent(text) === 'task' ? { kind: 'task' } : { kind: 'chat', reply: ORCHESTRATOR_ABOUT };
+      !forceChat && orchestratorIntent(text) === 'task' ? { kind: 'task' } : { kind: 'chat', reply: ORCHESTRATOR_ABOUT };
     return of(reply).pipe(delay(reply.kind === 'chat' ? 500 : 0));
   }
 

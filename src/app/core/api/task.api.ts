@@ -27,7 +27,7 @@ export abstract class TaskApi {
   abstract requestRework(id: string, comment: string): Observable<Task>;
   abstract addComment(id: string, text: string): Observable<Task>;
   /** Сообщение в новом чате: задача (создайте её через create) или вопрос — тогда Orchestrator отвечает сам. */
-  abstract ask(text: string): Observable<OrchestratorReply>;
+  abstract ask(text: string, forceChat?: boolean): Observable<OrchestratorReply>;
   /** Удалить чат с задачей (Issue в GitHub не трогается). */
   abstract remove(id: string): Observable<void>;
   /** Загрузить 15 контрольных задач команды (уже загруженные не повторяются). Возвращает, сколько добавлено. */

@@ -114,28 +114,34 @@ export class ChatEmptyComponent {
   protected readonly thinking = signal(false);
 
   /** Задача — создаём и открываем её чат; вопрос — Orchestrator отвечает здесь же, без задачи и агента. */
-  protected submit(e: ComposerSubmit): void {
+  protected submit(raw: ComposerSubmit): void {
     if (this.thinking()) return;
-    if (e.agent || e.attachment) {
+    // Команды: «/задача …» — сразу задача агенту, «/вопрос …» — только ответ Orchestrator
+    const cmd = /^\/(задача|вопрос)\s*/i.exec(raw.text);
+    const e = cmd ? { ...raw, text: raw.text.slice(cmd[0].length).trim() } : raw;
+    if (!e.text) return;
+    const forceChat = cmd?.[1].toLowerCase() === 'вопрос';
+    if (cmd?.[1].toLowerCase() === 'задача' || (!forceChat && (e.agent || e.attachment))) {
       this.create(e);
       return;
     }
     const at = new Date().toISOString();
     this.lines.update((l) => [...l, { who: 'me', text: e.text, at }]);
     this.thinking.set(true);
-    this.api.ask(e.text).subscribe({
+    this.api.ask(e.text, forceChat).subscribe({
       next: (r) => {
         this.thinking.set(false);
-        if (r.kind === 'task') {
+        if (r.kind === 'task' && !forceChat) {
           this.create(e);
           return;
         }
-        this.lines.update((l) => [...l, { who: 'orchestrator', text: r.reply, at: new Date().toISOString() }]);
+        const reply = r.kind === 'chat' ? r.reply : '';
+        this.lines.update((l) => [...l, { who: 'orchestrator', text: reply, at: new Date().toISOString() }]);
       },
       // Не смогли спросить — считаем сообщение задачей, как раньше
       error: () => {
         this.thinking.set(false);
-        this.create(e);
+        if (!forceChat) this.create(e);
       },
     });
   }
