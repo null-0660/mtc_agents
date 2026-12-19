@@ -27,6 +27,8 @@ def settings(tmp_path, monkeypatch):
         "GITHUB_GIT_URL": "http://127.0.0.1:9",
         "FREE_RUNS_PER_DAY": "5",
         "RUN_TIMEOUT_MIN": "2",
+        # Большинство тестов работает на контрольных задачах сразу после регистрации
+        "CONTROL_TASKS": "true",
     }.items():
         monkeypatch.setenv(key, value)
     get_settings.cache_clear()

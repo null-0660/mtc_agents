@@ -82,7 +82,7 @@ def test_import_duplicate(client, monkeypatch):
     assert r.status_code == 201
     task = r.json()
     assert task["source"] == {"repo": "acme/data", "number": 7, "url": "https://github.com/acme/data/issues/7"}
-    assert task["humanEstimateMin"] == 300
+    assert task["humanEstimateMin"] == 30
     assert client.post(f"{API}/tasks/import", json={"repo": "acme/data", "number": 7}).status_code == 409
 
 
@@ -117,3 +117,17 @@ def test_local_install_starts_with_empty_board(client, monkeypatch):
     assert client.get("/api/v1/tasks").json() == []
     created = client.post("/api/v1/tasks", json={"title": "Проверь качество таблицы кликов"}).json()
     assert created["id"] == "TRI-001"
+
+
+def test_control_tasks_by_button(client, monkeypatch, team_issues):
+    """По умолчанию доска пустая; кнопка «Контрольные задачи» загружает их один раз."""
+    from app.config import get_settings
+
+    monkeypatch.setattr(get_settings(), "control_tasks", False)
+    register(client, email="button@example.com")
+    assert client.get("/api/v1/tasks").json() == []
+    added = client.post("/api/v1/tasks/control").json()
+    assert [t["source"]["number"] for t in added] == [1, 11]
+    assert [t["humanEstimateMin"] for t in added] == [18, 40]
+    assert client.post("/api/v1/tasks/control").json() == []  # повторно не добавляются
+    assert len(client.get("/api/v1/tasks").json()) == 2  # загруженные кнопкой не удаляются

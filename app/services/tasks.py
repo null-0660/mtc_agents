@@ -15,7 +15,12 @@ AGENT_BY_LABEL = {v: k for k, v in LABEL_BY_AGENT.items()}
 AGENT_NAMES = {"orchestrator": "Orchestrator", "analyst": "Analyst",
                "data_engineer": "Data Engineer", "ml_engineer": "ML Engineer"}
 # Оценка команды: сколько такая задача занимает у человека, минуты
-HUMAN_ESTIMATE_MIN = {"analyst": 140, "data_engineer": 300, "ml_engineer": 360}
+# Сколько задача занимает у человека, минуты (замеры команды на контрольных задачах)
+HUMAN_ESTIMATE_MIN = {"analyst": 25, "data_engineer": 30, "ml_engineer": 40}
+CONTROL_BY_BUTTON = "Загрузил контрольную задачу команды"
+# Контрольные задачи — Issues #1–#15 репозитория команды: замер «вручную» по каждой
+CONTROL_HUMAN_MIN = {1: 18, 2: 20, 3: 25, 4: 25, 5: 30, 6: 25, 7: 32, 8: 35, 9: 35, 10: 25,
+                     11: 40, 12: 45, 13: 40, 14: 45, 15: 40}
 
 _DATASETS = ("rtb_requests", "impressions", "users", "ads")
 _DATASET_WORDS = (("аукцион", "rtb_requests"), ("rtb", "rtb_requests"), ("показ", "impressions"),
@@ -99,22 +104,31 @@ def new_task(db: Session, user: User, *, title: str, description: str, requested
     return task
 
 
-def import_control_tasks(db: Session, user: User, issues: list[dict], repo: str) -> int:
-    """Контрольные задачи команды: Issues с метками quality / de / ml, по возрастанию номера."""
-    n = 0
+def import_control_tasks(db: Session, user: User, issues: list[dict], repo: str) -> list[Task]:
+    """Контрольные задачи команды: Issues с метками quality / de / ml, по возрастанию номера; уже загруженные — пропуск."""
+    have = set(db.scalars(select(Task.source_number).where(Task.user_id == user.id, Task.source_repo == repo)))
+    added = []
     for issue in sorted(issues, key=lambda i: i["number"]):
-        new_task(db, user, title=issue["title"], description=issue.get("body") or "", requested_agent=None,
-                 label=issue["label"], source={"repo": repo, "number": issue["number"], "url": issue.get("url")},
-                 imported=True)
-        n += 1
-    return n
+        if issue["number"] in have:
+            continue
+        task = new_task(db, user, title=issue["title"], description=issue.get("body") or "", requested_agent=None,
+                        label=issue["label"], source={"repo": repo, "number": issue["number"], "url": issue.get("url")},
+                        imported=True)
+        if issue["number"] in CONTROL_HUMAN_MIN:
+            task.human_estimate_min = CONTROL_HUMAN_MIN[issue["number"]]
+        added.append(task)
+    return added
 
 
 def drop_untouched_control_tasks(db: Session, user: User, repo: str) -> int:
-    """Удаляет контрольные задачи команды, которые ни разу не запускали и не обсуждали. Возвращает их число."""
+    """Удаляет контрольные задачи, загруженные сами при регистрации (раньше так было), если к ним не прикасались."""
     n = 0
+    joined = user.created_at.replace(tzinfo=None) if user.created_at else None
     for task in db.scalars(select(Task).where(Task.user_id == user.id, Task.source_repo == repo)):
-        if task.status == "new" and not task.steps and not task.comments and not task.run:
+        created = task.created_at.replace(tzinfo=None) if task.created_at else None
+        at_signup = joined is not None and created is not None and abs((created - joined).total_seconds()) < 120
+        by_button = any(e.get("text") == CONTROL_BY_BUTTON for e in task.events or [])
+        if at_signup and not by_button and task.status == "new" and not task.steps and not task.comments and not task.run:
             db.delete(task)
             n += 1
     return n

@@ -19,6 +19,7 @@ from app.services.server_llm import local_model_problem, server_llm
 from app.services.events import bus
 from app.services.runner import runner
 from app.services.tasks import (
+    CONTROL_BY_BUTTON,
     LABEL_BY_AGENT,
     add_comment,
     add_event,
@@ -58,7 +59,7 @@ def get_tasks(user: User = Depends(current_user), db: Session = Depends(get_db))
     s = get_settings()
     team_repo = s.team_repo
     if not s.control_tasks:
-        # На своём компьютере контрольные задачи не нужны: убираем те, к которым ещё не прикасались
+        # Доска начинается пустой: убираем контрольные задачи, загруженные сами при регистрации и нетронутые
         if drop_untouched_control_tasks(db, user, team_repo):
             db.commit()
             tasks = list_tasks(db, user)
@@ -70,6 +71,22 @@ def get_tasks(user: User = Depends(current_user), db: Session = Depends(get_db))
             db.commit()
             tasks = list_tasks(db, user)
     return [task_out(t, user) for t in tasks]
+
+
+@router.post("/control")
+def load_control_tasks(user: User = Depends(current_user), db: Session = Depends(get_db)) -> list[dict]:
+    """15 контрольных задач команды по кнопке на доске; уже загруженные не повторяются."""
+    issues = github.team_issues()
+    if not issues:
+        raise HTTPException(status.HTTP_502_BAD_GATEWAY,
+                            "Не удалось получить задачи из GitHub. Проверьте интернет и попробуйте ещё раз")
+    added = import_control_tasks(db, user, issues, get_settings().team_repo)
+    for task in added:
+        add_event(task, "created", CONTROL_BY_BUTTON, user.name, "human")
+    db.commit()
+    for task in added:
+        publish_task(task, user)
+    return [task_out(t, user) for t in added]
 
 
 @router.post("", status_code=status.HTTP_201_CREATED)

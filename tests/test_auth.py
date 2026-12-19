@@ -64,7 +64,7 @@ def test_control_tasks_imported_on_register(client, team_issues):
     assert first["status"] == "new"
     assert first["source"]["number"] == 1
     assert first["dataset"] == "users"
-    assert first["humanEstimateMin"] == 140
+    assert first["humanEstimateMin"] == 18  # замер команды для Issue #1
 
 
 def test_register_works_without_github(settings):
