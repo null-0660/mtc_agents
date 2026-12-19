@@ -79,6 +79,12 @@ def list_repos(token: str) -> list[dict]:
             for r in data]
 
 
+def list_branches(token: str, repo: str) -> list[str]:
+    data = _json(request("GET", f"/repos/{repo}/branches", token, params={"per_page": 100}),
+                 f"Ветки репозитория {repo} не найдены")
+    return [b["name"] for b in data]
+
+
 def _issue_label(labels: list[str]) -> str | None:
     return next((lb for lb in labels if lb in AGENT_LABELS), None)
 

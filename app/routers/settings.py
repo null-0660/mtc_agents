@@ -1,3 +1,5 @@
+import re
+
 import httpx
 from fastapi import APIRouter, Depends, HTTPException, status
 from sqlalchemy.orm import Session
@@ -34,7 +36,8 @@ def settings_out(db: Session, user: User) -> SettingsOut:
                            has_key=bool(user.llm_key_enc) if own else bool(server_key),
                            local_models=s.allow_private_llm_urls, server_local=local[0] if local else None,
                            local_problem=local_model_problem() if s.allow_private_llm_urls else None),
-        github=GithubSettingsOut(connected=bool(user.gh_token_enc), login=user.gh_login, repo=user.gh_repo),
+        github=GithubSettingsOut(connected=bool(user.gh_token_enc), login=user.gh_login, repo=user.gh_repo,
+                                  branch=user.gh_branch),
         plan=PlanOut(name=user.plan, runs_used_today=quota.runs_used_today(db, user),
                      runs_limit=quota.runs_limit(user)),
     )
@@ -112,6 +115,9 @@ def put_github(body: GithubSettingsIn, user: User = Depends(current_user),
         raise HTTPException(status.HTTP_400_BAD_REQUEST, "Укажите токен GitHub: аккаунт ещё не подключён")
     if body.repo and not github.valid_repo(body.repo):
         raise HTTPException(422, "Репозиторий указывается как owner/name")
+    branch = (body.branch or "").strip() or None
+    if branch and not re.fullmatch(r"[A-Za-z0-9._/-]{1,200}", branch):
+        raise HTTPException(422, "Название ветки: латиница, цифры, точка, дефис, косая черта")
     try:
         login = github.get_user(token) if new_token else user.gh_login
         if body.repo:
@@ -121,12 +127,13 @@ def put_github(body: GithubSettingsIn, user: User = Depends(current_user),
     if new_token:
         user.gh_token_enc, user.gh_login = encrypt(new_token), login
     user.gh_repo = body.repo or (None if new_token else user.gh_repo)
+    user.gh_branch = branch
     db.commit()
     return settings_out(db, user)
 
 
 @router.delete("/github", response_model=SettingsOut, response_model_by_alias=True)
 def delete_github(user: User = Depends(current_user), db: Session = Depends(get_db)) -> SettingsOut:
-    user.gh_token_enc = user.gh_login = user.gh_repo = None
+    user.gh_token_enc = user.gh_login = user.gh_repo = user.gh_branch = None
     db.commit()
     return settings_out(db, user)

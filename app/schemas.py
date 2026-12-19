@@ -65,6 +65,7 @@ class LlmSettingsIn(Camel):
 class GithubSettingsIn(Camel):
     token: str | None = Field(default=None, max_length=500)  # не нужен, если GitHub уже подключён
     repo: str | None = Field(default=None, max_length=200)
+    branch: str | None = Field(default=None, max_length=200)
 
 
 class LlmSettingsOut(Camel):
@@ -84,6 +85,7 @@ class GithubSettingsOut(Camel):
     connected: bool
     login: str | None
     repo: str | None
+    branch: str | None = None
 
 
 class PlanOut(Camel):

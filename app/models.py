@@ -35,6 +35,8 @@ class User(Base):
     gh_token_enc: Mapped[str | None] = mapped_column(Text, nullable=True)
     gh_login: Mapped[str | None] = mapped_column(String(100), nullable=True)
     gh_repo: Mapped[str | None] = mapped_column(String(200), nullable=True)
+    # Ветка, куда агенты пишут код; пусто — своя ветка agent/TRI-… на каждую задачу
+    gh_branch: Mapped[str | None] = mapped_column(String(200), nullable=True)
 
     @property
     def plan(self) -> str:

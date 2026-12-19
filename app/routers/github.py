@@ -13,6 +13,19 @@ def gh_error(e: github.GitHubError) -> HTTPException:
     return HTTPException(e.status if e.status < 500 else status.HTTP_502_BAD_GATEWAY, e.message)
 
 
+@router.get("/branches")
+def branches(repo: str = Query(max_length=200), user: User = Depends(current_user)) -> list[str]:
+    token = decrypt(user.gh_token_enc)
+    if not token:
+        raise HTTPException(status.HTTP_409_CONFLICT, "GitHub не подключён в настройках")
+    if not github.valid_repo(repo):
+        raise HTTPException(422, "Репозиторий указывается как owner/name")
+    try:
+        return github.list_branches(token, repo)
+    except github.GitHubError as e:
+        raise gh_error(e) from None
+
+
 @router.get("/repos")
 def repos(user: User = Depends(current_user)) -> list[dict]:
     token = decrypt(user.gh_token_enc)

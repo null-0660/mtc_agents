@@ -239,6 +239,7 @@ class Runner:
         if token:
             env["GITHUB_TOKEN"] = token
             env["TRINITY_COMMIT_REPO"] = user.gh_repo or ""
+            env["TRINITY_COMMIT_BRANCH"] = user.gh_branch or ""
         env.update(GITHUB_REPO=s.team_repo, TRINITY_GITHUB_API=s.github_api_url,
                    TRINITY_CODE_TIMEOUT=str(s.code_timeout_sec), PYTHONIOENCODING="utf-8", PYTHONUNBUFFERED="1")
         return env

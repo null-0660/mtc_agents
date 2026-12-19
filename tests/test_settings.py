@@ -21,7 +21,7 @@ def test_default_settings(client):
     s = client.get(f"{API}/settings").json()
     assert s["llm"] == {"mode": "server", "baseUrl": None, "model": "test-model", "hasKey": True,
                         "localModels": False, "serverLocal": None, "localProblem": None}
-    assert s["github"] == {"connected": False, "login": None, "repo": None}
+    assert s["github"] == {"connected": False, "login": None, "repo": None, "branch": None}
     assert s["plan"] == {"name": "free", "runsUsedToday": 0, "runsLimit": 5}
 
 
@@ -71,20 +71,21 @@ def test_github_token_verified_and_encrypted(client, settings, monkeypatch):
 
     r = client.put(f"{API}/settings/github", json={"token": GH_TOKEN, "repo": "octocat/data"})
     assert r.status_code == 200
-    assert r.json()["github"] == {"connected": True, "login": "octocat", "repo": "octocat/data"}
+    assert r.json()["github"] == {"connected": True, "login": "octocat", "repo": "octocat/data", "branch": None}
     assert GH_TOKEN not in r.text
     assert GH_TOKEN not in _raw_db(settings)
 
     # Смена репозитория без токена: доступ проверяется сохранённым токеном
     seen = []
     monkeypatch.setattr(github, "get_repo", lambda token, repo: seen.append((token, repo)) or {"full_name": repo})
-    r = client.put(f"{API}/settings/github", json={"repo": "octocat/other"})
+    r = client.put(f"{API}/settings/github", json={"repo": "octocat/other", "branch": "dev"})
     assert r.status_code == 200
-    assert r.json()["github"] == {"connected": True, "login": "octocat", "repo": "octocat/other"}
+    assert r.json()["github"] == {"connected": True, "login": "octocat", "repo": "octocat/other", "branch": "dev"}
+    assert client.put(f"{API}/settings/github", json={"repo": "octocat/other", "branch": "bad name;"}).status_code == 422
     assert seen == [(GH_TOKEN, "octocat/other")]
 
     r = client.delete(f"{API}/settings/github")
-    assert r.json()["github"] == {"connected": False, "login": None, "repo": None}
+    assert r.json()["github"] == {"connected": False, "login": None, "repo": None, "branch": None}
 
 
 def test_github_repo_without_token_requires_connection(client):

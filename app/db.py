@@ -35,8 +35,25 @@ def configure(url: str) -> Engine:
     from app import models  # noqa: F401  — регистрация таблиц
 
     Base.metadata.create_all(_engine)
+    _add_missing_columns(_engine)
     _factory = sessionmaker(_engine, expire_on_commit=False)
     return _engine
+
+
+def _add_missing_columns(engine: Engine) -> None:
+    """Новые nullable-колонки в существующих таблицах (миграций нет: create_all их не добавляет)."""
+    from sqlalchemy import inspect, text
+
+    insp = inspect(engine)
+    for table in Base.metadata.sorted_tables:
+        if not insp.has_table(table.name):
+            continue
+        have = {c["name"] for c in insp.get_columns(table.name)}
+        for col in table.columns:
+            if col.name not in have and col.nullable:
+                ddl = col.type.compile(dialect=engine.dialect)
+                with engine.begin() as conn:
+                    conn.execute(text(f'ALTER TABLE {table.name} ADD COLUMN {col.name} {ddl}'))
 
 
 @contextmanager

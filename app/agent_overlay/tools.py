@@ -36,6 +36,8 @@ CODE_TIMEOUT = int(os.environ.get("TRINITY_CODE_TIMEOUT", "120"))
 TESTS_TIMEOUT = int(os.environ.get("TRINITY_TESTS_TIMEOUT", "600"))
 GITHUB_API = os.environ.get("TRINITY_GITHUB_API", "https://api.github.com").rstrip("/")
 COMMIT_REPO = os.environ.get("TRINITY_COMMIT_REPO", "")
+# Ветка из настроек пользователя: код всех задач идёт в неё (иначе — agent/TRI-… на задачу)
+COMMIT_BRANCH = os.environ.get("TRINITY_COMMIT_BRANCH", "")
 # Токен пользователя нужен только для коммита: убираем его из окружения процесса.
 _GITHUB_TOKEN = os.environ.pop("GITHUB_TOKEN", "")
 
@@ -329,6 +331,8 @@ def commit(branch, message):
     """Сохраняет изменённые файлы рабочей папки: в ветку GitHub пользователя или в архив задачи."""
     if not re.fullmatch(r"agent/[A-Za-z0-9._-]+", branch or ""):
         return f"Недопустимое имя ветки: {branch}"
+    if COMMIT_BRANCH and re.fullmatch(r"[A-Za-z0-9._/-]{1,200}", COMMIT_BRANCH):
+        branch = COMMIT_BRANCH
     files = _changed_files()
     if not files:
         return "Изменений в рабочей папке нет — коммитить нечего."
