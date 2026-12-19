@@ -142,7 +142,11 @@ function seedTask(s: SeedSpec, index: number): Task {
 
 /** 15 контрольных задач команды — новые, ещё не запускались (загружаются по кнопке на доске). */
 export function createControlTasks(author: Author): Task[] {
-  return SPECS.map((s, i) => seedTask({ ...s, status: 'new', attempt: 1, reworkComment: undefined, daysAgo: 0, author }, i));
+  const label = { analyst: 'quality', data_engineer: 'de', ml_engineer: 'ml' } as const;
+  return SPECS.map((s, i) => {
+    const t = seedTask({ ...s, status: 'new', attempt: 1, reworkComment: undefined, daysAgo: 0, author }, i);
+    return { ...t, label: label[CONTROL_TASKS[i].agent] };
+  });
 }
 
 /** Подсказки в пустом чате — примеры задач. */

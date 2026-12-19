@@ -259,14 +259,14 @@ interface Tip {
       &__day {
         display: flex;
         flex-direction: column;
-        align-items: center;
+        align-items: stretch;
+        text-align: center;
         gap: var(--sp-1);
       }
       .cell {
         width: 100%;
-        max-width: 64px;
         height: auto;
-        aspect-ratio: 1;
+        aspect-ratio: 1.8;
         border-radius: var(--r-xs);
       }
       &__label {
