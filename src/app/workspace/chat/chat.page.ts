@@ -1,4 +1,5 @@
 import { ChangeDetectionStrategy, Component, inject } from '@angular/core';
+import { ViewModeService } from '../../core/services/view-mode.service';
 import { RouterOutlet } from '@angular/router';
 import { TetraCanvasComponent } from '../../three/tetra-canvas.component';
 import { TetraController } from '../../three/tetra-controller.service';
@@ -13,14 +14,20 @@ import { TetraController } from '../../three/tetra-controller.service';
   providers: [TetraController],
   template: `
     <section class="conversation"><router-outlet /></section>
-    <aside class="tetra" aria-label="Команда агентов">
-      <app-tetra-canvas labelStyle="box" />
-    </aside>
+    @if (view.mode() === 'visual') {
+      <aside class="tetra" aria-label="Команда агентов">
+        <app-tetra-canvas labelStyle="box" />
+      </aside>
+    }
   `,
   styles: `
     :host {
       display: grid;
       grid-template-columns: minmax(0, 1fr) minmax(320px, 0.8fr);
+    }
+    :host-context([data-view='simple']) {
+      grid-template-columns: minmax(0, 860px);
+      justify-content: center;
       height: calc(100dvh - var(--topbar-h));
     }
     .conversation {
@@ -43,6 +50,7 @@ import { TetraController } from '../../three/tetra-controller.service';
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class ChatPage {
+  protected readonly view = inject(ViewModeService);
   constructor() {
     // Поза для панели задаётся сразу, без лендинговых поз.
     inject(TetraController).pose.set('panel');

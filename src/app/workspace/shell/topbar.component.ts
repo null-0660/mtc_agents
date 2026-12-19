@@ -1,3 +1,4 @@
+import { ViewModeService } from '../../core/services/view-mode.service';
 import { ChangeDetectionStrategy, Component, computed, inject, output } from '@angular/core';
 import { takeUntilDestroyed, toSignal } from '@angular/core/rxjs-interop';
 import { NavigationEnd, Router, RouterLink, RouterLinkActive } from '@angular/router';
@@ -18,6 +19,7 @@ export class TopbarComponent {
   readonly toggleMenu = output<void>();
 
   private readonly router = inject(Router);
+  protected readonly view = inject(ViewModeService);
   private readonly tasks = toSignal(inject(TaskApi).list(), { initialValue: [] });
   protected readonly tabs = TOP_TABS;
 

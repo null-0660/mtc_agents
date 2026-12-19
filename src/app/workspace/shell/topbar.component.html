@@ -12,6 +12,12 @@
 </nav>
 
 <div class="actions">
+  <div class="mode" role="group" aria-label="Режим интерфейса">
+    <button type="button" class="mode__btn" [class.is-active]="view.mode() === 'simple'" [attr.aria-pressed]="view.mode() === 'simple'"
+            title="Без 3D и анимаций — только рабочие блоки" (click)="view.mode.set('simple')">Простой</button>
+    <button type="button" class="mode__btn" [class.is-active]="view.mode() === 'visual'" [attr.aria-pressed]="view.mode() === 'visual'"
+            title="3D-команда агентов и анимации" (click)="view.mode.set('visual')">Визуальный</button>
+  </div>
   <span class="status" [class.status--busy]="working() > 0" role="status">
     <span class="status__dot" aria-hidden="true"></span>
     @if (working() > 0) {

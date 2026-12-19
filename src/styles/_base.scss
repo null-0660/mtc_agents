@@ -370,3 +370,12 @@ textarea.input {
   overscroll-behavior: none;
   touch-action: none;
 }
+
+/* «Простой» режим: без анимаций и эффектов наведения — интерфейс спокойнее и быстрее */
+[data-view='simple'] *,
+[data-view='simple'] *::before,
+[data-view='simple'] *::after {
+  animation-duration: 0.001ms !important;
+  animation-iteration-count: 1 !important;
+  transition-duration: 0.001ms !important;
+}
