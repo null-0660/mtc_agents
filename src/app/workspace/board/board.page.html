@@ -27,10 +27,11 @@
     Контрольные задачи
   </button>
   <button type="button" class="btn btn--outline btn--sm" (click)="importOpen.set(true)">Импорт из GitHub</button>
-  <a routerLink="/workspace/chat" class="btn btn--primary btn--sm">+ Новая задача</a>
+  <button type="button" class="btn btn--primary btn--sm" (click)="newOpen.set(true)">+ Новая задача</button>
 </header>
 
 <app-github-import-modal [open]="importOpen()" (closed)="importOpen.set(false)" />
+<app-new-task-modal [open]="newOpen()" (closed)="newOpen.set(false)" />
 
 @if (empty()) {
   <p class="hint">

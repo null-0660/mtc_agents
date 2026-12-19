@@ -1,12 +1,12 @@
 import { ChangeDetectionStrategy, Component, computed, inject, signal } from '@angular/core';
 import { toSignal } from '@angular/core/rxjs-interop';
-import { RouterLink } from '@angular/router';
 import { TaskApi } from '../../core/api';
 import { AGENT_TYPES, AgentType, Task, TaskStatus } from '../../core/models';
 import { AGENT_PROFILES } from '../../core/data/agents.data';
 import { GithubImportModalComponent } from '../github-import/github-import-modal.component';
 import { taskAgent, taskLabel } from '../../core/utils/task-agent';
 import { TaskCardComponent } from './task-card.component';
+import { NewTaskModalComponent } from './new-task-modal.component';
 import { ToastService } from '../../core/services/toast.service';
 
 interface Column {
@@ -32,7 +32,7 @@ function searchText(t: Task): string {
 
 @Component({
   selector: 'app-board-page',
-  imports: [RouterLink, TaskCardComponent, GithubImportModalComponent],
+  imports: [TaskCardComponent, GithubImportModalComponent, NewTaskModalComponent],
   templateUrl: './board.page.html',
   styleUrl: './board.page.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,
@@ -45,6 +45,7 @@ export class BoardPage {
   protected readonly filter = signal<AgentType | null>(null);
   protected readonly query = signal('');
   protected readonly importOpen = signal(false);
+  protected readonly newOpen = signal(false);
   protected readonly loading = signal(false);
   private readonly toast = inject(ToastService);
   protected readonly empty = computed(() => this.tasks().length === 0);
