@@ -35,6 +35,8 @@ def test_ask_answers_without_creating_task(client, monkeypatch):
     body = r.json()
     assert body["kind"] == "chat" and "Orchestrator" in body["reply"]
     assert client.post("/api/v1/chat", json={"text": "Проверь качество таблицы кликов"}).json() == {"kind": "task"}
+    forced = client.post("/api/v1/chat", json={"text": "Как проверить качество таблицы кликов", "forceChat": True}).json()
+    assert forced["kind"] == "chat"
     assert client.get("/api/v1/tasks").json() == [] or all(t["title"] != "кто ты" for t in client.get("/api/v1/tasks").json())
 
 

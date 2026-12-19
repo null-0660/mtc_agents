@@ -130,3 +130,8 @@ class ReworkIn(Camel):
 
 class CommentIn(Camel):
     text: str = Field(min_length=1, max_length=5000)
+
+
+class ChatIn(CommentIn):
+    # «/вопрос» в чате — всегда ответ Orchestrator, без задачи
+    force_chat: bool = False
