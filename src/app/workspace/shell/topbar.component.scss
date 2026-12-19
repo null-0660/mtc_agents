@@ -88,10 +88,6 @@
   }
 }
 
-.new {
-  height: 32px;
-}
-
 @media (max-width: 1280px) {
   .tabs {
     display: none;
@@ -113,12 +109,6 @@
   }
 
   .status {
-    display: none;
-  }
-}
-
-@media (max-width: 560px) {
-  .new {
     display: none;
   }
 }

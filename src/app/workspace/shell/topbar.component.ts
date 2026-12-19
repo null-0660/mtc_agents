@@ -6,7 +6,7 @@ import { TaskApi } from '../../core/api';
 import { SessionMenuComponent } from '../../shared/session-menu/session-menu.component';
 import { TOP_TABS } from './nav-items';
 
-/** Топбар: крошки + заголовок, вкладки, статус команды, «Поделиться», «+ Новый чат». */
+/** Топбар: крошки + заголовок, вкладки, статус команды, «Поделиться» (новый чат — в сайдбаре). */
 @Component({
   selector: 'app-topbar',
   imports: [RouterLink, RouterLinkActive, SessionMenuComponent],

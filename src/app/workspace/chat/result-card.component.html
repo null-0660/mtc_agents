@@ -1,32 +1,91 @@
 @let t = task();
-<div class="head">
-  <span class="eyebrow ok">✓ Результат выполнения · {{ t.agent | agentName }}</span>
-  <time class="time">{{ finishedAt() | stamp }}</time>
-</div>
+<button type="button" class="head" [attr.aria-expanded]="open()" (click)="open.set(!open())">
+  <span class="verdict" [class]="'verdict verdict--' + verdict()">{{ verdictLabel() }}</span>
+  <span class="head__title">Итоги · {{ t.agent | agentName }}</span>
+  <span class="head__meta">
+    @if (t.tests.length) {
+      тесты {{ passed() }}/{{ t.tests.length }} ·
+    }
+    {{ finishedAt() | stamp }}
+  </span>
+  <span class="chev" aria-hidden="true">{{ open() ? '▴' : '▾' }}</span>
+</button>
 
-<h3 class="title">{{ t.title }} — готово к проверке</h3>
-@if (t.report; as r) {
-  <p class="summary">{{ r.summary }}</p>
-  <div class="artifacts">
-    @for (a of r.artifacts; track a.name) {
-      <span class="chip">{{ a.name }}</span>
+@if (open()) {
+  <div class="body">
+    @if (t.report; as r) {
+      <p class="summary">{{ r.summary }}</p>
+
+      @if (r.metrics.length) {
+        <h4 class="label">Сводка</h4>
+        <table class="metrics">
+          @for (m of r.metrics; track m.name) {
+            <tr>
+              <td>{{ m.name }}</td>
+              <td class="num">{{ value(m) }}</td>
+              <td class="num muted">{{ delta(m) }}</td>
+            </tr>
+          }
+        </table>
+      }
+
+      @if (r.findings.length) {
+        <h4 class="label">Находки</h4>
+        <ul class="list">
+          @for (f of r.findings; track $index) {
+            <li>{{ f }}</li>
+          }
+        </ul>
+      }
+    } @else if (verdict() === 'failed') {
+      <p class="summary">
+        Агент не довёл задачу до конца{{ problem() ? ': ' + problem() : '.' }}
+        Уточните задачу и верните на доработку — агент перезапустится с вашим комментарием.
+      </p>
+    }
+
+    @if (t.tests.length) {
+      <h4 class="label">Проверки</h4>
+      <ul class="list list--checks">
+        @for (x of t.tests; track x.name) {
+          <li [class.fail]="!x.passed">{{ x.passed ? '✓' : '✗' }} {{ x.name }}</li>
+        }
+      </ul>
+    }
+
+    @if (t.report?.artifacts?.length || t.commit) {
+      <h4 class="label">Артефакты</h4>
+      <div class="artifacts">
+        @for (a of t.report?.artifacts ?? []; track a.name) {
+          <span class="chip">{{ a.name }}</span>
+        }
+        @if (t.commit; as c) {
+          <a class="chip" [href]="c.url" target="_blank" rel="noopener">коммит {{ c.sha }} · {{ c.branch }}</a>
+        }
+      </div>
+    }
+
+    <div class="actions">
+      @if (t.status === 'review') {
+        <button type="button" class="btn btn--primary btn--sm" [disabled]="verdict() === 'failed'" (click)="accept.emit('')">
+          Принять
+        </button>
+        <a [routerLink]="['/workspace/task', t.id]" class="btn btn--outline btn--sm">Полный отчёт</a>
+      } @else {
+        <a [routerLink]="['/workspace/task', t.id]" class="btn btn--outline btn--sm">Полный отчёт</a>
+        @if (t.status === 'accepted') {
+          <span class="chip accepted">✓ Принято</span>
+        }
+      }
+    </div>
+    @if (t.status === 'review') {
+      <div class="rework">
+        <input class="input" name="reason" placeholder="Что исправить — агент перезапустится с этим комментарием"
+               [value]="reason()" (input)="reason.set($any($event.target).value)" (keydown.enter)="sendRework()" />
+        <button type="button" class="btn btn--secondary btn--sm" [disabled]="!reason().trim()" (click)="sendRework()">
+          Вернуть на доработку
+        </button>
+      </div>
     }
   </div>
 }
-
-<p class="meta">
-  Тесты ✓ {{ passed() }}/{{ t.tests.length }}
-  @if (t.commit; as c) {
-    · коммит <a [href]="c.url" target="_blank" rel="noopener">{{ c.sha }}</a>
-  }
-</p>
-
-<div class="actions">
-  <a [routerLink]="['/workspace/task', t.id]" class="btn btn--primary btn--sm">Открыть отчёт</a>
-  @if (t.status === 'review') {
-    <button type="button" class="btn btn--secondary btn--sm" (click)="accept.emit()">Принять</button>
-    <a [routerLink]="['/workspace/task', t.id]" fragment="review" class="btn btn--outline btn--sm">Вернуть на доработку</a>
-  } @else if (t.status === 'accepted') {
-    <span class="chip accepted">✓ Принято</span>
-  }
-</div>

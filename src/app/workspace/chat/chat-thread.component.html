@@ -30,11 +30,24 @@
 
       @for (it of items(); track $index) {
         @switch (it.kind) {
-          @case ('step') {
-            <app-step-message
-              [step]="it.step"
-              [extra]="it.step.kind === 'test' && it.step.state === 'running' ? testsProgress() : ''"
-            />
+          @case ('feed') {
+            <section class="feed">
+              <button type="button" class="feed__head" [attr.aria-expanded]="feedOpen()" (click)="toggleFeed()">
+                <span>Работа агента · {{ it.steps.length }} {{ it.steps.length === 1 ? 'шаг' : it.steps.length < 5 ? 'шага' : 'шагов' }}</span>
+                @if (!feedOpen()) {
+                  <span class="feed__last">{{ it.steps.at(-1)?.title }}</span>
+                }
+                <span class="feed__chev" aria-hidden="true">{{ feedOpen() ? '▴ Свернуть' : '▾ Раскрыть' }}</span>
+              </button>
+              @if (feedOpen()) {
+                @for (s of it.steps; track s.id) {
+                  <app-step-message
+                    [step]="s"
+                    [extra]="s.kind === 'test' && s.state === 'running' ? testsProgress() : ''"
+                  />
+                }
+              }
+            </section>
           }
           @case ('comment') {
             @if (isAgent(it.comment.created.by.id)) {
@@ -50,7 +63,7 @@
             }
           }
           @case ('result') {
-            <app-result-card [task]="t" (accept)="accept()" />
+            <app-result-card [task]="t" (accept)="accept()" (rework)="rework($event)" />
           }
         }
       }

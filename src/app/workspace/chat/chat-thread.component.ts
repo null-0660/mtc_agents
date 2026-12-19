@@ -28,9 +28,24 @@ import { StepMessageComponent } from './step-message.component';
 import { AgentNoteComponent } from './agent-note.component';
 
 type Item =
-  | { kind: 'step'; at: string; step: AgentStep }
+  | { kind: 'feed'; at: string; steps: AgentStep[] }
   | { kind: 'comment'; at: string; comment: TaskComment }
   | { kind: 'result'; at: string };
+
+/** Шаги без повторов: одинаковый шаг подряд (тот же тип, заголовок и текст) показывается один раз. */
+function uniqueSteps(steps: AgentStep[]): AgentStep[] {
+  const out: AgentStep[] = [];
+  for (const s of steps) {
+    if (s.state === 'pending' || !s.startedAt) continue;
+    const prev = out.at(-1);
+    if (prev && prev.kind === s.kind && prev.title === s.title && prev.detail === s.detail) {
+      out[out.length - 1] = s; // оставляем последнее состояние
+      continue;
+    }
+    out.push(s);
+  }
+  return out;
+}
 
 /** Разговор по задаче: запрос, шаги агентов в реальном времени, результат, решения человека. */
 @Component({
@@ -67,13 +82,27 @@ export class ChatThreadComponent {
     const t = this.task();
     if (!t) return [];
     const items: Item[] = [];
-    for (const s of t.steps) if (s.state !== 'pending' && s.startedAt) items.push({ kind: 'step', at: s.startedAt, step: s });
-    for (const c of t.comments) items.push({ kind: 'comment', at: c.created.at, comment: c });
-    if (t.report && t.status !== 'in_progress') {
+    const steps = uniqueSteps(t.steps);
+    if (steps.length) items.push({ kind: 'feed', at: steps[0].startedAt!, steps });
+    // Сообщение агента, повторяющее шаг ленты («Нужна помощь человека» и т.п.), не дублируем
+    const said = new Set(steps.flatMap((s) => [s.title.trim(), s.detail.trim()]));
+    for (const c of t.comments) {
+      if (this.isAgent(c.created.by.id) && said.has(c.text.trim())) continue;
+      items.push({ kind: 'comment', at: c.created.at, comment: c });
+    }
+    if (t.status === 'review' || t.status === 'accepted' || (t.status === 'rework' && t.report)) {
       items.push({ kind: 'result', at: t.steps.at(-1)?.finishedAt ?? t.updatedAt });
     }
     return items.sort((a, b) => a.at.localeCompare(b.at));
   });
+
+  /** Лента агента: пока он работает — раскрыта, после — свёрнута (можно раскрыть). */
+  private readonly feedToggle = signal<boolean | null>(null);
+  protected readonly feedOpen = computed(() => this.feedToggle() ?? this.task()?.status === 'in_progress');
+
+  protected toggleFeed(): void {
+    this.feedToggle.set(!this.feedOpen());
+  }
 
   protected readonly testsProgress = computed(() => {
     const t = this.task();
@@ -161,6 +190,10 @@ export class ChatThreadComponent {
 
   protected accept(): void {
     this.api.accept(this.id()).subscribe(() => this.toast.show('Задача принята', 'success'));
+  }
+
+  protected rework(comment: string): void {
+    this.api.requestRework(this.id(), comment).subscribe(() => this.toast.show('Вернули на доработку', 'success'));
   }
 
   protected run(): void {
