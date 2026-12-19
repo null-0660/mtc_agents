@@ -8,14 +8,14 @@ import { SidebarLayoutService } from '../../core/services/sidebar-layout.service
 import { HiddenChatsService } from '../../core/services/hidden-chats.service';
 import { ToastService } from '../../core/services/toast.service';
 import { AvatarComponent } from '../../shared/avatar.component';
-import { HelpModalComponent } from './help-modal.component';
+import { HelpService } from '../../core/services/help.service';
 import { NAV_ITEMS } from './nav-items';
 import { recentWork } from '../../core/utils/task-agent';
 
 /** Сайдбар рабочего пространства. */
 @Component({
   selector: 'app-sidebar',
-  imports: [RouterLink, RouterLinkActive, AvatarComponent, HelpModalComponent],
+  imports: [RouterLink, RouterLinkActive, AvatarComponent],
   templateUrl: './sidebar.component.html',
   styleUrl: './sidebar.component.scss',
   host: { '[class.is-collapsed]': 'collapsed()' },
@@ -40,7 +40,7 @@ export class SidebarComponent {
     return recentWork(this.tasks().filter((t) => !hidden.has(t.id)), this.user()?.id, 5);
   });
 
-  protected readonly helpOpen = signal(false);
+  protected readonly help = inject(HelpService);
   protected readonly showHidden = signal(false);
   protected readonly hiddenTasks = computed(() => {
     const hidden = this.hidden.ids();

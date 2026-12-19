@@ -1,3 +1,5 @@
+import { HelpModalComponent } from './help-modal.component';
+import { HelpService } from '../../core/services/help.service';
 import { ChangeDetectionStrategy, Component, ElementRef, inject, signal } from '@angular/core';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { NavigationEnd, Router, RouterOutlet } from '@angular/router';
@@ -11,7 +13,7 @@ import { TopbarComponent } from './topbar.component';
 
 @Component({
   selector: 'app-workspace-shell',
-  imports: [RouterOutlet, SidebarComponent, SidebarResizerComponent, TopbarComponent, ToastsComponent],
+  imports: [RouterOutlet, SidebarComponent, SidebarResizerComponent, TopbarComponent, ToastsComponent, HelpModalComponent],
   template: `
     <div class="side">
       <app-sidebar [class.is-open]="menuOpen()" [collapsed]="layout.collapsed()" />
@@ -25,6 +27,7 @@ import { TopbarComponent } from './topbar.component';
       <main class="content"><router-outlet /></main>
     </div>
     <app-toasts />
+    <app-help-modal [open]="help.open()" (closed)="help.open.set(false)" />
   `,
   host: {
     '[style.--sidebar-current]': 'layout.column()',
@@ -34,6 +37,7 @@ import { TopbarComponent } from './topbar.component';
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class WorkspaceShellComponent {
+  protected readonly help = inject(HelpService);
   protected readonly menuOpen = signal(false);
   protected readonly layout = inject(SidebarLayoutService);
   private readonly host = inject<ElementRef<HTMLElement>>(ElementRef).nativeElement;

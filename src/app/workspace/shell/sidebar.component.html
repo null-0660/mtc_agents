@@ -81,7 +81,7 @@
 
     <hr class="divider" />
 
-    <button type="button" class="plain" (click)="helpOpen.set(true)">Помощь и поддержка</button>
+    <button type="button" class="plain" (click)="help.open.set(true)">Помощь и поддержка</button>
   </div>
 </div>
 
@@ -95,4 +95,3 @@
   </a>
 }
 
-<app-help-modal [open]="helpOpen()" (closed)="helpOpen.set(false)" />

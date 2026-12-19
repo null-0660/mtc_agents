@@ -43,6 +43,7 @@ import { ModalComponent } from '../../shared/modal/modal.component';
     </app-modal>
   `,
   styles: `
+    :host { color: var(--color-text); }
     .title { font-size: var(--fs-xl); margin-bottom: var(--sp-3); }
     .sub { margin: var(--sp-4) 0 var(--sp-2); font-size: var(--fs-base); }
     .steps, .tips { display: flex; flex-direction: column; gap: var(--sp-2); margin: 0; padding-left: var(--sp-5);
