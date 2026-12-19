@@ -30,6 +30,17 @@ _CHAT_PHRASES = re.compile(
     re.IGNORECASE,
 )
 
+_IMPERATIVE = re.compile(
+    r"^\s*(пожалуйста\s+)?(проверь|подключи|улучши|собери|сделай|найди|посчитай|добавь|построй|обучи|исправь|"
+    r"создай|загрузи|сравни|почисти|очисти|оцени|напиши|запусти|подготовь|выгрузи|проанализируй|настрой)",
+    re.IGNORECASE,
+)
+_QUESTION = re.compile(
+    r"^\s*(как|что|зачем|почему|где|когда|какой|какая|какие|каких|какое|можно ли|сколько|чем|кто|"
+    r"расскажи|объясни|подскажи)\b",
+    re.IGNORECASE,
+)
+
 ABOUT = (
     "Я Orchestrator TRINITY. Принимаю задачи по данным и передаю их агентам команды: "
     "Analyst проверяет качество данных (пропуски, дубли, аномалии), Data Engineer подключает новые "
@@ -55,6 +66,11 @@ def classify(text: str) -> str:
     if not t:
         return "chat"
     if _CHAT_PHRASES.match(t) and not _TASK_WORDS.search(t):
+        return "chat"
+    # Поручение («Проверь…», «Подключи…») — задача; вопрос («Как…?», «Что такое…») — ответ в чате
+    if _IMPERATIVE.match(t):
+        return "task"
+    if _QUESTION.match(t) or t.endswith("?"):
         return "chat"
     if _TASK_WORDS.search(t):
         return "task"
