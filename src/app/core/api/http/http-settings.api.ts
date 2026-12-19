@@ -36,7 +36,7 @@ export class HttpSettingsApi extends SettingsApi {
    * В API.md выбор репозитория — тот же PUT /settings/github, а токен обязателен.
    * Отправляем repo без токена: бэкенд должен оставить сохранённый токен.
    */
-  setGithubRepo(repo: string): Observable<Settings> {
-    return this.http.put<Settings>(this.url.to('/settings/github'), { repo }, silent());
+  setGithubRepo(repo: string, branch?: string | null): Observable<Settings> {
+    return this.http.put<Settings>(this.url.to('/settings/github'), { repo: repo || null, branch: branch || null }, silent());
   }
 }

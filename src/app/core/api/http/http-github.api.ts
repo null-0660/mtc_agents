@@ -19,6 +19,10 @@ export class HttpGithubApi extends GithubApi {
     return this.http.get<GithubRepo[]>(this.url.to('/github/repos'), silent());
   }
 
+  branches(repo: string): Observable<string[]> {
+    return this.http.get<string[]>(this.url.to('/github/branches'), { ...silent(), params: { repo } });
+  }
+
   issues(repo?: string): Observable<GithubIssue[]> {
     const params: Record<string, string> = repo ? { repo } : {};
     return this.http

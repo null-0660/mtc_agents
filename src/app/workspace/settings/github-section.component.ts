@@ -1,4 +1,4 @@
-import { ChangeDetectionStrategy, Component, effect, inject, input, output, signal } from '@angular/core';
+import { ChangeDetectionStrategy, Component, computed, effect, inject, input, output, signal, untracked } from '@angular/core';
 import { Observable } from 'rxjs';
 import { GithubApi, SettingsApi } from '../../core/api';
 import { apiErrorMessage } from '../../core/api/http/api-error';
@@ -27,23 +27,38 @@ import { ToastService } from '../../core/services/toast.service';
       } @else if (github().connected) {
         <label class="field">
           <span class="field__label">Репозиторий по умолчанию</span>
-          <select class="input" name="repo" [value]="repo()" (change)="repo.set($any($event.target).value)">
-            <option value="">— командный репозиторий —</option>
+          <select class="input" name="repo" (change)="pickRepo($any($event.target).value)">
+            <option value="" [selected]="!repo()">— командный репозиторий —</option>
             @if (repo() && !hasRepo(repo())) {
-              <option [value]="repo()">{{ repo() }}</option>
+              <option [value]="repo()" selected>{{ repo() }}</option>
             }
             @for (r of repos(); track r.fullName) {
-              <option [value]="r.fullName">{{ r.fullName }}{{ r.private ? ' · private' : '' }}</option>
+              <option [value]="r.fullName" [selected]="r.fullName === repo()">{{ r.fullName }}{{ r.private ? ' · private' : '' }}</option>
             }
           </select>
-          <span class="hint">Отсюда берутся Issues для импорта и сюда агенты пушат ветки.</span>
+          <span class="hint">Отсюда берутся Issues для импорта и сюда агенты сохраняют код.</span>
         </label>
+        @if (repo()) {
+          <label class="field">
+            <span class="field__label">Ветка для кода</span>
+            <select class="input" name="branch" (change)="branch.set($any($event.target).value)">
+              <option value="" [selected]="!branch()">— своя ветка agent/TRI-… на каждую задачу —</option>
+              @if (branch() && !branches().includes(branch())) {
+                <option [value]="branch()" selected>{{ branch() }}</option>
+              }
+              @for (b of branches(); track b) {
+                <option [value]="b" [selected]="b === branch()">{{ b }}</option>
+              }
+            </select>
+            <span class="hint">Своя ветка на задачу безопаснее: основная ветка не меняется, пока вы не примете работу.</span>
+          </label>
+        }
         @if (error(); as e) {
           <p class="status status--error" role="alert">{{ e }}</p>
         }
         <div class="row">
-          <button type="button" class="btn btn--primary" [disabled]="busy() || repo() === (github().repo ?? '')" (click)="saveRepo()">
-            Сохранить репозиторий
+          <button type="button" class="btn btn--primary" [disabled]="busy() || !dirty()" (click)="saveRepo()">
+            Сохранить
           </button>
           <button type="button" class="btn btn--danger" [disabled]="busy()" (click)="disconnect()">Отключить</button>
         </div>
@@ -99,15 +114,27 @@ export class GithubSectionComponent {
   protected readonly token = signal('');
   protected readonly repo = signal('');
   protected readonly repos = signal<GithubRepo[]>([]);
+  protected readonly branch = signal('');
+  protected readonly branches = signal<string[]>([]);
+  protected readonly dirty = computed(
+    () => this.repo() !== (this.github().repo ?? '') || this.branch() !== (this.github().branch ?? ''),
+  );
   protected readonly busy = signal(false);
   protected readonly error = signal<string | null>(null);
 
   constructor() {
     effect(() => {
       const g = this.github();
-      this.repo.set(g.repo ?? '');
-      this.token.set('');
-      if (g.connected && this.available()) this.loadRepos();
+      const on = this.available();
+      untracked(() => {
+        this.repo.set(g.repo ?? '');
+        this.branch.set(g.branch ?? '');
+        this.token.set('');
+        if (g.connected && on) {
+          this.loadRepos();
+          if (g.repo) this.loadBranches(g.repo);
+        }
+      });
     });
   }
 
@@ -120,13 +147,29 @@ export class GithubSectionComponent {
     this.run(this.settings.connectGithub(this.token().trim(), this.repo().trim() || undefined), 'GitHub подключён');
   }
 
+  protected pickRepo(name: string): void {
+    this.repo.set(name);
+    this.branch.set('');
+    this.branches.set([]);
+    if (name) this.loadBranches(name);
+  }
+
   protected saveRepo(): void {
-    this.run(this.settings.setGithubRepo(this.repo()), 'Репозиторий сохранён');
+    this.run(this.settings.setGithubRepo(this.repo(), this.branch() || null), 'Настройки GitHub сохранены');
   }
 
   protected disconnect(): void {
     if (!confirm('Отключить GitHub? Токен будет удалён с сервера.')) return;
     this.run(this.settings.disconnectGithub(), 'GitHub отключён');
+  }
+
+  private loadBranches(repo: string): void {
+    this.gh.branches(repo).subscribe({
+      next: (list) => {
+        if (this.repo() === repo) this.branches.set(list);
+      },
+      error: () => this.branches.set([]),
+    });
   }
 
   private loadRepos(): void {

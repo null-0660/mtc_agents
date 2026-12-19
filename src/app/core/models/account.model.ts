@@ -39,6 +39,8 @@ export interface GithubSettings {
   connected: boolean;
   login: string | null;
   repo: string | null;
+  /** Ветка, куда агенты пишут код; null — своя ветка agent/TRI-… на задачу. */
+  branch?: string | null;
 }
 
 export interface PlanInfo {

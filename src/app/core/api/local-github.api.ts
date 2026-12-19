@@ -12,6 +12,10 @@ export class LocalGithubApi extends GithubApi {
     return of([]);
   }
 
+  branches(): Observable<string[]> {
+    return of([]);
+  }
+
   issues(): Observable<GithubIssue[]> {
     return of([]);
   }

@@ -11,5 +11,5 @@ export abstract class SettingsApi {
   abstract connectGithub(token: string, repo?: string): Observable<Settings>;
   abstract disconnectGithub(): Observable<Settings>;
   /** Выбрать репозиторий по умолчанию (токен уже сохранён). */
-  abstract setGithubRepo(repo: string): Observable<Settings>;
+  abstract setGithubRepo(repo: string, branch?: string | null): Observable<Settings>;
 }
