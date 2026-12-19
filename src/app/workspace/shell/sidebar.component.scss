@@ -224,10 +224,34 @@
   &__empty {
     padding: 0 var(--sp-2);
   }
+
+  &__toggle {
+    padding: var(--sp-1) var(--sp-2);
+    border: 0;
+    background: none;
+    color: var(--color-sidebar-muted);
+    font-size: var(--fs-2xs);
+    text-align: left;
+    cursor: pointer;
+
+    &:hover {
+      color: var(--color-sidebar-text);
+    }
+  }
+
+  &__item--hidden {
+    opacity: 0.7;
+  }
+
+  &__restore {
+    opacity: 1;
+  }
 }
 
 .plain {
   display: block;
+  text-align: left;
+  cursor: pointer;
   width: 100%;
   padding: var(--sp-2);
   border: 0;

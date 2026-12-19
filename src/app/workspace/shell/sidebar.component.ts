@@ -1,4 +1,4 @@
-import { ChangeDetectionStrategy, Component, computed, inject, input } from '@angular/core';
+import { ChangeDetectionStrategy, Component, computed, inject, input, signal } from '@angular/core';
 import { toSignal } from '@angular/core/rxjs-interop';
 import { RouterLink, RouterLinkActive } from '@angular/router';
 import { TASK_STATUS_LABEL } from '../../core/models';
@@ -8,13 +8,14 @@ import { SidebarLayoutService } from '../../core/services/sidebar-layout.service
 import { HiddenChatsService } from '../../core/services/hidden-chats.service';
 import { ToastService } from '../../core/services/toast.service';
 import { AvatarComponent } from '../../shared/avatar.component';
+import { HelpModalComponent } from './help-modal.component';
 import { NAV_ITEMS } from './nav-items';
 import { recentWork } from '../../core/utils/task-agent';
 
 /** Сайдбар рабочего пространства. */
 @Component({
   selector: 'app-sidebar',
-  imports: [RouterLink, RouterLinkActive, AvatarComponent],
+  imports: [RouterLink, RouterLinkActive, AvatarComponent, HelpModalComponent],
   templateUrl: './sidebar.component.html',
   styleUrl: './sidebar.component.scss',
   host: { '[class.is-collapsed]': 'collapsed()' },
@@ -38,6 +39,19 @@ export class SidebarComponent {
     const hidden = this.hidden.ids();
     return recentWork(this.tasks().filter((t) => !hidden.has(t.id)), this.user()?.id, 5);
   });
+
+  protected readonly helpOpen = signal(false);
+  protected readonly showHidden = signal(false);
+  protected readonly hiddenTasks = computed(() => {
+    const hidden = this.hidden.ids();
+    return this.tasks().filter((t) => hidden.has(t.id));
+  });
+
+  protected restore(e: Event, id: string): void {
+    e.preventDefault();
+    e.stopPropagation();
+    this.hidden.show(id);
+  }
 
   /** Скрыть чат из «Недавних» — задача остаётся на доске и в истории. */
   protected hide(e: Event, id: string): void {

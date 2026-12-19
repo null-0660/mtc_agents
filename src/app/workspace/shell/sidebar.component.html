@@ -62,11 +62,26 @@
       } @empty {
         <p class="recent__empty">Пока пусто. Начните чат или импортируйте задачу из GitHub Issues.</p>
       }
+      @if (hiddenTasks().length) {
+        <button type="button" class="recent__toggle" (click)="showHidden.set(!showHidden())">
+          {{ showHidden() ? 'Свернуть скрытые' : 'Скрытые (' + hiddenTasks().length + ')' }}
+        </button>
+        @if (showHidden()) {
+          @for (t of hiddenTasks(); track t.id) {
+            <a [routerLink]="['/workspace/chat', t.id]" class="recent__item recent__item--hidden">
+              <span class="recent__title">{{ t.title }}</span>
+              <span class="recent__meta">{{ t.id }} · {{ statusLabel[t.status] }}</span>
+              <button type="button" class="recent__hide recent__restore" title="Вернуть в недавние"
+                      [attr.aria-label]="'Вернуть в недавние: ' + t.title" (click)="restore($event, t.id)">↩</button>
+            </a>
+          }
+        }
+      }
     </nav>
 
     <hr class="divider" />
 
-    <a routerLink="/workspace/knowledge/04_team_rules" class="plain">Помощь и поддержка</a>
+    <button type="button" class="plain" (click)="helpOpen.set(true)">Помощь и поддержка</button>
   </div>
 </div>
 
@@ -79,3 +94,5 @@
     </span>
   </a>
 }
+
+<app-help-modal [open]="helpOpen()" (closed)="helpOpen.set(false)" />
