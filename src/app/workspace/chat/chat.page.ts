@@ -24,11 +24,11 @@ import { TetraController } from '../../three/tetra-controller.service';
     :host {
       display: grid;
       grid-template-columns: minmax(0, 1fr) minmax(320px, 0.8fr);
+      height: calc(100dvh - var(--topbar-h));
     }
     :host-context([data-view='simple']) {
       grid-template-columns: minmax(0, 860px);
       justify-content: center;
-      height: calc(100dvh - var(--topbar-h));
     }
     .conversation {
       min-width: 0;

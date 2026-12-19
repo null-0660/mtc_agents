@@ -371,10 +371,10 @@ textarea.input {
   touch-action: none;
 }
 
-/* «Простой» режим: без анимаций и эффектов наведения — интерфейс спокойнее и быстрее */
-[data-view='simple'] *,
-[data-view='simple'] *::before,
-[data-view='simple'] *::after {
+/* «Простой» режим рабочего пространства: без анимаций — спокойнее и быстрее. Публичные страницы не затрагивает */
+[data-view='simple'] app-workspace-shell *,
+[data-view='simple'] app-workspace-shell *::before,
+[data-view='simple'] app-workspace-shell *::after {
   animation-duration: 0.001ms !important;
   animation-iteration-count: 1 !important;
   transition-duration: 0.001ms !important;
