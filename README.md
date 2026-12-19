@@ -19,7 +19,7 @@
 | Data Engineer | Подключение источников, ETL, витрины |
 | ML Engineer | Улучшение моделей: признаки, метрики |
 
-**Сайт:** https://null-0660.github.io/mtc_agents/
+**Сайт:** https://trinity-79ip.onrender.com (https://null-0660.github.io/mtc_agents/)
 
 ## Цели MVP
 
