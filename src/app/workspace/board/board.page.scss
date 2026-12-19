@@ -107,3 +107,12 @@
     margin-left: 0;
   }
 }
+
+.hint {
+  margin: 0 0 var(--sp-3);
+  padding: var(--sp-3) var(--sp-4);
+  border: 1px dashed var(--color-border);
+  border-radius: var(--r-sm);
+  color: var(--color-text-muted);
+  font-size: var(--fs-sm);
+}

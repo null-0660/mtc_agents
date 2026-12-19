@@ -30,6 +30,8 @@ export abstract class TaskApi {
   abstract ask(text: string): Observable<OrchestratorReply>;
   /** Удалить чат с задачей (Issue в GitHub не трогается). */
   abstract remove(id: string): Observable<void>;
+  /** Загрузить 15 контрольных задач команды (уже загруженные не повторяются). Возвращает, сколько добавлено. */
+  abstract loadControlSet(): Observable<number>;
   /** Создать задачу из GitHub Issue (только с бэкендом). */
   abstract importFromGithub(ref: GithubIssueRef): Observable<Task>;
 }

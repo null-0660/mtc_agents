@@ -8,8 +8,10 @@ import { newTaskId, uid } from '../utils/id';
 import { OrchestratorReply, TaskApi } from './task.api';
 import { ORCHESTRATOR_ABOUT, orchestratorIntent } from '../utils/orchestrator-intent';
 import { LocalAgentRunner } from './local-agent-runner';
+import { createControlTasks } from '../data/seed-tasks';
 
-const HUMAN_ESTIMATE_MIN = { analyst: 140, data_engineer: 300, ml_engineer: 360 } as const;
+/** Сколько такая задача занимает у человека (замеры команды на контрольных задачах), минуты. */
+const HUMAN_ESTIMATE_MIN = { analyst: 25, data_engineer: 30, ml_engineer: 40 } as const;
 
 @Injectable()
 export class LocalTaskApi extends TaskApi {
@@ -46,6 +48,19 @@ export class LocalTaskApi extends TaskApi {
       map((tasks) => tasks.find((t) => t.id === id)),
       distinctUntilChanged(),
     );
+  }
+
+  loadControlSet(): Observable<number> {
+    const user = this.session.user();
+    if (!user) return throwError(() => new Error('Нет сессии'));
+    let added = 0;
+    this.session.updateTasks((tasks) => {
+      const have = new Set(tasks.map((t) => t.id));
+      const fresh = createControlTasks(user).filter((t) => !have.has(t.id));
+      added = fresh.length;
+      return [...tasks, ...fresh];
+    });
+    return of(added);
   }
 
   create(input: NewTaskInput): Observable<Task> {

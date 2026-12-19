@@ -1,6 +1,5 @@
 import { computed, effect, Injectable, signal } from '@angular/core';
 import { MergeResult, Session, Task } from '../models';
-import { createSeedTasks } from '../data/seed-tasks';
 import { initialsOf, uid } from '../utils/id';
 
 const STORAGE_KEY = 'trinity.session.v1';
@@ -28,7 +27,7 @@ export class SessionService {
     }
   }
 
-  /** «Попробовать» → «Как вас зовут?» → новая сессия со стартовыми задачами. */
+  /** «Попробовать» → «Как вас зовут?» → новая сессия с пустой доской. */
   start(name: string): Session {
     const clean = name.trim().slice(0, 40);
     const now = new Date().toISOString();
@@ -38,7 +37,7 @@ export class SessionService {
       user: { id: uid('u_'), name: clean, initials: initialsOf(clean) },
       createdAt: now,
       updatedAt: now,
-      tasks: createSeedTasks(),
+      tasks: [],
     };
     this.state.set(session);
     return session;

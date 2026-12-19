@@ -68,7 +68,7 @@
         @for (t of recent(); track t.id) {
           <li>
             <a [routerLink]="['/workspace/task', t.id]" class="recent__link">{{ t.title }}</a>
-            <app-status-badge [status]="t.status" />
+            <app-status-badge [status]="t.status" [failed]="t.run?.success === false" />
           </li>
         } @empty {
           <li class="recent__empty">Пока пусто. Задачи появятся, когда вы начнёте чат или запустите задачу из GitHub Issues.</li>

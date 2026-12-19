@@ -3,7 +3,13 @@ import { TASK_STATUS_LABEL, TaskStatus } from '../core/models';
 
 @Component({
   selector: 'app-status-badge',
-  template: `<span class="badge" [class]="'badge badge--' + status()">{{ label[status()] }}</span>`,
+  template: `
+    @if (failed() && status() === 'review') {
+      <span class="badge badge--failed">Не выполнено — нужна помощь</span>
+    } @else {
+      <span class="badge" [class]="'badge badge--' + status()">{{ label[status()] }}</span>
+    }
+  `,
   styles: `
     .badge {
       display: inline-flex;
@@ -44,6 +50,11 @@ import { TASK_STATUS_LABEL, TaskStatus } from '../core/models';
       background: var(--c-success-soft);
       color: var(--c-success);
     }
+    .badge--failed {
+      background: var(--c-danger-soft);
+      color: var(--c-danger);
+      border: 1px solid var(--c-danger);
+    }
     .badge--rework {
       background: var(--c-danger-soft);
       color: var(--c-danger);
@@ -53,5 +64,7 @@ import { TASK_STATUS_LABEL, TaskStatus } from '../core/models';
 })
 export class StatusBadgeComponent {
   readonly status = input.required<TaskStatus>();
+  /** Агент не справился (run.success === false): вместо «Готово к проверке» — «Не выполнено». */
+  readonly failed = input(false);
   protected readonly label = TASK_STATUS_LABEL;
 }

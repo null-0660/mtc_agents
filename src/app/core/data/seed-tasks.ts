@@ -29,31 +29,31 @@ interface SeedSpec {
 
 const SPECS: SeedSpec[] = [
   // ---------- Analyst (quality, Issues #1–#5) ----------
-  { id: 'TRI-001', status: 'accepted', daysAgo: 6, hour: 10, agentMin: 9, humanMin: 150, author: SEED_LEAD },
-  { id: 'TRI-002', status: 'accepted', daysAgo: 5, hour: 12, agentMin: 7, humanMin: 120, author: SEED_ANALYST },
-  { id: 'TRI-003', status: 'accepted', daysAgo: 4, hour: 15, agentMin: 6, humanMin: 90, author: SEED_LEAD },
-  { id: 'TRI-004', status: 'review', daysAgo: 1, hour: 11, agentMin: 11, humanMin: 180, author: SEED_ANALYST },
-  { id: 'TRI-005', status: 'in_progress', daysAgo: 0, hour: 9, agentMin: 0, humanMin: 100, author: SEED_LEAD, stepsDone: 4 },
+  { id: 'TRI-001', status: 'accepted', daysAgo: 6, hour: 10, agentMin: 9, humanMin: 18, author: SEED_LEAD },
+  { id: 'TRI-002', status: 'accepted', daysAgo: 5, hour: 12, agentMin: 7, humanMin: 20, author: SEED_ANALYST },
+  { id: 'TRI-003', status: 'accepted', daysAgo: 4, hour: 15, agentMin: 6, humanMin: 25, author: SEED_LEAD },
+  { id: 'TRI-004', status: 'review', daysAgo: 1, hour: 11, agentMin: 11, humanMin: 25, author: SEED_ANALYST },
+  { id: 'TRI-005', status: 'in_progress', daysAgo: 0, hour: 9, agentMin: 0, humanMin: 30, author: SEED_LEAD, stepsDone: 4 },
 
   // ---------- Data Engineer (de, Issues #6–#10) ----------
-  { id: 'TRI-006', status: 'accepted', daysAgo: 6, hour: 14, agentMin: 18, humanMin: 300, author: SEED_LEAD },
+  { id: 'TRI-006', status: 'accepted', daysAgo: 6, hour: 14, agentMin: 18, humanMin: 25, author: SEED_LEAD },
   {
-    id: 'TRI-007', status: 'accepted', daysAgo: 5, hour: 16, agentMin: 22, humanMin: 360, author: SEED_ANALYST, attempt: 2,
+    id: 'TRI-007', status: 'accepted', daysAgo: 5, hour: 16, agentMin: 22, humanMin: 32, author: SEED_ANALYST, attempt: 2,
     reworkComment: 'ctr при нуле показов должен быть 0.0 — как в 05_data_marts.md.',
   },
-  { id: 'TRI-008', status: 'accepted', daysAgo: 3, hour: 10, agentMin: 15, humanMin: 240, author: SEED_LEAD },
+  { id: 'TRI-008', status: 'accepted', daysAgo: 3, hour: 10, agentMin: 15, humanMin: 35, author: SEED_LEAD },
   {
-    id: 'TRI-009', status: 'rework', daysAgo: 1, hour: 15, agentMin: 19, humanMin: 280, author: SEED_ANALYST,
+    id: 'TRI-009', status: 'rework', daysAgo: 1, hour: 15, agentMin: 19, humanMin: 35, author: SEED_ANALYST,
     reworkComment: 'В отчёте нет числа отбракованных сообщений — по задаче нужны и успешно обработанные, и отбракованные.',
   },
-  { id: 'TRI-010', status: 'new', daysAgo: 0, hour: 10, agentMin: 0, humanMin: 180, author: SEED_LEAD },
+  { id: 'TRI-010', status: 'new', daysAgo: 0, hour: 10, agentMin: 0, humanMin: 25, author: SEED_LEAD },
 
   // ---------- ML Engineer (ml, ML-01…ML-05 = Issues #11–#15) ----------
-  { id: 'TRI-011', status: 'accepted', daysAgo: 6, hour: 16, agentMin: 24, humanMin: 480, author: SEED_LEAD },
-  { id: 'TRI-012', status: 'accepted', daysAgo: 4, hour: 11, agentMin: 14, humanMin: 240, author: SEED_ANALYST },
-  { id: 'TRI-013', status: 'accepted', daysAgo: 3, hour: 14, agentMin: 17, humanMin: 300, author: SEED_LEAD },
-  { id: 'TRI-014', status: 'review', daysAgo: 1, hour: 13, agentMin: 21, humanMin: 360, author: SEED_ANALYST },
-  { id: 'TRI-015', status: 'in_progress', daysAgo: 0, hour: 10, agentMin: 0, humanMin: 200, author: SEED_LEAD, stepsDone: 3 },
+  { id: 'TRI-011', status: 'accepted', daysAgo: 6, hour: 16, agentMin: 24, humanMin: 40, author: SEED_LEAD },
+  { id: 'TRI-012', status: 'accepted', daysAgo: 4, hour: 11, agentMin: 14, humanMin: 45, author: SEED_ANALYST },
+  { id: 'TRI-013', status: 'accepted', daysAgo: 3, hour: 14, agentMin: 17, humanMin: 40, author: SEED_LEAD },
+  { id: 'TRI-014', status: 'review', daysAgo: 1, hour: 13, agentMin: 21, humanMin: 45, author: SEED_ANALYST },
+  { id: 'TRI-015', status: 'in_progress', daysAgo: 0, hour: 10, agentMin: 0, humanMin: 40, author: SEED_LEAD, stepsDone: 3 },
 ];
 
 function at(daysAgo: number, hour: number, minute = 0): Date {
@@ -140,8 +140,9 @@ function seedTask(s: SeedSpec, index: number): Task {
   };
 }
 
-export function createSeedTasks(): Task[] {
-  return SPECS.map(seedTask);
+/** 15 контрольных задач команды — новые, ещё не запускались (загружаются по кнопке на доске). */
+export function createControlTasks(author: Author): Task[] {
+  return SPECS.map((s, i) => seedTask({ ...s, status: 'new', attempt: 1, reworkComment: undefined, daysAgo: 0, author }, i));
 }
 
 /** Подсказки в пустом чате — примеры задач. */

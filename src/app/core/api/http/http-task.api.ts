@@ -67,6 +67,13 @@ export class HttpTaskApi extends TaskApi {
     return this.http.post<OrchestratorReply>(this.url.to('/chat'), { text });
   }
 
+  loadControlSet(): Observable<number> {
+    return this.http.post<Task[]>(this.url.to('/tasks/control'), {}).pipe(
+      tap((tasks) => tasks.forEach((task) => this.local$.next({ type: 'upsert', task }))),
+      map((tasks) => tasks.length),
+    );
+  }
+
   remove(id: string): Observable<void> {
     return this.http
       .delete<void>(this.url.to(`/tasks/${id}`))

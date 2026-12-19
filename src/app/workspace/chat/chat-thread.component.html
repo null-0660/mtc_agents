@@ -4,7 +4,7 @@
       <div class="meta">
         <span class="eyebrow">{{ t.created.at | stamp }} · {{ t.id }}</span>
         <div class="meta__actions">
-          <app-status-badge [status]="t.status" />
+          <app-status-badge [status]="t.status" [failed]="t.run?.success === false" />
           <button
             type="button"
             class="icon-btn"

@@ -85,6 +85,8 @@ export interface AgentRun {
   fixAttempts?: number;
   /** Полный лог запуска (JSON со всеми шагами). */
   logUrl?: string;
+  /** false — агент не справился (нужна помощь человека). */
+  success?: boolean;
 }
 
 export type CommentKind = 'comment' | 'accept' | 'rework';

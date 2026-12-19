@@ -7,6 +7,7 @@ import { AGENT_PROFILES } from '../../core/data/agents.data';
 import { GithubImportModalComponent } from '../github-import/github-import-modal.component';
 import { taskAgent, taskLabel } from '../../core/utils/task-agent';
 import { TaskCardComponent } from './task-card.component';
+import { ToastService } from '../../core/services/toast.service';
 
 interface Column {
   id: string;
@@ -44,6 +45,9 @@ export class BoardPage {
   protected readonly filter = signal<AgentType | null>(null);
   protected readonly query = signal('');
   protected readonly importOpen = signal(false);
+  protected readonly loading = signal(false);
+  private readonly toast = inject(ToastService);
+  protected readonly empty = computed(() => this.tasks().length === 0);
 
   protected readonly columns = computed(() => {
     const f = this.filter();
@@ -58,6 +62,17 @@ export class BoardPage {
         .sort((a, b) => b.updatedAt.localeCompare(a.updatedAt)),
     }));
   });
+
+  protected loadControl(): void {
+    this.loading.set(true);
+    this.api.loadControlSet().subscribe({
+      next: (n) => {
+        this.loading.set(false);
+        this.toast.show(n ? `Добавлено контрольных задач: ${n}` : 'Контрольные задачи уже на доске', 'success');
+      },
+      error: () => this.loading.set(false), // текст ошибки показывает apiErrorInterceptor
+    });
+  }
 
   protected run(id: string): void {
     // Ошибки (в т.ч. лимит запусков 402/429) показывает apiErrorInterceptor.
